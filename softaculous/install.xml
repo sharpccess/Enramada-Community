@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<softinstall xmlns="http://www.softaculous.com">
+	<settings>
+		<group>
+			<heading>hidden</heading>
+			<input type="hidden" name="community_edition" value="1">
+			</input>
+		</group>
+	</settings>
+</softinstall>

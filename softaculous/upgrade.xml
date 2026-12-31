@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<softupgrade xmlns="http://www.softaculous.com">
+	<settings>
+		<group>
+			<heading>hidden</heading>
+			<input type="hidden" name="upgrade_keep_data" value="1">
+			</input>
+		</group>
+	</settings>
+	<files>
+		<exclude>data/*</exclude>
+	</files>
+</softupgrade>

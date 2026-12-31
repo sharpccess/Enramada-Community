@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soft xmlns="http://www.softaculous.com">
+	<name>Enramada Community</name>
+	<overview>
+		<img src="logo.png" style="float:right; margin:10px;" alt="Enramada Community" />{{overview}}
+	</overview>
+	<features>
+		{{features}}
+	</features>
+	<demo>https://community.tropikalstudio.com/</demo>
+	<ratings>https://www.softaculous.com/software.php?soft=enramada</ratings>
+	<space>43873297</space>
+	<support>https://github.com/sharpccess/enramada-community</support>
+	<site>https://enramada.tropikalstudio.com/</site>
+	<version>0.84.4</version>
+	<mod>1</mod>
+	<license>AGPL-3.0</license>
+	<softversion>4.0.6</softversion>
+	<requirement check="php" operator="ge" type="version" value="7.0" />
+	<languages>
+		<english-overview><![CDATA[
+			<p><strong>Enramada Community</strong> is the free, open-source edition of Enramada that you install on your own PHP web server. Create, edit and save living organic mind maps with the full visual editor: no accounts, no login and no external cloud. Your maps live only on your server.</p>
+			<p>Maps are stored as files in the <code>data/maps/</code> directory of your installation. When you want, you can download a map as an <code>.enramada</code> file and open it in any other Enramada installation.</p>
+			<p>Enramada Community is open source under the AGPL-3.0 license. The full online version at <a href="https://enramada.tropikalstudio.com/" target="_blank" rel="noopener">enramada.tropikalstudio.com</a> adds video, documents, PowerPoint, narration and real-time collaboration.</p>
+		]]></english-overview>
+		<english-features><![CDATA[
+			<ul>
+				<li><strong>Full visual editor:</strong> topics, notes, icons, relationships, themes, living backgrounds, TextArt and SmartArt.</li>
+				<li><strong>Animated organic mind maps:</strong> automatic layouts, collapsible branches and rich styling that stays alive on screen.</li>
+				<li><strong>Self-hosted:</strong> runs on any PHP 7.0+ web server; no database required.</li>
+				<li><strong>No accounts and no external cloud:</strong> no login, no registration and no third-party services; maps are stored only in your own <code>data/maps/</code> folder.</li>
+				<li><strong>11 languages:</strong> Spanish, English, Portuguese, French, German, Italian, Japanese, Korean, Chinese, Indonesian and Vietnamese.</li>
+				<li><strong>Share a read-only view:</strong> publish a saved map on your own server and share it with a link.</li>
+				<li><strong>PNG export</strong> with the Enramada brand band, plus local <code>.enramada</code> files.</li>
+				<li><strong>Open source</strong> under the AGPL-3.0 license.</li>
+			</ul>
+		]]></english-features>
+		<english-settings>Installation</english-settings>
+		<english-err_php_version>Enramada Community requires PHP 7.0 or newer.</english-err_php_version>
+		<english-err_missing_files>The Enramada Community files could not be found after extraction. Please reinstall the package.</english-err_missing_files>
+		<english-err_data_not_writable>The data/ directory could not be made writable. Please check the file permissions.</english-err_data_not_writable>
+		<english-err_maps_not_writable>The data/maps/ directory could not be made writable. Please check the file permissions.</english-err_maps_not_writable>
+	</languages>
+</soft>

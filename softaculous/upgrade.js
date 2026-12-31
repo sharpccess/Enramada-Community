@@ -1,0 +1,3 @@
+function formcheck(){
+	return true;
+}
