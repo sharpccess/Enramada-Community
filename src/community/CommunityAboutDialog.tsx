@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
 import { useApp } from "../app/store";
 import { APP_VERSION } from "../app/appVersion";
 import { ENRAMADA_BRAND_URL } from "../core/branding";

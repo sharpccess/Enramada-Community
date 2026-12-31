@@ -6,7 +6,7 @@ import { safeFileName, exportTextFile } from "../platform";
 import { loadCommunityMap } from "./communityApi";
 import { onlineImportUrlFor, SOURCE_CODE_URL } from "./onlineBridge";
 import { CommunityFooter, CommunityFullVersionLink } from "./CommunityFooter";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
 
 export function CommunityView({ id }: { id: string }): JSX.Element {
   const lang = useApp((s) => s.lang);

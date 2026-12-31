@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState } from "react";
-import { cxT, normLang } from "../i18n/cx";
+import { normLang } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
+import { CommunityLangSelect } from "./CommunityLangSelect";
 import { useActiveTab, useApp, useStrings } from "../app/store";
 import {
   ENRAMADA_DEFAULT_LAYOUT,
@@ -42,11 +44,12 @@ export interface CommunityTopBarProps {
   onDownload: () => void;
   onOpenPng: () => void;
   onShare: () => void;
+  onFullVersion: () => void;
   saving?: boolean;
   sharing?: boolean;
 }
 
-export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpenPng, onShare, saving, sharing }: CommunityTopBarProps): JSX.Element {
+export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpenPng, onShare, onFullVersion, saving, sharing }: CommunityTopBarProps): JSX.Element {
   const S = useStrings();
   const lang = useApp((s) => s.lang);
   const tab = useActiveTab();
@@ -236,6 +239,10 @@ export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpen
           <button type="button" className="cm-tb-btn" data-testid="cm-photo-catalog" onClick={() => openPhotoCatalogSource()}>{cxT(lang, "Catálogo de fotos", "Photo catalog", "Catálogo de fotos", "Catalogue photo", "Fotokatalog")}</button>
         </div>
         <div className="cm-tb-group cm-tb-right" role="group" aria-label={cxT(lang, "Ayuda", "Help", "Ajuda", "Aide", "Hilfe")}>
+          <button type="button" className="cm-tb-btn cm-tb-full" data-testid="cm-full-version" onClick={onFullVersion}>
+            {cxT(lang, "Versión completa", "Full version", "Versão completa", "Version complète", "Vollständige Version")}
+          </button>
+          <CommunityLangSelect testId="editor-lang-select" className="cm-lang-tb" />
           <button type="button" className="cm-tb-btn" data-testid="cm-paste-list" onClick={() => openDialog({ kind: "paste" })}>{cxT(lang, "Pegar lista", "Paste list", "Colar lista", "Coller une liste", "Liste einfügen")}</button>
         </div>
       </header>

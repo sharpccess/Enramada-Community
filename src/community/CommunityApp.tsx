@@ -10,7 +10,7 @@ import { PhotoCatalogHost } from "../app/components/PhotoCatalogHost";
 import { DashboardPanel } from "../app/components/DashboardPanel";
 import { ENRAMADA_DEFAULT_LAYOUT, buildIndex, clampTitle, newStarterDoc, parseDoc, serializeDoc, type EnramadaDoc } from "../app/doc";
 import { activeTabOf, useActiveTab, useApp, useStrings } from "../app/store";
-import { cxT } from "../i18n/cx";
+import { cmT, cmT as cxT } from "./communityI18n";
 import { APP_VERSION } from "../app/appVersion";
 import { htmlToPlain, plainToRichHtml, richHasContent, sanitizeRichHtml } from "../core/richtext";
 import { MAX_TEXT_CONTENT, contentBlocksOf, newContentBlockId, type NodeContentBlock } from "../core/content";
@@ -25,6 +25,7 @@ import { CommunityShareDialog } from "./CommunityShareDialog";
 import { CommunityView } from "./CommunityView";
 import { CommunityFooter } from "./CommunityFooter";
 import { CommunityTopBar } from "./CommunityTopBar";
+import { CommunityFullVersionDialog } from "./CommunityFullVersionDialog";
 
 type Route =
   | { kind: "home" }
@@ -172,6 +173,7 @@ function CommunityEditor({
   const [saving, setSaving] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [shareTarget, setShareTarget] = useState<{ title: string; viewUrl: string } | null>(null);
+  const [fullVersionOpen, setFullVersionOpen] = useState(false);
   const [openMapsOpen, setOpenMapsOpen] = useState(false);
   const [pngOpen, setPngOpen] = useState(false);
   const [dashboardOpen, setDashboardOpen] = useState(false);
@@ -456,6 +458,7 @@ function CommunityEditor({
         onShare={() => void handleShare()}
         onDownload={() => void handleDownload()}
         onOpenPng={() => setPngOpen(true)}
+        onFullVersion={() => setFullVersionOpen(true)}
         saving={saving}
         sharing={sharing}
       />
@@ -505,6 +508,7 @@ function CommunityEditor({
         viewUrl={shareTarget?.viewUrl ?? ""}
         onClose={() => setShareTarget(null)}
       />
+      <CommunityFullVersionDialog open={fullVersionOpen} onClose={() => setFullVersionOpen(false)} />
       {saveError ? <span className="cm-sr-only">{saveError}</span> : null}
       <div className="cm-editor-foot">
         <CommunityFooter compact />
@@ -517,12 +521,29 @@ export function CommunityApp(): JSX.Element {
   const [route, setRoute] = useState<Route>(() => initialRoute());
   const [aboutOpen, setAboutOpen] = useState(false);
   const notify = useApp((s) => s.notify);
+  const lang = useApp((s) => s.lang);
 
   useEffect(() => {
     const onPop = (): void => setRoute(initialRoute());
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    if (route.kind === "viewer") return;
+    try {
+      document.title = cmT(
+        lang,
+        "Enramada Community — Mapas mentales en tu servidor",
+        "Enramada Community — Mind maps on your server",
+        "Enramada Community — Mapas mentais no seu servidor",
+        "Enramada Community — Cartes mentales sur votre serveur",
+        "Enramada Community — Mindmaps auf deinem Server",
+      );
+    } catch {
+      // sin document
+    }
+  }, [lang, route.kind]);
 
   if (route.kind === "viewer") {
     return (

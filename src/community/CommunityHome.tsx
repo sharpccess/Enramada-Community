@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
+import { CommunityLangSelect } from "./CommunityLangSelect";
+import { CommunityFullVersionDialog } from "./CommunityFullVersionDialog";
 import { useApp } from "../app/store";
 import { APP_VERSION } from "../app/appVersion";
 import { deleteCommunityMap, listCommunityMaps, loadCommunityMap, type CommunityMapMeta, resolveCommunityUrl } from "./communityApi";
@@ -38,6 +40,7 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
   const [shareMap, setShareMap] = useState<CommunityMapMeta | null>(null);
+  const [fullOpen, setFullOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   const refresh = useCallback(async (): Promise<void> => {
@@ -113,6 +116,10 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
           <span>Enramada <b>Community</b></span>
         </a>
         <nav className="cm-home-nav" aria-label={cxT(lang, "Enlaces", "Links", "Links", "Liens", "Links")}>
+          <button type="button" className="cm-link-btn cm-link-full" data-testid="home-full-version" onClick={() => setFullOpen(true)}>
+            {cxT(lang, "Versión completa", "Full version", "Versão completa", "Version complète", "Vollständige Version")}
+          </button>
+          <CommunityLangSelect testId="home-lang-select" />
           <button type="button" className="cm-link-btn" data-testid="home-about" onClick={onAbout}>
             {cxT(lang, "Acerca de", "About", "Sobre", "À propos", "Über")}
           </button>
@@ -212,6 +219,7 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
         viewUrl={shareMap ? resolveCommunityUrl(shareMap.viewUrl) : ""}
         onClose={() => setShareMap(null)}
       />
+      <CommunityFullVersionDialog open={fullOpen} onClose={() => setFullOpen(false)} />
       <div className="cm-home-foot-wrap">
         <CommunityFooter />
         <span className="cm-version">v{APP_VERSION} Community · AGPL-3.0-only</span>

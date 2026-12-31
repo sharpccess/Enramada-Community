@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
 import { useApp } from "../app/store";
 import { parseDoc } from "../app/doc";
 import { listCommunityMaps, type CommunityMapMeta } from "./communityApi";

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
 import { useApp } from "../app/store";
 import { CommunityFullVersionLink } from "./CommunityFooter";
 

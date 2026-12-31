@@ -8,7 +8,7 @@ import { enramadaBounds, shiftEnramadaMap } from "../core/model";
 import { preloadEnramadaImages } from "../core/render";
 import { safeFileName, exportBinaryFile } from "../platform";
 import { buildIndex, clampTitle } from "../app/doc";
-import { cxT } from "../i18n/cx";
+import { cmT as cxT } from "./communityI18n";
 import { useApp } from "../app/store";
 import { ENRAMADA_BRAND_URL } from "../core/branding";
 
