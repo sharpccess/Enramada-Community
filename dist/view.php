@@ -16,6 +16,8 @@ function view_valid_id($raw): ?string {
 
 $id = view_valid_id(isset($_GET['id']) ? $_GET['id'] : (isset($_GET['view']) ? $_GET['view'] : null));
 $dataDir = getenv('ENRAMADA_DATA_DIR');
+if ((!is_string($dataDir) || trim($dataDir) === '') && isset($_SERVER['ENRAMADA_DATA_DIR'])) $dataDir = $_SERVER['ENRAMADA_DATA_DIR'];
+if ((!is_string($dataDir) || trim($dataDir) === '') && isset($_ENV['ENRAMADA_DATA_DIR'])) $dataDir = $_ENV['ENRAMADA_DATA_DIR'];
 if (!is_string($dataDir) || trim($dataDir) === '') $dataDir = __DIR__ . DIRECTORY_SEPARATOR . 'data';
 $file = $id !== null ? rtrim($dataDir, "/\\") . DIRECTORY_SEPARATOR . 'maps' . DIRECTORY_SEPARATOR . $id . '.enramada' : '';
 if ($id === null || $file === '' || !is_file($file)) {

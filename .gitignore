@@ -1,5 +1,8 @@
 node_modules/
-data/maps/
+data/maps/*
+!data/maps/.gitkeep
+dist/data/maps/*
+!dist/data/maps/.gitkeep
 *.log
 .DS_Store
 Thumbs.db

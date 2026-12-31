@@ -155,9 +155,7 @@ function CommunityEditor({
   initialName?: string;
   onHome: () => void;
   onAbout: () => void;
-}): JSX.Element {
-  const S = useStrings();
-  const lang = useApp((s) => s.lang);
+}): JSX.Element {  const lang = useApp((s) => s.lang);
   const notify = useApp((s) => s.notify);
   const tab = useActiveTab();
   const [booted, setBooted] = useState(false);

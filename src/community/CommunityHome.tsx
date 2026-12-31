@@ -3,7 +3,7 @@ import { cxT } from "../i18n/cx";
 import { useApp } from "../app/store";
 import { APP_VERSION } from "../app/appVersion";
 import { deleteCommunityMap, listCommunityMaps, loadCommunityMap, type CommunityMapMeta, resolveCommunityUrl } from "./communityApi";
-import { ONLINE_IMPORT_PAGE_URL, openOnlineImport, SOURCE_CODE_LABEL, SOURCE_CODE_URL } from "./onlineBridge";
+import { ONLINE_IMPORT_PAGE_URL, openOnlineImport, SOURCE_CODE_URL } from "./onlineBridge";
 import { CommunityFooter } from "./CommunityFooter";
 import { parseDoc } from "../app/doc";
 

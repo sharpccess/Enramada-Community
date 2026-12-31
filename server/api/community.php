@@ -19,6 +19,8 @@ function community_json(int $status, array $body): void {
 
 function community_data_dir(): string {
     $env = getenv('ENRAMADA_DATA_DIR');
+    if ((!is_string($env) || trim($env) === '') && isset($_SERVER['ENRAMADA_DATA_DIR'])) $env = $_SERVER['ENRAMADA_DATA_DIR'];
+    if ((!is_string($env) || trim($env) === '') && isset($_ENV['ENRAMADA_DATA_DIR'])) $env = $_ENV['ENRAMADA_DATA_DIR'];
     if (is_string($env) && trim($env) !== '') return rtrim(trim($env), "/\\");
     return dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
 }
