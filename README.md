@@ -1,126 +1,115 @@
+**English** · [Español](README.es.md)
+
 # Enramada Community Edition
 
-**Editor completo de mapas mentales orgánicos vivos, gratis y de código abierto para instalar en tu propio servidor.** Sin cuentas, sin nube ajena: tus mapas viven en tu casa.
+**The complete editor for living organic mind maps, free and open source, to install on your own server.** No accounts, no external cloud: your maps live at home.
 
-![Portada de Enramada Community](docs/screenshots/01-home.png)
+![Enramada Community home](docs/screenshots/01-home.png)
 
-![Editor de Enramada Community](docs/screenshots/02-editor.png)
+![Enramada Community editor](docs/screenshots/02-editor.png)
 
-![Vista de solo lectura](docs/screenshots/03-view.png)
+![Read-only view](docs/screenshots/03-view.png)
 
-> Versión `0.84.4` · Licencia GNU AGPLv3 (`AGPL-3.0-only`) · [Versión en línea de Enramada](https://enramada.tropikalstudio.com/)
+> Version `0.84.4` · GNU AGPLv3 license (`AGPL-3.0-only`) · [Enramada online version](https://enramada.tropikalstudio.com/)
 
 ---
 
-## Qué es
+## What it is
 
-Enramada Community es la edición local y open source de **Enramada**. Incluye el editor visual completo para crear mapas mentales animados y guardarlos **solo en el servidor donde la instales**:
+Enramada Community is the local, open-source edition of **Enramada**. It includes the full visual editor to create animated mind maps and save them **only on the server where you install it**:
 
-- Temas, fondos vivos, estilos de nodo y de nexo, trazados y disposiciones (Automática, Derecha, Radial, Libre…).
-- TextArt, SmartArt (fichas, actividades interactivas con imagen, quiz…), Tablero analítico, efectos y estilos clásicos.
-- Imágenes en nodos, iconos ilustrados (biblioteca incluida), notas ricas, contenido de nodo (texto, tablas, KPIs, tareas, presupuestos, quizzes…), relaciones y organización por arrastre.
-- Guardar y abrir en **este servidor** (archivos `.enramada` en `data/maps/`, sin base de datos).
-- Descargar y cargar archivos `.enramada` para llevarlos entre instalaciones.
-- **Publicar / Compartir** cualquier mapa guardado: la acción visible en la lista de mapas y en el editor guarda el mapa en tu servidor y abre un diálogo con su liga pública de solo lectura (`view.php?id=…`) y el botón «Copiar liga». Sin cuentas y sin nube de Tropikal.
-- **Vista de solo lectura** de cada mapa en tu propio servidor (`view.php?id=…`), con el pie «Hecho con Enramada», el botón «Abrir en Enramada» y la línea visible «Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com».
-- **Exportación PNG** con la banda y marca de Enramada (única exportación incluida en Community).
-- 11 idiomas (es, en, pt, fr, de, ko, zh, ja, it, id, vi).
+- Themes, living backgrounds, node and link styles, routes and layouts (Auto, Right, Radial, Free…).
+- TextArt, SmartArt (cards, interactive activities with images, quizzes…), analytical Board, effects and classic styles.
+- Images on nodes, illustrated icons (library included), rich notes, node content (text, tables, KPIs, tasks, budgets, quizzes…), relationships and drag-and-drop organization.
+- Save and open on **this server** (`.enramada` files in `data/maps/`, no database).
+- Download and load `.enramada` files to move them between installations.
+- **Publish / Share** any saved map: the visible action in the map list and in the editor saves the map on your server and opens a dialog with its public read-only link (`view.php?id=…`) and the **Copy link** button. No accounts and no Tropikal cloud.
+- **Read-only view** of each map on your own server (`view.php?id=…`), with the permanent **«Hecho con Enramada»** footer, the **Open in Enramada** button and the visible line **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**.
+- **PNG export** with the Enramada brand band and mark (the only export included in Community).
+- 11 languages (es, en, pt, fr, de, ko, zh, ja, it, id, vi).
 
-## Lo que NO incluye (y no viaja en este repo)
+## What it does NOT include (and does not ship in this repo)
 
-La edición Community no contiene código ni interfaces de:
+The Community edition contains no code or interfaces for:
 
-- registro, inicio de sesión o cuentas de usuario;
-- guardado en la nube de Tropikal (no hay opción ni llamada de nube; tus mapas nunca se suben a servidores de Tropikal por sí solos);
-- colaboración en vivo / salas;
-- el modo Presentar (la reproducción a pantalla completa queda exclusiva de la versión en línea);
-- exportación de vídeo o MP4;
-- generación de documentos, PDF, HTML/sitio, Markdown, OPML o KillerPoint;
-- exportación a PowerPoint o importación de PowerPoint;
-- narración, voz, audio del mapa o música;
-- planes, pagos o suscripciones;
-- los MCP públicos/en línea de Enramada;
-- telemetría o llamadas ocultas. Solo hay una comprobación manual de actualizaciones (enlace a Releases, `Acerca de`).
+- registration, sign-in or user accounts;
+- Tropikal cloud storage (there is no cloud option or call; your maps are never uploaded to Tropikal servers on their own);
+- live collaboration / rooms;
+- Present mode (full-screen presentation is exclusive to the online version);
+- video or MP4 export;
+- document, PDF, HTML/site, Markdown, OPML or KillerPoint generation;
+- PowerPoint export or PowerPoint import;
+- narration, voice, map audio or music;
+- plans, payments or subscriptions;
+- Enramada's public/online MCP servers;
+- telemetry or hidden calls. The only network check is a manual update link (Releases link, `About`).
 
-## Diferencia con la versión en línea
+## Difference from the online version
 
-La Community trae **el editor visual completo**. La [versión en línea](https://enramada.tropikalstudio.com/) agrega comodidades que necesitan servidores de Tropikal: guardado en la nube y Mis Proyectos, colaboración en vivo, vídeo/MP4, documentos, PowerPoint, narración, cuentas/planes y los MCP para agentes. El formato `.enramada` es 100 % compatible en ambos sentidos.
+Community brings **the full visual editor**. The [online version](https://enramada.tropikalstudio.com/) adds conveniences that need Tropikal's servers: cloud storage and My Projects, live collaboration, video/MP4, documents, PowerPoint, narration, accounts/plans and the MCP servers for agents. The `.enramada` format is 100% compatible both ways.
 
-## Instalación en un paso
+## One-step installation
 
-### Opción A — Subir el zip a tu hosting PHP
+### Option A — Upload the zip to your PHP hosting
 
-1. Descarga [`release/enramada-community-0.84.4.zip`](release/enramada-community-0.84.4.zip) (también como Release en GitHub).
-2. Descomprime el contenido en la carpeta pública de tu hosting PHP (por ejemplo `public_html/`). **No hace falta compilar ni instalar dependencias.**
-3. Abre tu URL. Listo: crea un mapa, guarda, cierra y vuelve a entrar; sigue ahí.
+1. Download [`release/enramada-community-0.84.4.zip`](release/enramada-community-0.84.4.zip) (also available as a GitHub Release).
+2. Extract the contents into the public folder of your PHP hosting (for example `public_html/`). **No build step or dependency installation is required.**
+3. Open your URL. Done: create a map, save, close and come back; it is still there.
 
-Requisitos: PHP 7.4 o superior (probado en PHP 8.x), extensión JSON estándar y escritura en la carpeta `data/` (`chmod -R 775 data` o `777` según tu hosting). No necesita base de datos.
-En el zip, `data/.htaccess` bloquea el acceso web directo a los mapas en Apache; en Nginx añade `location ^~ /data/ { deny all; return 404; }`.
+Requirements: PHP 7.4 or newer (tested on PHP 8.x), standard JSON extension and a writable `data/` folder (`chmod -R 775 data` or `777` depending on your hosting). No database needed.
+In the zip, `data/.htaccess` blocks direct web access to maps on Apache; on Nginx add `location ^~ /data/ { deny all; return 404; }`.
 
-### Opción B — Docker (un solo comando)
+### Option B — Docker (one command)
 
 ```bash
 docker compose up --build -d
 ```
 
-Abre [http://localhost:8080](http://localhost:8080). Los mapas se guardan en el volumen `enramada-data` y persisten al reiniciar el contenedor.
+Open [http://localhost:8080](http://localhost:8080). Maps are stored in the `enramada-data` volume and persist across container restarts.
 
-Alternativa sin Compose:
+Alternative without Compose:
 
 ```bash
 docker build -t enramada-community . && docker run -d --name enramada-community -p 8080:80 -v enramada-data:/var/lib/enramada enramada-community
 ```
 
-## Puente con la versión en línea
+## Bridge to the online version
 
-- En cada mapa y en su vista de solo lectura hay un botón **«Abrir en Enramada ↗»** que lleva a la versión en línea con el mapa importado (o a la página de importación `https://enramada.tropikalstudio.com/importar/?from=community` si el mapa es muy grande).
-- El diálogo de **Publicar / Compartir** y la vista de solo lectura muestran, sin buscarla, la línea **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**, que lleva a la versión completa en línea con el mapa.
-- Todas las vistas de solo lectura muestran el pie permanente **«Hecho con Enramada»** enlazado a la versión en línea. En Community no se puede quitar.
-- Puedes descargar un `.enramada` de esta instalación, llevarlo a otra o abrirlo en la versión en línea: se abre idéntico.
+- On every map and in its read-only view there is an **«Open in Enramada ↗»** button that opens the online version with the map imported (or the import page `https://enramada.tropikalstudio.com/importar/?from=community` if the map is too large).
+- The **Publish / Share** dialog and the read-only view show, without having to look for it, the line **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**, which links to the full online version with the map.
+- Every read-only view shows the permanent **«Hecho con Enramada»** footer linked to the online version. It cannot be removed in Community.
+- You can download an `.enramada` from this installation, move it to another one or open it in the online version: it opens identically.
 
-## Desarrollo local
+## Local development
 
 ```bash
 npm install
-npm run dev      # servidor de desarrollo Vite
-npm run build    # compila en dist/ y copia PHP + assets (carpeta lista para subir)
+npm run dev      # Vite development server
+npm run build    # builds into dist/ and copies PHP + assets (ready-to-upload folder)
 ```
 
-El build usa Vite + React + TypeScript. La app se sirve como archivos estáticos más dos archivos PHP (`api/community.php` y `view.php`).
+The build uses Vite + React + TypeScript. The app is served as static files plus two PHP files (`api/community.php` and `view.php`).
 
-Para probar el build sin Apache:
+To test the build without Apache:
 
 ```bash
 npm run build
 php -S 127.0.0.1:8080 -t dist
 ```
 
-## Estructura del repo
+## Repository structure
 
-- `src/` — código de la app Community (editor, núcleo visual, componentes e i18n saneado).
-- `public/` — fuentes, iconos y catálogos estáticos (con sus licencias).
-- `server/` — `api/community.php` (guardar/leer/borrar `.enramada` en disco), `view.php` (vista de solo lectura) y `.htaccess` de protección.
-- `dist/` — copia compilada lista para subir al hosting (incluye PHP y estáticos).
-- `release/` — zip de instalación de esta versión.
-- `Dockerfile`, `docker-compose.yml` — vía Docker de un solo comando.
-- `LICENSE`, `NOTICE` — licencia AGPLv3 y avisos de marca/terceros.
+- `src/` — Community app code (editor, visual core, components and sanitized i18n).
+- `public/` — fonts, icons and static catalogs (with their licenses).
+- `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view) and protective `.htaccess`.
+- `dist/` — compiled copy ready to upload to hosting (includes PHP and static assets).
+- `release/` — installation zip for this version.
+- `Dockerfile`, `docker-compose.yml` — one-command Docker route.
+- `LICENSE`, `NOTICE` — AGPLv3 license and trademark/third-party notices.
 
-## Licencia, marca y soporte
+## License, trademark and support
 
-- **Código:** GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). Texto completo en [LICENSE](LICENSE). Si ejecutas una versión modificada como servicio de red, la sección 13 exige ofrecer el código fuente correspondiente a tus usuarios.
-- **Marca:** el código es libre, pero el nombre y el logo «Enramada» / «Tropikal Enramada» / «Tropikal Studio» son marcas de Tropikal Studio. Los forks deben usar otro nombre y no implicar respaldo. Conserva visible el pie «Hecho con Enramada» en las vistas de solo lectura.
-- **Soporte:** se entrega tal cual, sin garantía. El soporte y los errores se atienden únicamente a través de los issues del repositorio: https://github.com/sharpccess/enramada-community/issues
-- **Actualizaciones:** no hay autoactualización ni llamadas de telemetría; consulta manualmente [Releases](https://github.com/sharpccess/enramada-community/releases).
-
----
-
-## English summary
-
-**Enramada Community** is the free, open-source, self-hosted edition of [Enramada](https://enramada.tropikalstudio.com/): the full visual editor for living organic mind maps, with maps stored only on your own server (`.enramada` files in `data/maps/`, no database, no accounts, no external cloud, no telemetry).
-
-- **Included:** full visual editor (themes, living backgrounds, TextArt, SmartArt, boards, effects, node images, bundled icon library, rich notes, node content, relationships), server-side save/open, **Publish / Share** with a copyable public read-only link on your own server, download/load `.enramada`, read-only view on your server, PNG export with Enramada brand band, and the “Made with Enramada” / “Open in Enramada” bridge to the online edition. The share dialog and read-only view visibly link to the full online version (video, documents, PowerPoint, narration and collaboration).
-- **Not included (absent from this repo):** accounts/login, Tropikal cloud storage, Present mode (full-screen presentation is online-only), live collaboration, video/MP4 export, document/PDF/HTML/Markdown/OPML/KillerPoint generation, PowerPoint import/export, narration/audio/music, plans/payments, Tropikal MCP servers, telemetry.
-
-**One-step install:** upload and extract `release/enramada-community-0.84.4.zip` into any PHP 7.4+ hosting with a writable `data/` directory; or run `docker compose up --build -d` and open http://localhost:8080. The `.enramada` format is fully compatible with the online edition.
-
-**License:** GNU AGPLv3 only (`AGPL-3.0-only`, see [LICENSE](LICENSE)). The name and logo “Enramada” are trademarks of Tropikal Studio; forks must use another name. Keep the “Hecho con Enramada” footer in read-only views. Provided as-is without warranty; support via repository issues only.
+- **Code:** GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). Full text in [LICENSE](LICENSE). If you run a modified version as a network service, section 13 requires you to offer the corresponding source code to your users.
+- **Trademark:** the code is free, but the name and logo «Enramada» / «Tropikal Enramada» / «Tropikal Studio» are trademarks of Tropikal Studio. Forks must use another name and must not imply endorsement. Keep the «Hecho con Enramada» footer visible in read-only views.
+- **Support:** provided as-is, without warranty. Support and bugs are handled only through the repository issues: https://github.com/sharpccess/enramada-community/issues
+- **Updates:** no auto-update or telemetry calls; check [Releases](https://github.com/sharpccess/enramada-community/releases) manually.
