@@ -112,4 +112,5 @@ php -S 127.0.0.1:8080 -t dist
 - **Code:** GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). Full text in [LICENSE](LICENSE). If you run a modified version as a network service, section 13 requires you to offer the corresponding source code to your users.
 - **Trademark:** the code is free, but the name and logo «Enramada» / «Tropikal Enramada» / «Tropikal Studio» are trademarks of Tropikal Studio. Forks must use another name and must not imply endorsement. Keep the «Hecho con Enramada» footer visible in read-only views.
 - **Support:** provided as-is, without warranty. Support and bugs are handled only through the repository issues: https://github.com/sharpccess/enramada-community/issues
+- **Contact (business, press & education):** [enramada.tropikalstudio.com/contacto](https://enramada.tropikalstudio.com/contacto/)
 - **Updates:** no auto-update or telemetry calls; check [Releases](https://github.com/sharpccess/enramada-community/releases) manually.
