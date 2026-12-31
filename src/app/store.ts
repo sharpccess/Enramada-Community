@@ -126,9 +126,9 @@ import {
   type EnramadaGroup,
 } from "../core/model";import { cleanEnramadaSpacing, ENRAMADA_SPACING_DEFAULT, autoLayoutForMap, recolocar as coreRecolocar, recolocarIfOverlapped } from "../core/layout";import { enramadaNodeTerritory } from "../core/layoutScale";import { smartArtExampleFor, type SmartArt, type SmartArtLayout } from "../core/smartArt";import { TABLERO_LABELS, TABLERO_MAX_COLUMNAS, TABLERO_MAX_FILAS, cleanTablero, defaultTablero, emptyTablero, tableroConvertir, tableroEsRejilla, type Tablero, type TableroTipo } from "../core/tablero";import { nodeBreakdownOf } from "../core/breakdown";import { ENRAMADA_BREAKDOWN_MAX_TEXT } from "../core/breakdownModel";import { activitySummaryItems, starterSmartArtActivity } from "../core/smartArtActivity";
 import type { NodeContentBlock } from "../core/content";
-import type { EnramadaEffectId, EnramadaWorldId } from "../core/model";import { cleanNodeSensationStrength, type EnramadaSensationChoice } from "../core/sensations";import { cleanLook, type EnramadaLookId } from "../core/look";import { cleanPresentCamera, samePresentCamera, type PresentCameraPref } from "../core/presentCamera";import { cleanPresentTraceMode, samePresentTraceMode, type PresentTraceMode } from "../core/presentTrace";
+import type { EnramadaEffectId, EnramadaWorldId } from "../core/model";import { cleanNodeSensationStrength, type EnramadaSensationChoice } from "../core/sensations";import { cleanLook, type EnramadaLookId } from "../core/look";
 import { applyAutoEffects as coreApplyAutoEffects, clearAutoEffects as coreClearAutoEffects, type AutoEffectsOptions } from "../core/autoEffects";import { WORLD_BACKDROP, WORLD_CRITTERS, isEnramadaWorld } from "../core/worlds";import { pasteOutlineIntoMap } from "../core/textio";import { applyOutlineText } from "../core/outlineText";import { buildEnramadaTemplate, enramadaTemplateDef, isEnramadaTemplateId, type EnramadaTemplateId } from "../core/templates";import { DESIGN_PRESETS, applyDesignPresetToDoc, applyPresetLookToDoc, findDesignPreset, pickSurprisePreset, type DesignPreset } from "../core/designPresets";
-import { copySubtreeSnapshot, createChildAction, createSiblingAction, deleteAction, dropAction, duplicateAction, pasteSubtreeAction, promoteAction, toggleCollapseAction } from "../core/controller";import { presentOrder, presentStepIndex } from "../core/present";
+import { copySubtreeSnapshot, createChildAction, createSiblingAction, deleteAction, dropAction, duplicateAction, pasteSubtreeAction, promoteAction, toggleCollapseAction } from "../core/controller";
 import { withProjectMeta, withProjectTitle, type EnramadaProjectMetaPatch } from "../core/projectMeta";import { buildShowSteps, cleanShowScript, sameShowScript, type ShowScript } from "../core/show";import { autoZoomFitAll, autoZoomFitBox, autoZoomFitSafe, autoZoomSelectionBox, type AutoZoomView, type ViewerFitOptions } from "../core/autoZoom";import { itemNavModeOf, itemNavRevealNode, itemNavTarget, type ItemNavAction } from "../core/itemNav";import { clampTimelineMs, cleanTimelineOverrides } from "../core/timeline";import { applyOrderedDropLocal, applyOrderedDropManual, type OrderedDropResult } from "../core/orderedDrop";import { applyStudioThemeAttrs, isStudioThemeId, loadStudioTheme, saveStudioTheme, type StudioThemeId } from "./studioThemes";import { HISTORY_LIMIT, MAX_SESSION_TABS, activeTab as activeTabOf, activateTab, baseNameOf, clearTabMultiSelection, cleanPlacementMode, cleanTabLayout, cleanTaskFilter, closeTab as closeTabPure, createTab, findTab, findTabByPath, historyFrames, initialState, linkedCrumbs, makeTab, markTabSaved, moveTab as moveTabPure, nextTab as nextTabPure, normalizePath, patchNavEntry, placementModeOf, popClosedTab, pushClosedTab, pushNavEntry, redoTab as redoTabPure, reopenTab as reopenTabPure, restoreTabs, selectTabByIndex as selectTabByIndexPure, rootSelection, selectedNodeIds, edgeSelectionIds, toggleTabEdgeSelection, setNavIndex, setTabDoc, setTabEdgeSelection, setTabScene, setTabMultiSelection, setTabPresent, setTabSelection, setTabUi, setTabViewport, snapshotClosedTab, tabTitle, undoTab as undoTabPure, updateTab, validSelectionId, ownMapTabCount, type CloseDecision, type ClosedTabSnapshot, type NavEntry, type NavHistory, type PlacementMode, type PresentState, type RestoreEntry, type Tab, type TabCrumb, type TabUi, type TabViewport, type TabsState } from "./tabs";import { cxT, normLang } from "../i18n/cx";import { cxFlat, cxFlatOpt, cxFmt } from "./i18nText";
 
 export { HISTORY_LIMIT };
@@ -762,11 +762,7 @@ export interface AppState {
   setDocLook: (look: EnramadaLookId) => void;
   /** Interruptor «Papel» de acuarela/boceto/tinta (por mapa; true = lienzo crema). */
   setDocLookPaper: (paper: boolean) => void;
-  
-  setDocPresentCamera: (pref: PresentCameraPref | null) => void;
-  /** Trazado de Presentar/exportaciones por mapa ("free" | "structured"); null lo quita
-   *  (vuelve a seguir el modo de colocación del editor). */
-  setDocPresentTrazado: (mode: PresentTraceMode | null) => void;
+
 
   setDocTitle: (title: string) => void;
   /**
@@ -4370,31 +4366,7 @@ export const useApp = create<AppState>()((set, get) => {
       commit(next, {});
     },
 
-    setDocPresentCamera: (pref) => {
-      const st = tabsState();
-      const tab = activeTabOf(st);
-      if (!tab) return;
-      const clean = cleanPresentCamera(pref);
-      if (samePresentCamera(tab.doc.presentCamera, clean)) return;
-      coalesce = null;
-      const next = { ...tab.doc };
-      if (clean) next.presentCamera = clean;
-      else delete next.presentCamera;
-      commit(next, {});
-    },
 
-    setDocPresentTrazado: (mode) => {
-      const st = tabsState();
-      const tab = activeTabOf(st);
-      if (!tab) return;
-      const clean = cleanPresentTraceMode(mode);
-      if (samePresentTraceMode(tab.doc.presentTrazado, clean)) return;
-      coalesce = null;
-      const next = { ...tab.doc };
-      if (clean) next.presentTrazado = clean;
-      else delete next.presentTrazado;
-      commit(next, {});
-    },
 
     setTimelineOverrides: (overrides) => {
       const st = tabsState();
@@ -4561,19 +4533,7 @@ export const useApp = create<AppState>()((set, get) => {
         if (arranged) get().fitView();
         return;
       }
-      /* Volver a Libre conserva las posiciones actuales. Si el mapa traía un
-         trazado de Presentar forzado a Estructurado (p. ej. importaciones
-         antiguas), Libre manda y se limpia el override. */
-      if (tab.doc.presentTrazado === "structured") {
-        const nextDoc = { ...tab.doc };
-        delete nextDoc.presentTrazado;
-        commit(nextDoc, {});
-        const st2 = tabsState();
-        const t2 = activeTabOf(st2);
-        if (t2) commitTabs(setTabUi(st2, t2.id, { mode: next }));
-        syncDocLayoutPrefs(tab.id, null, next);
-        return;
-      }
+
       commitTabs(setTabUi(st, tab.id, { mode: next }));
       syncDocLayoutPrefs(tab.id, null, next);
     },

@@ -4,6 +4,7 @@ import { useApp } from "../app/store";
 import { APP_VERSION } from "../app/appVersion";
 import { deleteCommunityMap, listCommunityMaps, loadCommunityMap, type CommunityMapMeta, resolveCommunityUrl } from "./communityApi";
 import { ONLINE_IMPORT_PAGE_URL, openOnlineImport, SOURCE_CODE_URL } from "./onlineBridge";
+import { CommunityShareDialog } from "./CommunityShareDialog";
 import { CommunityFooter } from "./CommunityFooter";
 import { parseDoc } from "../app/doc";
 
@@ -36,6 +37,7 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
+  const [shareMap, setShareMap] = useState<CommunityMapMeta | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   const refresh = useCallback(async (): Promise<void> => {
@@ -188,6 +190,9 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
                     <a className="btn" data-testid="home-map-view" href={resolveCommunityUrl(m.viewUrl)} target="_blank" rel="noopener noreferrer">
                       {cxT(lang, "Ver", "View", "Ver", "Voir", "Ansehen")}
                     </a>
+                    <button type="button" className="btn cm-map-pub" data-testid="home-map-share" disabled={busyId === m.id} onClick={() => setShareMap(m)}>
+                      {cxT(lang, "Publicar / Compartir", "Publish / Share", "Publicar / Compartilhar", "Publier / Partager", "Veröffentlichen / Teilen")}
+                    </button>
                     <button type="button" className="btn" data-testid="home-map-online" disabled={busyId === m.id} onClick={() => void openInOnline(m.id)}>
                       {cxT(lang, "Abrir en Enramada ↗", "Open in Enramada ↗", "Abrir no Enramada ↗", "Ouvrir dans Enramada ↗", "In Enramada öffnen ↗")}
                     </button>
@@ -201,6 +206,12 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
           )}
         </section>
       </main>
+      <CommunityShareDialog
+        open={!!shareMap}
+        title={shareMap?.title ?? ""}
+        viewUrl={shareMap ? resolveCommunityUrl(shareMap.viewUrl) : ""}
+        onClose={() => setShareMap(null)}
+      />
       <div className="cm-home-foot-wrap">
         <CommunityFooter />
         <span className="cm-version">v{APP_VERSION} Community · AGPL-3.0-only</span>

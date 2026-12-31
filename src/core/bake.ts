@@ -24,8 +24,8 @@
 import type { EnramadaMap } from "./model";
 import type { AnalysisRenderView } from "./analysisRender";
 import { EnramadaRenderer } from "./render";
+
 import { drawWatermarkChip } from "./watermark";
-import type { PresentRenderTrace } from "./presentTrace";
 
 export interface EnramadaBakeImage {
   dataUrl: string;
@@ -69,9 +69,7 @@ export interface EnramadaBakeOptions {
    *  como chip en la esquina inferior derecha del canvas final. Ausente/false
    *  = sin marca; la app lo activa en el plan gratuito. */
   watermark?: boolean;
-  /** Trazado de Presentar (Libre/Estructurado): esqueleto de nexos y contorno
-   *  de grupos del renderer. Ausente/null = aspecto orgánico actual. */
-  trace?: PresentRenderTrace | null;
+
 }
 
 /** Lado mayor por defecto del horneado clásico (2560 px). */
@@ -194,15 +192,15 @@ export function bakeEnramadaPng(
         : 1400;
     /* Ya crecido (skipGrowth): todas las aristas al 100 % y los pods a escala 1.
      * El paso fijo asienta los cables antes de congelar el fotograma. */
-    const trace = opts.trace ?? null;
+
     eng = new EnramadaRenderer(map, {
       nowMs: 0,
       reducedMotion: false,
       skipGrowth: true,
       perfProfile: "high",
       perfContext: "view",
-      treeSkeleton: trace?.treeSkeleton ?? null,
-      groupContour: trace?.groupContour ?? "organic",
+      treeSkeleton: null,
+      groupContour: "organic",
     });
     for (let t = 0; t <= settle; t += 16) eng.step(t, null);
     ctx.setTransform(1, 0, 0, 1, 0, 0);

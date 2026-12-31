@@ -1,24 +1,24 @@
-/**
- * Tropikal Enramada — CATÁLOGO FOTOGRÁFICO (lado app: DOM, canvas, estado UI).
- *
- * Flujo:
- *  1. Disparo: drop web (captura SÍNCRONA de `webkitGetAsEntry()` en el evento
- *     `drop`; recorre carpetas recursivamente; fallback a `dataTransfer.files`),
- *     input múltiple / `webkitdirectory`, o rutas de escritorio (Tauri).
- *  2. Elección en drop: «Crear catálogo de fotos» vs «Añadir al mapa actual»
- *     (conserva el flujo previo `addPicturesFromFiles`).
- *  3. Diálogo del catálogo: prepara las fotos en canvas (lado máx. 1920,
- *     calidad 0.8 WebP —o JPEG si WebP no está disponible—, reintentos si
- *     supera 2.4 M chars), muestra progreso, nº de fotos, peso total estimado,
- *     aviso + confirmación explícita si supera 5 MB, y lista de archivos
- *     inválidos con motivo. Límite atómico de 100 fotos.
- *  4. Confirmar: construye el doc puro (`core/photoCatalog`) y lo abre en una
- *     pestaña nueva en modo Libre (las posiciones del catálogo no se
- *     recolocan al editar; `presentTrazado:"structured"` viaja en el doc).
- *
- * Lightbox: `openPhotoLightbox(node)` lo pinta `PhotoCatalogHost`.
- * Reordenar en lienzo: `handleCatalogStageDrop(...)` desde Stage.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { create } from "zustand";
 import {
   PHOTO_CATALOG_MAX_PHOTOS,

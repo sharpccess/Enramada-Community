@@ -23,7 +23,7 @@
 import type { EnramadaLifeSettings } from "./life";
 import type { EnramadaMap } from "./model";
 import { EnramadaRenderer } from "./render";
-import type { PresentRenderTrace } from "./presentTrace";
+
 import { drawWatermarkChip } from "./watermark";
 
 /** Factor de escala del PNG de captura (2× nítido). */
@@ -75,8 +75,7 @@ export interface CaptureOptions {
    *  como chip en la esquina inferior derecha del PNG final (también con
    *  recorte). Ausente/false = sin marca; la app lo activa en el plan gratuito. */
   watermark?: boolean;
-  /** Trazado de Presentar (Libre/Estructurado) del renderer. */
-  trace?: PresentRenderTrace | null;
+
 }
 
 function clampNum(v: number, lo: number, hi: number): number {
@@ -206,8 +205,8 @@ export function renderCaptureDataUrl(map: EnramadaMap, opts: CaptureOptions): st
       perfProfile: "high",
       perfContext: "view",
       life: opts.life,
-      treeSkeleton: opts.trace?.treeSkeleton ?? null,
-      groupContour: opts.trace?.groupContour ?? "organic",
+      treeSkeleton: null,
+      groupContour: "organic",
     });
     /* Asienta cables/cadenas/cintas hasta el fotograma actual (como el motor
      * vivo del Stage); con reduced-motion no hay física que asentar. */

@@ -15,12 +15,13 @@ import { APP_VERSION } from "../app/appVersion";
 import { htmlToPlain, plainToRichHtml, richHasContent, sanitizeRichHtml } from "../core/richtext";
 import { MAX_TEXT_CONTENT, contentBlocksOf, newContentBlockId, type NodeContentBlock } from "../core/content";
 import { safeFileName, exportTextFile } from "../platform";
-import { loadCommunityMap, saveCommunityMap, communityViewHref } from "./communityApi";
+import { loadCommunityMap, saveCommunityMap, communityViewHref, resolveCommunityUrl } from "./communityApi";
 import { onlineImportUrlFor, openOnlineImport } from "./onlineBridge";
 import { CommunityHome } from "./CommunityHome";
 import { CommunityMapsDialog } from "./CommunityMapsDialog";
 import { CommunityPngDialog } from "./CommunityPngDialog";
 import { CommunityAboutDialog } from "./CommunityAboutDialog";
+import { CommunityShareDialog } from "./CommunityShareDialog";
 import { CommunityView } from "./CommunityView";
 import { CommunityFooter } from "./CommunityFooter";
 import { CommunityTopBar } from "./CommunityTopBar";
@@ -59,21 +60,25 @@ function mapTitleOf(doc: EnramadaDoc): string {
 
 function CommunitySubBar({
   onSave,
+  onShare,
   onDownload,
   onOpen,
   onHome,
   onAbout,
   onOpenOnline,
   saving,
+  sharing,
   onlineReady,
 }: {
   onSave: () => void;
+  onShare: () => void;
   onDownload: () => void;
   onOpen: () => void;
   onHome: () => void;
   onAbout: () => void;
   onOpenOnline: () => void;
   saving: boolean;
+  sharing: boolean;
   onlineReady: boolean;
 }): JSX.Element {
   const S = useStrings();
@@ -105,6 +110,9 @@ function CommunitySubBar({
       <span className="sub-item sub-file" data-testid="cm-file-name">{tab.fileName ?? tab.title ?? S.file.untitled}{tab.dirty ? " •" : ""}</span>
       <button type="button" className="cm-sub-btn cm-sub-save" data-testid="cm-save-btn" onClick={onSave} disabled={saving}>
         {saving ? cxT(lang, "Guardando…", "Saving…", "Salvando…", "Enregistrement…", "Speichern…") : `💾 ${cxT(lang, "Guardar en servidor", "Save to server", "Salvar no servidor", "Enregistrer sur le serveur", "Auf Server speichern")}`}
+      </button>
+      <button type="button" className="cm-sub-btn cm-sub-pub" data-testid="cm-share-btn" onClick={onShare} disabled={saving || sharing}>
+        {sharing ? cxT(lang, "Publicando…", "Publishing…", "Publicando…", "Publication…", "Wird veröffentlicht…") : cxT(lang, "Publicar / Compartir", "Publish / Share", "Publicar / Compartilhar", "Publier / Partager", "Veröffentlichen / Teilen")}
       </button>
       <button type="button" className="cm-sub-btn" data-testid="cm-download-btn" onClick={onDownload}>
         {cxT(lang, "Descargar .enramada", "Download .enramada", "Baixar .enramada", "Télécharger .enramada", ".enramada herunterladen")}
@@ -162,6 +170,8 @@ function CommunityEditor({
   const [saveError, setSaveError] = useState("");
   const [savedIds, setSavedIds] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [shareTarget, setShareTarget] = useState<{ title: string; viewUrl: string } | null>(null);
   const [openMapsOpen, setOpenMapsOpen] = useState(false);
   const [pngOpen, setPngOpen] = useState(false);
   const [dashboardOpen, setDashboardOpen] = useState(false);
@@ -169,6 +179,7 @@ function CommunityEditor({
   const [richNotesBlockId, setRichNotesBlockId] = useState<string | null>(null);
   const bootedRef = useRef(false);
   const savingRef = useRef(false);
+  const sharingRef = useRef(false);
 
   const setTabMapId = useCallback((tabId: string, mapId: string | null): void => {
     setSavedIds((prev) => {
@@ -256,11 +267,11 @@ function CommunityEditor({
     }
   }, [confirmLoseChanges, lang, notify, openDocFresh]);
 
-  const handleSave = useCallback(async (): Promise<boolean> => {
-    if (savingRef.current) return false;
+  const handleSave = useCallback(async (): Promise<{ id: string; title: string; viewUrl: string } | null> => {
+    if (savingRef.current) return null;
     const st = useApp.getState();
     const t = activeTabOf(st);
-    if (!t) return false;
+    if (!t) return null;
     savingRef.current = true;
     setSaving(true);
     setSaveError("");
@@ -274,17 +285,35 @@ function CommunityEditor({
       }
       setTabMapId(t.id, res.id);
       after.notify(cxT(after.lang, "Mapa guardado en tu servidor.", "Map saved on your server.", "Mapa salvo no seu servidor.", "Carte enregistrée sur votre serveur.", "Karte auf deinem Server gespeichert."));
-      return true;
+      return { id: res.id, title: res.title, viewUrl: res.viewUrl };
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setSaveError(msg);
       useApp.getState().notify(cxT(useApp.getState().lang, "No se pudo guardar en el servidor: {err}", "Couldn't save to the server: {err}", "Não foi possível salvar no servidor: {err}", "Impossible d'enregistrer sur le serveur : {err}", "Speichern auf dem Server fehlgeschlagen: {err}").replace("{err}", msg), "error");
-      return false;
+      return null;
     } finally {
       savingRef.current = false;
       setSaving(false);
     }
   }, [serverId, setTabMapId]);
+
+  const handleShare = useCallback(async (): Promise<void> => {
+    if (sharingRef.current) return;
+    sharingRef.current = true;
+    setSharing(true);
+    try {
+      const saved = await handleSave();
+      if (!saved) return;
+      const after = useApp.getState();
+      const t = activeTabOf(after);
+      const title = saved.title || (t ? mapTitleOf(t.doc) : "Mapa");
+      const viewUrl = resolveCommunityUrl(saved.viewUrl || `view.php?id=${encodeURIComponent(saved.id)}`);
+      setShareTarget({ title, viewUrl });
+    } finally {
+      sharingRef.current = false;
+      setSharing(false);
+    }
+  }, [handleSave]);
 
   const handleDownload = useCallback(async (): Promise<void> => {
     const st = useApp.getState();
@@ -424,9 +453,11 @@ function CommunityEditor({
         onHome={handleLeaveHome}
         onOpenMaps={() => setOpenMapsOpen(true)}
         onSave={() => void handleSave()}
+        onShare={() => void handleShare()}
         onDownload={() => void handleDownload()}
         onOpenPng={() => setPngOpen(true)}
         saving={saving}
+        sharing={sharing}
       />
       <div className="workspace">
         {outlineOpen && <Outline />}
@@ -452,12 +483,14 @@ function CommunityEditor({
       </div>
       <CommunitySubBar
         onSave={() => void handleSave()}
+        onShare={() => void handleShare()}
         onDownload={() => void handleDownload()}
         onOpen={() => setOpenMapsOpen(true)}
         onHome={handleLeaveHome}
         onAbout={onAbout}
         onOpenOnline={handleOpenOnline}
         saving={saving}
+        sharing={sharing}
         onlineReady={!!onlineHref}
       />
       <Dialogs />
@@ -466,6 +499,12 @@ function CommunityEditor({
       <DashboardPanel open={dashboardOpen} doc={tab.doc} lang={lang} onClose={() => setDashboardOpen(false)} />
       <CommunityMapsDialog open={openMapsOpen} onClose={() => setOpenMapsOpen(false)} onOpenServer={openServerMap} onOpenContent={handleOpenContent} />
       <CommunityPngDialog open={pngOpen} doc={tab.doc} onClose={() => setPngOpen(false)} />
+      <CommunityShareDialog
+        open={!!shareTarget}
+        title={shareTarget?.title ?? ""}
+        viewUrl={shareTarget?.viewUrl ?? ""}
+        onClose={() => setShareTarget(null)}
+      />
       {saveError ? <span className="cm-sr-only">{saveError}</span> : null}
       <div className="cm-editor-foot">
         <CommunityFooter compact />

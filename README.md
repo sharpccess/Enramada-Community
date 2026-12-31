@@ -21,7 +21,8 @@ Enramada Community es la edición local y open source de **Enramada**. Incluye e
 - Imágenes en nodos, iconos ilustrados (biblioteca incluida), notas ricas, contenido de nodo (texto, tablas, KPIs, tareas, presupuestos, quizzes…), relaciones y organización por arrastre.
 - Guardar y abrir en **este servidor** (archivos `.enramada` en `data/maps/`, sin base de datos).
 - Descargar y cargar archivos `.enramada` para llevarlos entre instalaciones.
-- **Vista de solo lectura** de cada mapa en tu propio servidor (`view.php?id=…`), con el pie «Hecho con Enramada» y el botón «Abrir en Enramada».
+- **Publicar / Compartir** cualquier mapa guardado: la acción visible en la lista de mapas y en el editor guarda el mapa en tu servidor y abre un diálogo con su liga pública de solo lectura (`view.php?id=…`) y el botón «Copiar liga». Sin cuentas y sin nube de Tropikal.
+- **Vista de solo lectura** de cada mapa en tu propio servidor (`view.php?id=…`), con el pie «Hecho con Enramada», el botón «Abrir en Enramada» y la línea visible «Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com».
 - **Exportación PNG** con la banda y marca de Enramada (única exportación incluida en Community).
 - 11 idiomas (es, en, pt, fr, de, ko, zh, ja, it, id, vi).
 
@@ -32,6 +33,7 @@ La edición Community no contiene código ni interfaces de:
 - registro, inicio de sesión o cuentas de usuario;
 - guardado en la nube de Tropikal (no hay opción ni llamada de nube; tus mapas nunca se suben a servidores de Tropikal por sí solos);
 - colaboración en vivo / salas;
+- el modo Presentar (la reproducción a pantalla completa queda exclusiva de la versión en línea);
 - exportación de vídeo o MP4;
 - generación de documentos, PDF, HTML/sitio, Markdown, OPML o KillerPoint;
 - exportación a PowerPoint o importación de PowerPoint;
@@ -72,6 +74,7 @@ docker build -t enramada-community . && docker run -d --name enramada-community 
 ## Puente con la versión en línea
 
 - En cada mapa y en su vista de solo lectura hay un botón **«Abrir en Enramada ↗»** que lleva a la versión en línea con el mapa importado (o a la página de importación `https://enramada.tropikalstudio.com/importar/?from=community` si el mapa es muy grande).
+- El diálogo de **Publicar / Compartir** y la vista de solo lectura muestran, sin buscarla, la línea **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**, que lleva a la versión completa en línea con el mapa.
 - Todas las vistas de solo lectura muestran el pie permanente **«Hecho con Enramada»** enlazado a la versión en línea. En Community no se puede quitar.
 - Puedes descargar un `.enramada` de esta instalación, llevarlo a otra o abrirlo en la versión en línea: se abre idéntico.
 
@@ -115,8 +118,8 @@ php -S 127.0.0.1:8080 -t dist
 
 **Enramada Community** is the free, open-source, self-hosted edition of [Enramada](https://enramada.tropikalstudio.com/): the full visual editor for living organic mind maps, with maps stored only on your own server (`.enramada` files in `data/maps/`, no database, no accounts, no external cloud, no telemetry).
 
-- **Included:** full visual editor (themes, living backgrounds, TextArt, SmartArt, boards, effects, node images, bundled icon library, rich notes, node content, relationships), server-side save/open, download/load `.enramada`, read-only view on your server, PNG export with Enramada brand band, and the “Made with Enramada” / “Open in Enramada” bridge to the online edition.
-- **Not included (absent from this repo):** accounts/login, Tropikal cloud storage, live collaboration, video/MP4 export, document/PDF/HTML/Markdown/OPML/KillerPoint generation, PowerPoint import/export, narration/audio/music, plans/payments, Tropikal MCP servers, telemetry.
+- **Included:** full visual editor (themes, living backgrounds, TextArt, SmartArt, boards, effects, node images, bundled icon library, rich notes, node content, relationships), server-side save/open, **Publish / Share** with a copyable public read-only link on your own server, download/load `.enramada`, read-only view on your server, PNG export with Enramada brand band, and the “Made with Enramada” / “Open in Enramada” bridge to the online edition. The share dialog and read-only view visibly link to the full online version (video, documents, PowerPoint, narration and collaboration).
+- **Not included (absent from this repo):** accounts/login, Tropikal cloud storage, Present mode (full-screen presentation is online-only), live collaboration, video/MP4 export, document/PDF/HTML/Markdown/OPML/KillerPoint generation, PowerPoint import/export, narration/audio/music, plans/payments, Tropikal MCP servers, telemetry.
 
 **One-step install:** upload and extract `release/enramada-community-0.84.4.zip` into any PHP 7.4+ hosting with a writable `data/` directory; or run `docker compose up --build -d` and open http://localhost:8080. The `.enramada` format is fully compatible with the online edition.
 

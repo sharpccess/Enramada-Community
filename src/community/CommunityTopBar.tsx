@@ -41,10 +41,12 @@ export interface CommunityTopBarProps {
   onSave: () => void;
   onDownload: () => void;
   onOpenPng: () => void;
+  onShare: () => void;
   saving?: boolean;
+  sharing?: boolean;
 }
 
-export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpenPng, saving }: CommunityTopBarProps): JSX.Element {
+export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpenPng, onShare, saving, sharing }: CommunityTopBarProps): JSX.Element {
   const S = useStrings();
   const lang = useApp((s) => s.lang);
   const tab = useActiveTab();
@@ -152,6 +154,7 @@ export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpen
           <button type="button" className="cm-tb-btn" data-testid="cm-templates" onClick={() => openDialog({ kind: "new" })}>{cxT(lang, "Plantillas", "Templates", "Modelos", "Modèles", "Vorlagen")}</button>
           <button type="button" className="cm-tb-btn" data-testid="cm-open" onClick={onOpenMaps}>{cxT(lang, "Abrir", "Open", "Abrir", "Ouvrir", "Öffnen")}</button>
           <button type="button" className="cm-tb-btn cm-tb-primary" data-testid="cm-save" disabled={saving} onClick={onSave}>{saving ? cxT(lang, "Guardando…", "Saving…", "Salvando…", "Enregistrement…", "Speichern…") : `💾 ${cxT(lang, "Guardar", "Save", "Salvar", "Enregistrer", "Speichern")}`}</button>
+          <button type="button" className="cm-tb-btn cm-tb-pub" data-testid="cm-share" disabled={saving || sharing} onClick={onShare}>{sharing ? cxT(lang, "Publicando…", "Publishing…", "Publicando…", "Publication…", "Wird veröffentlicht…") : cxT(lang, "Publicar / Compartir", "Publish / Share", "Publicar / Compartilhar", "Publier / Partager", "Veröffentlichen / Teilen")}</button>
           <button type="button" className="cm-tb-btn" data-testid="cm-download" onClick={onDownload}>{cxT(lang, "Descargar .enramada", "Download .enramada", "Baixar .enramada", "Télécharger .enramada", ".enramada herunterladen")}</button>
           <button type="button" className="cm-tb-btn" data-testid="cm-export-png" onClick={onOpenPng}>{cxT(lang, "Exportar PNG", "Export PNG", "Exportar PNG", "Exporter en PNG", "PNG exportieren")}</button>
         </div>

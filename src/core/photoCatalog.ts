@@ -805,15 +805,15 @@ export function photoCatalogOrder(map: EnramadaMap): EnramadaNode[] {
 
 export type PhotoCatalogReorderMode = "swap" | "insert";
 
-/**
- * Reordena las fotos del catálogo arrastrando `dragId` sobre `targetId`:
- *  - `swap`: intercambia ambas posiciones en la secuencia (por defecto).
- *  - `insert`: quita `dragId` y lo inserta justo antes de `targetId`.
- * El array `nodes` queda raíz → fotos en el nuevo orden (lo que respeta
- * `presentOrder`), se recalculan las posiciones radial/rejilla y se devuelve
- * un mapa nuevo; si no aplica (no son fotos del mismo catálogo, mismo id…)
- * devuelve el MISMO mapa.
- */
+
+
+
+
+
+
+
+
+
 export function reorderPhotoCatalogMap(
   map: EnramadaMap,
   dragId: string,

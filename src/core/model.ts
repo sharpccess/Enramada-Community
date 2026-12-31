@@ -32,8 +32,7 @@
 import { APP_ID, DOC_FORMAT, DOC_VERSION, unwrapMapSource } from "./schema";
 import type { EnramadaLayout } from "./layout";
 import { cleanLook, type EnramadaLookId } from "./look";
-import { cleanPresentCamera, samePresentCamera, type PresentCameraPref } from "./presentCamera";
-import { cleanPresentTraceMode, samePresentTraceMode, type PresentTraceMode } from "./presentTrace";
+
 import {
   cleanEnramadaTextArt,
   defaultEnramadaTextArt,
@@ -2720,11 +2719,7 @@ export interface EnramadaMap {
   look?: EnramadaLookId;
   /** Interruptor «Papel» de acuarela/boceto/tinta (ausente/false = fondo del tema). */
   lookPaper?: boolean;
-  
-  presentCamera?: PresentCameraPref;
-  /** Trazado de Presentar/exportaciones elegido para este mapa (`"free"` | `"structured"`).
-   *  Ausente = sigue el modo de colocación del editor. */
-  presentTrazado?: PresentTraceMode;
+
   /** Color por rama en cascada a hijos y nexos (opt-in; ausente = sólo color por nodo). */
   colorCascade?: boolean;
   /** Modo «mostrar sólo palabras clave»: la etiqueta visible usa `effectiveKeyword` (opt-in; ausente = título). */
@@ -3616,8 +3611,7 @@ export function normalizeEnramadaMap(raw: unknown): EnramadaMap | null {
   const growth = cleanEnramadaGrowth((raw as Record<string, unknown>).growth);
   const look = cleanLook(raw.look);
   const lookPaper = (raw as Record<string, unknown>).lookPaper === true;
-  const presentCamera = cleanPresentCamera((raw as Record<string, unknown>).presentCamera);
-  const presentTrazado = cleanPresentTraceMode((raw as Record<string, unknown>).presentTrazado);
+
   const colorCascade = cleanTypingFlag((raw as Record<string, unknown>).colorCascade);
   const showOnlyKeywords = cleanTypingFlag((raw as Record<string, unknown>).showOnlyKeywords);
   const relationships = cleanRelationships((raw as Record<string, unknown>).relationships, byId.keys());
@@ -3648,8 +3642,7 @@ export function normalizeEnramadaMap(raw: unknown): EnramadaMap | null {
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(lookPaper ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(colorCascade !== undefined ? { colorCascade } : {}),
     ...(showOnlyKeywords !== undefined ? { showOnlyKeywords } : {}),
   };
@@ -3787,8 +3780,7 @@ export function serializeEnramada(map: EnramadaMap): {
   growth?: EnramadaGrowth;
   look?: EnramadaLookId;
   lookPaper?: boolean;
-  presentCamera?: PresentCameraPref;
-  presentTrazado?: PresentTraceMode;
+
   colorCascade?: boolean;
   showOnlyKeywords?: boolean;
   relationships?: Array<Record<string, unknown>>;
@@ -3803,8 +3795,7 @@ export function serializeEnramada(map: EnramadaMap): {
   const card = cleanEnramadaCard((normalized as unknown as { card?: unknown }).card);
   const growth = cleanEnramadaGrowth(normalized.growth);
   const look = cleanLook(normalized.look);
-  const presentCamera = cleanPresentCamera(normalized.presentCamera);
-  const presentTrazado = cleanPresentTraceMode(normalized.presentTrazado);
+
   const colorCascade = cleanTypingFlag(normalized.colorCascade);
   const showOnlyKeywords = cleanTypingFlag(normalized.showOnlyKeywords);
   const relationships = cleanRelationships(normalized.relationships, relationshipNodeIdsOf(normalized.nodes));
@@ -3830,8 +3821,7 @@ export function serializeEnramada(map: EnramadaMap): {
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(normalized.lookPaper === true ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(colorCascade !== undefined ? { colorCascade } : {}),
     ...(showOnlyKeywords !== undefined ? { showOnlyKeywords } : {}),
     ...(relationships.length > 0 ? { relationships: relationships.map((r) => serializeRelationshipFields(r)) } : {}),
@@ -7777,8 +7767,7 @@ const SCENE_MAP_OPTIONAL_KEYS = [
   "growth",
   "look",
   "lookPaper",
-  "presentCamera",
-  "presentTrazado",
+
   "colorCascade",
   "showOnlyKeywords",
 ] as const;
@@ -8269,11 +8258,7 @@ export interface EnramadaDoc {
   look?: EnramadaLookId;
   /** Interruptor «Papel» de acuarela/boceto/tinta (ausente/false = fondo del tema). */
   lookPaper?: boolean;
-  
-  presentCamera?: PresentCameraPref;
-  /** Trazado de Presentar/exportaciones elegido para este mapa (`"free"` | `"structured"`).
-   *  Ausente = sigue el modo de colocación del editor. */
-  presentTrazado?: PresentTraceMode;
+
   /** Color por rama en cascada a hijos y nexos (opt-in; ausente = sólo color por nodo). */
   colorCascade?: boolean;
   /** Modo «mostrar sólo palabras clave»: la etiqueta visible usa `effectiveKeyword` (opt-in; ausente = título). */
@@ -8319,8 +8304,7 @@ export function docToMap(doc: EnramadaDoc): EnramadaMap {
   const growth = cleanEnramadaGrowth(doc.growth);
   const look = cleanLook(doc.look);
   const lookPaper = doc.lookPaper === true;
-  const presentCamera = cleanPresentCamera(doc.presentCamera);
-  const presentTrazado = cleanPresentTraceMode(doc.presentTrazado);
+
   const colorCascade = cleanTypingFlag(doc.colorCascade);
   const showOnlyKeywords = cleanTypingFlag(doc.showOnlyKeywords);
   const relationships = cleanRelationships(doc.relationships, relationshipNodeIdsOf(doc.nodes));
@@ -8344,8 +8328,7 @@ export function docToMap(doc: EnramadaDoc): EnramadaMap {
     && sameEnramadaGrowth(hit.growth, growth)
     && cleanLook(hit.look) === look
     && (hit.lookPaper === true) === lookPaper
-    && samePresentCamera(hit.presentCamera, presentCamera)
-    && samePresentTraceMode(hit.presentTrazado, presentTrazado)
+
     && hit.colorCascade === colorCascade
     && hit.showOnlyKeywords === showOnlyKeywords
   ) {
@@ -8374,8 +8357,7 @@ export function docToMap(doc: EnramadaDoc): EnramadaMap {
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(lookPaper ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(colorCascade !== undefined ? { colorCascade } : {}),
     ...(showOnlyKeywords !== undefined ? { showOnlyKeywords } : {}),
   };
@@ -8408,12 +8390,7 @@ export function withDocMap(doc: EnramadaDoc, map: EnramadaMap): EnramadaDoc {
   const growth = map.growth !== undefined ? cleanEnramadaGrowth(map.growth) : cleanEnramadaGrowth(doc.growth);
   const look = map.look !== undefined ? cleanLook(map.look) : cleanLook(doc.look);
   const lookPaper = map.lookPaper !== undefined ? map.lookPaper === true : doc.lookPaper === true;
-  const presentCamera = map.presentCamera !== undefined
-    ? cleanPresentCamera(map.presentCamera)
-    : cleanPresentCamera(doc.presentCamera);
-  const presentTrazado = map.presentTrazado !== undefined
-    ? cleanPresentTraceMode(map.presentTrazado)
-    : cleanPresentTraceMode(doc.presentTrazado);
+
   /* colorCascade/showOnlyKeywords: el mapa es la fuente (como grupos/relaciones);
      ausentes en el mapa = desactivados (no se resucita el valor viejo del doc). */
   const colorCascade = cleanTypingFlag(map.colorCascade);
@@ -8435,8 +8412,7 @@ export function withDocMap(doc: EnramadaDoc, map: EnramadaMap): EnramadaDoc {
     && sameEnramadaGrowth(doc.growth, growth)
     && cleanLook(doc.look) === look
     && (doc.lookPaper === true) === lookPaper
-    && samePresentCamera(doc.presentCamera, presentCamera)
-    && samePresentTraceMode(doc.presentTrazado, presentTrazado)
+
     && doc.colorCascade === colorCascade
     && doc.showOnlyKeywords === showOnlyKeywords
     && sameRelationships(doc.relationships, relationships)
@@ -8468,8 +8444,7 @@ export function withDocMap(doc: EnramadaDoc, map: EnramadaMap): EnramadaDoc {
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(lookPaper ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(colorCascade !== undefined ? { colorCascade } : {}),
     ...(showOnlyKeywords !== undefined ? { showOnlyKeywords } : {}),
   };
@@ -8485,8 +8460,7 @@ export function withDocMap(doc: EnramadaDoc, map: EnramadaMap): EnramadaDoc {
   if (!growth) delete next.growth;
   if (look === "normal") delete next.look;
   if (!lookPaper) delete next.lookPaper;
-  if (!presentCamera) delete next.presentCamera;
-  if (!presentTrazado) delete next.presentTrazado;
+
   if (colorCascade === undefined) delete next.colorCascade;
   if (showOnlyKeywords === undefined) delete next.showOnlyKeywords;
   /* Proyecto con escenas: el mapa editado se refleja en la escena Enramada activa. */
@@ -8613,8 +8587,7 @@ export function parseEnramadaDoc(text: string, opts?: { keepGotoActions?: boolea
   );
   const look = cleanLook(map.look ?? source.look ?? (raw as Record<string, unknown>).look);
   const lookPaper = ((map as unknown as Record<string, unknown>).lookPaper ?? (source as Record<string, unknown>).lookPaper ?? (raw as Record<string, unknown>).lookPaper) === true;
-  const presentCamera = cleanPresentCamera(map.presentCamera ?? source.presentCamera ?? (raw as Record<string, unknown>).presentCamera);
-  const presentTrazado = cleanPresentTraceMode(map.presentTrazado ?? source.presentTrazado ?? (raw as Record<string, unknown>).presentTrazado);
+
   const layout = cleanDocLayout(rawRec.layout) ?? cleanDocLayout(source.layout) ?? cleanDocLayout((map as unknown as Record<string, unknown>).layout);
   const placementMode = cleanDocPlacementMode(rawRec.placementMode) ?? cleanDocPlacementMode(source.placementMode) ?? cleanDocPlacementMode((map as unknown as Record<string, unknown>).placementMode);
   const colorCascade = cleanTypingFlag(map.colorCascade) ?? cleanTypingFlag(source.colorCascade) ?? cleanTypingFlag((raw as Record<string, unknown>).colorCascade);
@@ -8660,8 +8633,7 @@ export function parseEnramadaDoc(text: string, opts?: { keepGotoActions?: boolea
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(lookPaper ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(layout ? { layout } : {}),
     ...(placementMode ? { placementMode } : {}),
     ...(colorCascade !== undefined ? { colorCascade } : {}),
@@ -8741,8 +8713,7 @@ export function serializeEnramadaDoc(doc: EnramadaDoc): string {
   const growth = cleanEnramadaGrowth(doc.growth) ?? cleanEnramadaGrowth(norm.growth);
   const look = cleanLook(doc.look ?? norm.look);
   const lookPaper = (doc.lookPaper ?? norm.lookPaper) === true;
-  const presentCamera = cleanPresentCamera(doc.presentCamera ?? norm.presentCamera);
-  const presentTrazado = cleanPresentTraceMode(doc.presentTrazado ?? norm.presentTrazado);
+
   const layout = cleanDocLayout(doc.layout) ?? cleanDocLayout((norm as unknown as Record<string, unknown>).layout);
   const placementMode = cleanDocPlacementMode(doc.placementMode) ?? cleanDocPlacementMode((norm as unknown as Record<string, unknown>).placementMode);
   const colorCascade = cleanTypingFlag(norm.colorCascade) ?? cleanTypingFlag(doc.colorCascade);
@@ -8812,8 +8783,7 @@ export function serializeEnramadaDoc(doc: EnramadaDoc): string {
     ...(growth ? { growth } : {}),
     ...(look !== "normal" ? { look } : {}),
     ...(lookPaper ? { lookPaper: true } : {}),
-    ...(presentCamera ? { presentCamera } : {}),
-    ...(presentTrazado ? { presentTrazado } : {}),
+
     ...(layout ? { layout } : {}),
     ...(placementMode ? { placementMode } : {}),
     ...(colorCascade !== undefined ? { colorCascade } : {}),

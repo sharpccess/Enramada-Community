@@ -5,7 +5,7 @@ import { Stage } from "../app/components/Stage";
 import { safeFileName, exportTextFile } from "../platform";
 import { loadCommunityMap } from "./communityApi";
 import { onlineImportUrlFor, SOURCE_CODE_URL } from "./onlineBridge";
-import { CommunityFooter } from "./CommunityFooter";
+import { CommunityFooter, CommunityFullVersionLink } from "./CommunityFooter";
 import { cxT } from "../i18n/cx";
 
 export function CommunityView({ id }: { id: string }): JSX.Element {
@@ -102,6 +102,9 @@ export function CommunityView({ id }: { id: string }): JSX.Element {
       <div className="cv-stage-wrap" data-testid="cv-stage-wrap" aria-readonly="true">
         {ready ? <Stage tabId={tab.id} /> : null}
         <div className="cv-readonly-shield" aria-hidden="true" />
+      </div>
+      <div className="cv-full-online-wrap" data-testid="view-full-online-wrap">
+        <CommunityFullVersionLink testId="view-full-online" />
       </div>
       <CommunityFooter compact />
     </div>
