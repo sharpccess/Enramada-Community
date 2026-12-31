@@ -1,0 +1,71 @@
+appId: com.tropikalstudio.enramada.community
+productName: Enramada Community
+copyright: Copyright © 2026 Fernando Castro / Tropikal Studio
+asar: true
+npmRebuild: false
+buildDependenciesFromSource: false
+compression: normal
+directories:
+  output: release
+  buildResources: build
+files:
+  - main.cjs
+  - package.json
+extraResources:
+  - from: resources/web
+    to: web
+  - from: resources/php
+    to: php
+  - from: resources/licenses
+    to: licenses
+  - from: resources/icon.png
+    to: icon.png
+win:
+  icon: build/icon.ico
+  executableName: EnramadaCommunity
+  artifactName: Enramada-Community-${version}-windows-${arch}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Enramada Community
+  uninstallDisplayName: Enramada Community
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+linux:
+  icon: build/icons
+  executableName: enramada-community
+  artifactName: Enramada-Community-${version}-linux-${arch}.${ext}
+  category: Office
+  synopsis: Editor de mapas mentales orgánicos vivos (edición Community)
+  description: >-
+    Enramada Community para escritorio: el mismo editor de mapas mentales de la
+    edición Community, servido en local con PHP. Sin cuentas, sin telemetría y
+    sin nube; los mapas se guardan en esta computadora.
+  maintainer: Fernando Castro / Tropikal Studio <sharpccess@gmail.com>
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+mac:
+  icon: build/icon.icns
+  artifactName: Enramada-Community-${version}-macos-${arch}-experimental.${ext}
+  category: public.app-category.productivity
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - dmg

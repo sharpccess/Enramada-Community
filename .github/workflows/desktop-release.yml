@@ -1,0 +1,243 @@
+name: Desktop installers
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and attach (for example v0.84.4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-release-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.artifact }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+            artifact: windows-x64
+          - os: ubuntu-latest
+            platform: linux
+            artifact: linux-x64
+          - os: macos-latest
+            platform: mac
+            artifact: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Resolve release metadata and verify web zip
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag || github.event.release.tag_name || github.ref_name }}"
+          TAG="${TAG#refs/tags/}"
+          VERSION="${TAG#v}"
+          if [ -z "$TAG" ] || [ -z "$VERSION" ] || [ "$TAG" = "$VERSION" ]; then
+            echo "Invalid release tag '$TAG' (expected vX.Y.Z)" >&2
+            exit 1
+          fi
+          ZIP="release/enramada-community-${VERSION}.zip"
+          if [ ! -f "$ZIP" ] || [ ! -f "$ZIP.sha256" ]; then
+            echo "Missing $ZIP or $ZIP.sha256 in this checkout" >&2
+            exit 1
+          fi
+          EXPECTED="$(awk '{print $1}' "$ZIP.sha256" | tr '[:upper:]' '[:lower:]')"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          if [ "$EXPECTED" != "$ACTUAL" ]; then
+            echo "Web zip SHA-256 mismatch: $ACTUAL != $EXPECTED" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=release/enramada-community-${VERSION}.zip" >> "$GITHUB_OUTPUT"
+          echo "zip_sha=$ACTUAL" >> "$GITHUB_OUTPUT"
+          echo "Building desktop $VERSION from verified web zip $ACTUAL"
+
+      - name: Cache PHP runtimes
+        uses: actions/cache@v4
+        with:
+          path: desktop/.cache
+          key: php-runtimes-${{ runner.os }}-v1
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm ci --no-audit --no-fund
+
+      - name: Sync desktop package version
+        working-directory: desktop
+        shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));p.version=process.env.VERSION;fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
+
+      - name: Build installer
+        working-directory: desktop
+        shell: bash
+        env:
+          ENRAMADA_VERSION: ${{ steps.meta.outputs.version }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.platform }}" = "win" ]; then
+            npm run build:win
+          elif [ "${{ matrix.platform }}" = "linux" ]; then
+            npm run build:linux
+          else
+            npm run build:mac
+          fi
+
+      - name: Write SHA-256 checksums
+        working-directory: desktop
+        run: npm run checksums
+
+      - name: List built artifacts
+        working-directory: desktop
+        shell: bash
+        run: ls -lh release
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.artifact }}
+          if-no-files-found: error
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.exe.sha256
+            desktop/release/*.AppImage
+            desktop/release/*.AppImage.sha256
+            desktop/release/*.deb
+            desktop/release/*.deb.sha256
+            desktop/release/*.dmg
+            desktop/release/*.dmg.sha256
+
+  publish:
+    name: Attach installers to GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          path: downloaded
+          merge-multiple: true
+
+      - name: Resolve release metadata and verify web zip
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag || github.event.release.tag_name || github.ref_name }}"
+          TAG="${TAG#refs/tags/}"
+          VERSION="${TAG#v}"
+          if [ -z "$TAG" ] || [ -z "$VERSION" ] || [ "$TAG" = "$VERSION" ]; then
+            echo "Invalid release tag '$TAG' (expected vX.Y.Z)" >&2
+            exit 1
+          fi
+          ZIP="release/enramada-community-${VERSION}.zip"
+          EXPECTED="$(awk '{print $1}' "$ZIP.sha256" | tr '[:upper:]' '[:lower:]')"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          if [ "$EXPECTED" != "$ACTUAL" ]; then
+            echo "Web zip SHA-256 mismatch: $ACTUAL != $EXPECTED" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Verify downloaded installer checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(downloaded/*.exe downloaded/*.AppImage downloaded/*.deb downloaded/*.dmg)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No installer artifacts downloaded" >&2
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            test -f "$f.sha256" || { echo "Missing checksum for $f" >&2; exit 1; }
+            (cd downloaded && sha256sum -c "$(basename "$f").sha256")
+          done
+          exe=(downloaded/*.exe)
+          appimage=(downloaded/*.AppImage)
+          deb=(downloaded/*.deb)
+          dmg=(downloaded/*.dmg)
+          test "${#exe[@]}" -ge 1 || { echo "Missing Windows installer" >&2; exit 1; }
+          test "${#appimage[@]}" -ge 1 || { echo "Missing Linux AppImage" >&2; exit 1; }
+          test "${#deb[@]}" -ge 1 || { echo "Missing Linux .deb" >&2; exit 1; }
+          test "${#dmg[@]}" -ge 1 || { echo "Missing macOS .dmg" >&2; exit 1; }
+          for f in "${exe[@]}" "${appimage[@]}" "${deb[@]}" "${dmg[@]}"; do
+            case "$(basename "$f")" in
+              *-experimental.dmg) ;;
+              *)
+                if [[ "$f" == *.dmg ]]; then
+                  echo "macOS .dmg must be marked experimental: $f" >&2
+                  exit 1
+                fi
+                ;;
+            esac
+          done
+          ls -lh downloaded
+
+      - name: Upload assets to the GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          # A tag push may arrive before the GitHub Release exists. Wait briefly;
+          # when the release is published later this workflow runs again.
+          found=0
+          for i in $(seq 1 6); do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              found=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$found" -ne 1 ]; then
+            echo "::warning::No GitHub Release found for $TAG yet; installers stay in workflow artifacts. Publishing the release will run this workflow and attach them."
+            exit 0
+          fi
+          shopt -s nullglob
+          assets=(downloaded/*.exe downloaded/*.exe.sha256 downloaded/*.AppImage downloaded/*.AppImage.sha256 downloaded/*.deb downloaded/*.deb.sha256 downloaded/*.dmg downloaded/*.dmg.sha256 "release/enramada-community-${VERSION}.zip" "release/enramada-community-${VERSION}.zip.sha256")
+          gh release upload "$TAG" "${assets[@]}" --clobber
+          echo "Assets now on release $TAG:"
+          gh release view "$TAG" --json assets --jq '.assets[].name'
+          names="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          for pattern in 'windows-.*\.exe$' 'windows-.*\.exe\.sha256$' 'linux-.*\.AppImage$' 'linux-.*\.AppImage\.sha256$' 'linux-.*\.deb$' 'linux-.*\.deb\.sha256$' 'macos-.*-experimental\.dmg$' 'macos-.*-experimental\.dmg\.sha256$' "enramada-community-${VERSION}\.zip$" "enramada-community-${VERSION}\.zip\.sha256$"; do
+            if ! printf '%s\n' "$names" | grep -Eq "$pattern"; then
+              echo "Missing expected release asset matching: $pattern" >&2
+              exit 1
+            fi
+          done

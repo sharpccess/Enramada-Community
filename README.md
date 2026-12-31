@@ -73,6 +73,41 @@ Alternative without Compose:
 docker build -t enramada-community . && docker run -d --name enramada-community -p 8080:80 -v enramada-data:/var/lib/enramada enramada-community
 ```
 
+## Desktop version
+
+The desktop app is **the same Community code, unmodified**: it serves the exact `release/enramada-community-0.84.4.zip` application locally with a bundled PHP runtime in a native window. No accounts, no telemetry and no calls to Tropikal servers; it works 100% offline (create, edit, save, reopen and export PNG with the Enramada band).
+
+Download the installers from [GitHub Releases](https://github.com/sharpccess/enramada-community/releases) (version `0.84.4`), next to the web zip and its `.sha256`:
+
+| System | Asset | Notes |
+| --- | --- | --- |
+| **Windows 10/11 x64** | `Enramada-Community-0.84.4-windows-x64.exe` | Standard installer (recommended). Unsigned — see SmartScreen note below. |
+| **Linux x64** | `Enramada-Community-0.84.4-linux-x64.AppImage` or `Enramada-Community-0.84.4-linux-x64.deb` | Executable AppImage or Debian/Ubuntu package. |
+| **macOS (experimental)** | `Enramada-Community-0.84.4-macos-<arch>-experimental.dmg` | **Not a recommended download yet:** unsigned and not notarized by Apple (no Apple Developer certificate yet), so Gatekeeper blocks it. |
+
+Every installer has a `.sha256` file with the same name. Verify it before installing: on Windows `certutil -hashfile <file> SHA256` (or `Get-FileHash <file> -Algorithm SHA256`), on Linux/macOS `sha256sum -c <file>.sha256`.
+
+### Install per system
+
+- **Windows:** double-click the `.exe`, choose the installation folder and finish; it creates a Start menu shortcut and desktop shortcut and installs per user (no administrator rights required).
+  - **SmartScreen (unsigned build):** Windows may show *«Windows protected your PC»*. Only if you downloaded the file from the official Releases page and its SHA-256 matches the `.sha256` file, click **More info → Run anyway**. There is no code-signing certificate yet; this warning is expected.
+- **Linux:** run the AppImage (`chmod +x Enramada-Community-0.84.4-linux-x64.AppImage` then execute it) or install the `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-x64.deb`). Both x64 only.
+- **macOS:** the `.dmg` is published only as an experimental artifact. It is not recommended until it can be signed and notarized with an Apple Developer certificate.
+
+### Where your maps live
+
+Maps are stored **in the user data folder**, separate from the executable, as `.enramada` files in `data/maps/`:
+
+- **Windows:** `%APPDATA%\Enramada Community\data\maps\` (usually `C:\Users\<you>\AppData\Roaming\Enramada Community\data\maps\`)
+- **Linux:** `~/.config/Enramada Community/data/maps/`
+- **macOS:** `~/Library/Application Support/Enramada Community/data/maps/`
+
+Logs (if you need to report a problem) are in `logs/` inside the same folder. Uninstalling the app **does not delete** this folder or your maps; installing a new version or reinstalling reuses it, so your maps are still there. You can also move maps with **Download .enramada** / **Load .enramada file** and the `.enramada` format stays compatible with the web and online versions.
+
+### Updates
+
+There is no auto-updater and no background network traffic. To update, download the new version's installer from [Releases](https://github.com/sharpccess/enramada-community/releases) and install it over the current one; your maps in the user data folder are preserved. External links (full online version, source code, About) open in your default browser only when you click them.
+
 ## Bridge to the online version
 
 - On every map and in its read-only view there is an **«Open in Enramada ↗»** button that opens the online version with the map imported (or the import page `https://enramada.tropikalstudio.com/importar/?from=community` if the map is too large).
@@ -97,6 +132,19 @@ npm run build
 php -S 127.0.0.1:8080 -t dist
 ```
 
+Desktop shell (Electron + bundled PHP) lives in `desktop/` and does not modify Community web code. It packages the exact release zip (verified against its `.sha256`) and a pinned PHP runtime:
+
+```bash
+cd desktop
+npm ci
+npm start            # runs the desktop shell locally
+npm run build:win    # Windows x64 NSIS installer -> desktop/release/
+npm run build:linux  # Linux x64 AppImage + .deb (on Linux)
+npm run build:mac    # experimental macOS .dmg (on macOS)
+```
+
+The GitHub Actions workflow `.github/workflows/desktop-release.yml` builds Windows, Linux and macOS installers on release tags and attaches them with their `.sha256` files to the same GitHub Release, alongside the web zip and its `.sha256`.
+
 ## Repository structure
 
 - `src/` — Community app code (editor, visual core, components and sanitized i18n).
@@ -104,6 +152,8 @@ php -S 127.0.0.1:8080 -t dist
 - `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view) and protective `.htaccess`.
 - `dist/` — compiled copy ready to upload to hosting (includes PHP and static assets).
 - `release/` — installation zip for this version.
+- `desktop/` — desktop shell (Electron + bundled PHP runtime) and packaging scripts; it consumes `release/` without changing web code.
+- `.github/workflows/desktop-release.yml` — CI that builds desktop installers on release tags and attaches them to the same Release.
 - `Dockerfile`, `docker-compose.yml` — one-command Docker route.
 - `LICENSE`, `NOTICE` — AGPLv3 license and trademark/third-party notices.
 
@@ -114,3 +164,4 @@ php -S 127.0.0.1:8080 -t dist
 - **Support:** provided as-is, without warranty. Support and bugs are handled only through the repository issues: https://github.com/sharpccess/enramada-community/issues
 - **Contact (business, press & education):** [enramada.tropikalstudio.com/contacto](https://enramada.tropikalstudio.com/contacto/)
 - **Updates:** no auto-update or telemetry calls; check [Releases](https://github.com/sharpccess/enramada-community/releases) manually.
+- **Desktop third-party runtime:** the desktop installers bundle the unmodified Community web zip plus a PHP runtime (PHP License 3.01, see [desktop/licenses/PHP-LICENSE.txt](desktop/licenses/PHP-LICENSE.txt)); Electron/Chromium licenses are included with the installed app.
