@@ -1,0 +1,34 @@
+{
+  "name": "enramada-community",
+  "version": "0.84.4",
+  "private": true,
+  "type": "module",
+  "description": "Enramada Community — editor de mapas mentales orgánicos vivos, open source (AGPL-3.0-only), para tu propio servidor.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sharpccess/enramada-community.git"
+  },
+  "homepage": "https://enramada.tropikalstudio.com/",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/package_dist.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "d3-force": "^3.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}

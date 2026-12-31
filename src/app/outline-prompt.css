@@ -1,0 +1,135 @@
+/* Generador de prompt integrado en la zona de escritura de texto.
+ * Tokens Studio de themes.css; el campo y el botón viven sobre el panel. */
+
+.outline-prompt-inline {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-soft));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel-2));
+}
+
+.outline-prompt-inline-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.outline-prompt-inline-head .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.outline-prompt-inline-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-prompt-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.outline-prompt-topic {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid var(--input-border, var(--border));
+  border-radius: var(--r-sm);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  caret-color: var(--accent);
+}
+
+.outline-prompt-topic::placeholder {
+  color: var(--text-faint);
+}
+
+.outline-prompt-topic:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.outline-prompt-copy {
+  flex: none;
+  min-height: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.outline-prompt-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.outline-prompt-copy.is-copied {
+  filter: saturate(1.1);
+}
+
+.outline-prompt-note {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+@media (pointer: coarse) {
+  .outline-prompt-topic,
+  .outline-prompt-copy {
+    height: 36px;
+    min-height: 36px;
+  }
+}
+
+/* Panel estrecho o móvil: campo arriba y botón a ancho completo sin desbordes. */
+@media (max-width: 480px) {
+  .outline-prompt-row {
+    flex-wrap: wrap;
+  }
+
+  .outline-prompt-topic,
+  .outline-prompt-copy {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .outline-prompt-topic {
+    flex: 1 1 140px;
+  }
+
+  .outline-prompt-copy {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-prompt-copy {
+    transition: none;
+  }
+}

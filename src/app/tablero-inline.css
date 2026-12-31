@@ -1,0 +1,469 @@
+/* Edición inline del Tablero analítico directamente sobre el lienzo.
+ * La geometría (left/top/width/height), el fondo opaco (#rrggbb) y la tipografía
+ * se calculan en TableroInlineEditor a partir de los mismos targets que canvas;
+ * aquí viven estados de foco/hover, anillos, inserción por huecos/zonas y menús. */
+
+.tablero-inline-root {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  outline: none;
+}
+
+.tablero-inline-root:focus,
+.tablero-inline-root:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.tablero-inline-surface {
+  cursor: context-menu;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.tablero-inline-input {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+  box-shadow: none;
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: box-shadow 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tablero-inline-input:hover {
+  box-shadow: 0 0 0 1.5px rgba(45, 212, 191, 0.55);
+}
+
+.tablero-inline-input:focus,
+.tablero-inline-input[data-focused="true"] {
+  box-shadow: 0 0 0 2px var(--ti-accent, #2dd4bf), 0 3px 12px rgba(0, 0, 0, 0.22);
+  z-index: 4;
+}
+
+.tablero-inline-chip {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.tablero-inline-chip::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+.tablero-inline-chip:hover {
+  box-shadow: 0 0 0 1.5px rgba(45, 212, 191, 0.75);
+  background: rgba(45, 212, 191, 0.1);
+}
+
+.tablero-inline-chip:focus,
+.tablero-inline-chip:focus-visible {
+  box-shadow: 0 0 0 2px var(--ti-accent, #2dd4bf);
+}
+
+/* Anillos perimetrales y barra de acento izquierda por ENCIMA de los inputs:
+ * el interior es totalmente transparente y nunca interceptan el puntero. */
+.tablero-inline-row-ring,
+.tablero-inline-col-ring {
+  box-sizing: border-box;
+  border-radius: 7px;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 0 2px var(--ti-accent, #2dd4bf);
+  transition: opacity 0.1s ease;
+}
+
+.tablero-inline-row-ring::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--ti-accent, #2dd4bf);
+  pointer-events: none;
+}
+
+.tablero-inline-col-ring::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ti-accent, #2dd4bf);
+  pointer-events: none;
+}
+
+.tablero-inline-row-ring[data-active="1"],
+.tablero-inline-row-ring[data-hover="1"],
+.tablero-inline-col-ring[data-active="1"],
+.tablero-inline-col-ring[data-hover="1"] {
+  opacity: 1;
+}
+
+/* Líneas de inserción en huecos exactos. La tira contenedora tiene pointer-events: none
+ * para nunca bloquear inputs/chips; solo el botón «+» recibe eventos. */
+.tablero-inline-gap {
+  pointer-events: none;
+  overflow: visible;
+  z-index: 5;
+}
+
+.tablero-inline-gap-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ti-accent, #2dd4bf);
+  opacity: 0.14;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.tablero-inline-gap.is-open .tablero-inline-gap-line,
+.tablero-inline-gap:hover .tablero-inline-gap-line,
+.tablero-inline-gap:focus-within .tablero-inline-gap-line {
+  opacity: 1;
+}
+
+.tablero-inline-gap-add {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--ti-accent, #2dd4bf);
+  background: var(--panel-2, #121a22);
+  color: var(--ti-accent, #2dd4bf);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.45;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.tablero-inline-gap.is-open .tablero-inline-gap-add,
+.tablero-inline-gap-add:hover,
+.tablero-inline-gap-add:focus-visible,
+.tablero-inline-gap:focus-within .tablero-inline-gap-add {
+  opacity: 1;
+}
+
+.tablero-inline-gap-add:hover:not(:disabled),
+.tablero-inline-gap-add:focus-visible {
+  background: var(--ti-accent, #2dd4bf);
+  color: var(--panel-2, #10161d);
+  outline: none;
+}
+
+.tablero-inline-gap-add:disabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+/* Asas de arrastre y botones ⋯ de fila/columna. */
+.tablero-inline-drag-handle,
+.tablero-inline-row-menu-btn,
+.tablero-inline-col-menu-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 197, 255, 0.24);
+  background: rgba(18, 26, 34, 0.86);
+  color: rgba(233, 239, 246, 0.82);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.78;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.tablero-inline-drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tablero-inline-drag-handle:active {
+  cursor: grabbing;
+}
+
+.tablero-inline-drag-handle:hover,
+.tablero-inline-drag-handle:focus-visible,
+.tablero-inline-row-menu-btn:hover,
+.tablero-inline-row-menu-btn:focus-visible,
+.tablero-inline-col-menu-btn:hover,
+.tablero-inline-col-menu-btn:focus-visible {
+  opacity: 1;
+  background: rgba(45, 212, 191, 0.2);
+  border-color: rgba(45, 212, 191, 0.55);
+  color: var(--ti-accent, #2dd4bf);
+  outline: none;
+}
+
+.tablero-inline-row-menu-btn:focus-visible,
+.tablero-inline-col-menu-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--ti-accent, #2dd4bf);
+}
+
+/* Botón «+ Añadir» por zona. */
+.tablero-inline-zone-add {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  background: rgba(18, 26, 34, 0.92);
+  color: var(--ti-accent, #2dd4bf);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.tablero-inline-zone-add:hover:not(:disabled),
+.tablero-inline-zone-add:focus-visible {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: var(--ti-accent, #2dd4bf);
+  outline: none;
+}
+
+.tablero-inline-zone-add:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+/* Fantasma de arrastre, línea de destino y realce de zona destino. */
+.tablero-inline-drag-ghost {
+  max-width: 220px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(18, 26, 34, 0.94);
+  color: #e9eff6;
+  border: 1px solid var(--ti-accent, #2dd4bf);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.tablero-inline-drop-line {
+  border-radius: 3px;
+  background: var(--ti-accent, #2dd4bf);
+  box-shadow: 0 0 0 1px rgba(16, 22, 29, 0.55), 0 0 10px rgba(45, 212, 191, 0.55);
+  pointer-events: none;
+  z-index: 21;
+}
+
+.tablero-inline-zone-drop-target {
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: rgba(45, 212, 191, 0.06);
+  box-shadow: inset 0 0 0 2px rgba(45, 212, 191, 0.55);
+  pointer-events: none;
+  z-index: 18;
+}
+
+.tablero-inline-grupo-menu {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--panel-2, #0e141b);
+  color: var(--text, #e9eff6);
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.22));
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.tablero-inline-grupo-opt {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tablero-inline-grupo-opt:hover {
+  background: rgba(45, 212, 191, 0.18);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+.tablero-inline-grupo-opt[aria-pressed="true"] {
+  background: rgba(45, 212, 191, 0.28);
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
+/* Menú contextual del overlay: reutiliza .ctx-menu/.nmenu y queda por encima de todo. */
+.ctx-menu.nmenu.tablero-inline-ctx-menu {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 236px;
+  max-width: min(300px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: var(--r-md, 10px);
+  outline: none;
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.ctx-menu.nmenu.tablero-inline-ctx-sub {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 196px;
+  max-width: min(280px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: var(--r-md, 10px);
+  outline: none;
+}
+
+.tablero-inline-ctx-menu .nmenu-item-label,
+.tablero-inline-ctx-sub .nmenu-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tablero-inline-ctx-menu .nmenu-chev {
+  margin-left: auto;
+  flex: none;
+}
+
+.tablero-inline-ctx-menu:focus-visible,
+.tablero-inline-ctx-sub:focus-visible {
+  outline: none;
+}
+
+@media (pointer: coarse) {
+  .tablero-inline-gap-line {
+    opacity: 0.85;
+  }
+  .tablero-inline-gap-add {
+    opacity: 1;
+  }
+  .tablero-inline-drag-handle,
+  .tablero-inline-row-menu-btn,
+  .tablero-inline-col-menu-btn {
+    opacity: 0.95;
+  }
+  .tablero-inline-grupo-opt {
+    min-width: 36px;
+    height: 34px;
+  }
+  .ctx-menu.nmenu.tablero-inline-ctx-menu .nmenu-item,
+  .ctx-menu.nmenu.tablero-inline-ctx-sub .nmenu-item {
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tablero-inline-input,
+  .tablero-inline-chip,
+  .tablero-inline-row-ring,
+  .tablero-inline-col-ring,
+  .tablero-inline-gap-line,
+  .tablero-inline-gap-add,
+  .tablero-inline-drag-handle,
+  .tablero-inline-row-menu-btn,
+  .tablero-inline-col-menu-btn,
+  .tablero-inline-zone-add {
+    transition: none;
+  }
+}

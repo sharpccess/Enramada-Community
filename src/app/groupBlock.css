@@ -1,0 +1,483 @@
+/*
+ * Tropikal Enramada — editor de grupo visual (`GroupBlock.tsx`, panel Ficha).
+ *
+ * Prefijo `gb-` en los hijos y raíz `.group-block` (~300 px de ancho). Todo
+ * con tokens Studio (`--panel-2`, `--panel-3`, `--border-soft`, `--border`,
+ * `--text`, `--text-dim`, `--accent`, `--selection-border`, `--accent-soft`,
+ * `--input-bg`, `--input-border`, `--danger`…) y fallbacks oscuros para que
+ * se vea bien aunque falte alguno. Compacto y responsive (se adapta al ancho
+ * del panel; en pantallas/punteros táctiles los objetivos crecen). Respeta
+ * `prefers-reduced-motion`.
+ */
+
+.group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.1));
+  border-radius: var(--r-lg, 10px);
+  background: var(--panel-2, #0e141b);
+  color: var(--text, #e9eff6);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.group-block *,
+.group-block *::before,
+.group-block *::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cabecera: título, cuenta de miembros y nombre editable              */
+/* ------------------------------------------------------------------ */
+
+.gb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gb-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gb-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gb-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.2));
+  background: var(--accent, #2dd4bf);
+  box-shadow: 0 0 0 2px var(--accent-soft, rgba(45, 212, 191, 0.12));
+}
+
+.gb-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gb-count {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.16));
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft, rgba(45, 212, 191, 0.12));
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gb-label {
+  display: block;
+  margin: 0;
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* El nombre se anuncia por `<label>` asociado; el placeholder lo rotula. */
+.gb-name-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gb-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid var(--input-border, var(--border, rgba(148, 197, 255, 0.16)));
+  border-radius: var(--r-sm, 4px);
+  background: var(--input-bg, #070b10);
+  color: var(--text, #e9eff6);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.gb-input::placeholder {
+  color: var(--text-faint, #74818f);
+  font-weight: 500;
+}
+
+.gb-input:hover {
+  border-color: var(--border, rgba(148, 197, 255, 0.24));
+}
+
+.gb-input:focus {
+  outline: none;
+  border-color: var(--accent, #2dd4bf);
+  box-shadow: 0 0 0 2px var(--accent-soft, rgba(45, 212, 191, 0.12));
+}
+
+/* ------------------------------------------------------------------ */
+/* Cuerpo: campos (color, forma, línea, acabado, efecto)               */
+/* ------------------------------------------------------------------ */
+
+.gb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.gb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* --- color --------------------------------------------------------- */
+
+.gb-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gb-auto {
+  flex: none;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.16));
+  border-radius: var(--r-pill, 999px);
+  background: var(--panel-3, rgba(148, 197, 255, 0.06));
+  color: var(--text-dim, #a9b6c4);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gb-auto:hover {
+  color: var(--text, #e9eff6);
+  border-color: var(--accent, #2dd4bf);
+}
+
+.gb-auto.is-on {
+  background: var(--accent-soft, rgba(45, 212, 191, 0.12));
+  border-color: var(--selection-border, rgba(45, 212, 191, 0.55));
+  color: var(--text, #e9eff6);
+}
+
+.gb-swatch {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.2));
+  border-radius: 50%;
+  background-clip: padding-box;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gb-swatch:hover {
+  transform: scale(1.14);
+}
+
+.gb-swatch.is-on {
+  box-shadow:
+    0 0 0 2px var(--panel-2, #0e141b),
+    0 0 0 3.5px var(--text, #e9eff6);
+}
+
+.gb-swatch.is-on::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 3px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(42deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+/* --- forma, línea y acabado (segmentados) -------------------------- */
+
+.gb-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gb-seg-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.1));
+  border-radius: var(--r-sm, 4px);
+  background: var(--panel-3, rgba(148, 197, 255, 0.06));
+  color: var(--text-dim, #a9b6c4);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gb-seg-btn:hover {
+  color: var(--text, #e9eff6);
+  border-color: var(--border, rgba(148, 197, 255, 0.24));
+  background: var(--hover, rgba(148, 197, 255, 0.06));
+}
+
+.gb-seg-btn.is-on {
+  background: var(--accent-soft, rgba(45, 212, 191, 0.12));
+  border-color: var(--selection-border, rgba(45, 212, 191, 0.55));
+  color: var(--text, #e9eff6);
+  box-shadow: inset 0 0 0 1px var(--selection-border, rgba(45, 212, 191, 0.55));
+}
+
+.gb-seg-shape .gb-seg-btn {
+  flex: 1 1 calc(50% - 2px);
+}
+
+.gb-seg-finish .gb-seg-btn {
+  flex: 1 1 0;
+  min-height: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* --- efecto del grupo (chips) -------------------------------------- */
+
+.gb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gb-chip {
+  flex: 0 1 auto;
+  min-height: 26px;
+  padding: 2px 9px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.1));
+  border-radius: var(--r-pill, 999px);
+  background: var(--panel-3, rgba(148, 197, 255, 0.06));
+  color: var(--text-dim, #a9b6c4);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gb-chip:hover {
+  color: var(--text, #e9eff6);
+  border-color: var(--border, rgba(148, 197, 255, 0.24));
+  background: var(--hover, rgba(148, 197, 255, 0.06));
+}
+
+.gb-chip.is-on {
+  background: var(--accent-soft, rgba(45, 212, 191, 0.12));
+  border-color: var(--selection-border, rgba(45, 212, 191, 0.55));
+  color: var(--text, #e9eff6);
+  box-shadow: inset 0 0 0 1px var(--selection-border, rgba(45, 212, 191, 0.55));
+}
+
+/* ------------------------------------------------------------------ */
+/* Acciones del grupo                                                  */
+/* ------------------------------------------------------------------ */
+
+.gb-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 6px;
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-soft, rgba(148, 197, 255, 0.1));
+}
+
+.group-block .gb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--input-border, var(--border, rgba(148, 197, 255, 0.16)));
+  border-radius: var(--r-sm, 4px);
+  background: var(--panel-3, rgba(148, 197, 255, 0.06));
+  color: var(--text, #e9eff6);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.group-block .gb-btn:hover:not(:disabled) {
+  background: var(--active, rgba(148, 197, 255, 0.1));
+  border-color: var(--accent, #2dd4bf);
+}
+
+.group-block .gb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.group-block .gb-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.group-block .gb-btn .icon {
+  flex: none;
+}
+
+.group-block .gb-collapse,
+.group-block .gb-danger {
+  grid-column: 1 / -1;
+}
+
+.group-block .gb-danger {
+  color: var(--danger, #ff6b6b);
+  border-color: color-mix(in srgb, var(--danger, #ff6b6b) 40%, transparent);
+  background: color-mix(in srgb, var(--danger, #ff6b6b) 8%, transparent);
+}
+
+.group-block .gb-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger, #ff6b6b) 16%, transparent);
+  border-color: var(--danger, #ff6b6b);
+}
+
+/* ------------------------------------------------------------------ */
+/* Foco visible                                                        */
+/* ------------------------------------------------------------------ */
+
+.gb-auto:focus-visible,
+.gb-swatch:focus-visible,
+.gb-seg-btn:focus-visible,
+.gb-chip:focus-visible,
+.group-block .gb-btn:focus-visible {
+  outline: 2px solid var(--selection-border, rgba(45, 212, 191, 0.55));
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+
+/* Paneles estrechos / hojas móviles: ocupa todo el ancho disponible. */
+@media (max-width: 420px) {
+  .group-block {
+    max-width: none;
+  }
+}
+
+/* Puntero grueso (táctil): objetivos cómodos. */
+@media (pointer: coarse) {
+  .group-block .gb-btn,
+  .gb-seg-btn,
+  .gb-input {
+    min-height: 44px;
+  }
+
+  .gb-chip {
+    min-height: 36px;
+    padding: 4px 11px;
+  }
+
+  .gb-auto {
+    min-height: 32px;
+    padding: 0 10px;
+  }
+
+  .gb-colors {
+    gap: 8px;
+  }
+
+  .gb-swatch {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gb-swatch.is-on::after {
+    left: 11px;
+    top: 7px;
+    width: 5px;
+    height: 11px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Movimiento reducido                                                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-auto,
+  .gb-swatch,
+  .gb-seg-btn,
+  .gb-chip,
+  .group-block .gb-btn {
+    transition: none !important;
+  }
+
+  .gb-swatch:hover {
+    transform: none;
+  }
+}

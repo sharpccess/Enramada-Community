@@ -1,0 +1,1176 @@
+/*
+ * Tropikal Enramada — piel Studio (F0.6).
+ *
+ * Porte fiel de los temas de Tropikal Studio: los 11 temas del catálogo
+ * (`dark, blue, obsidian, graphite, candy, amethyst, emerald, office-dark,
+ * glass-dark, arcade-dark, industrial-dark`) con TODOS sus tokens reales de
+ * `theme.css` / `theme-families.css`, sus nombres en español del Studio y
+ * «Neón caramelo» (`candy`) por defecto. El tema activo se aplica en <html>
+ * con data-theme, data-chrome (metal/precision/paper/glass/neon/steel),
+ * data-family y data-scheme desde `src/app/studioThemes.ts`.
+ *
+ * Aquí viven también los acabados de cromo portados del Studio para las
+ * clases del host: barras (.topbar/.tabbar/.subbar), HUD, paneles, menús,
+ * diálogos, inputs, scrollbars y botones (barrido `chrome-sweep`, botón
+ * primario `--primary-*`, selección `--selection`/`--selection-border`).
+ *
+ * Los temas de CONTENIDO del mapa (bosque/cobre/neón/tinta/pizarra) son otra
+ * capa y viven aparte en `src/app/map-themes.css` (`data-map-theme`).
+ */
+
+/* ==========================================================================
+   Tokens de los temas (porte literal de Tropikal Studio)
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  /* Precision dark: capas casi negras, cromo frío y acentos teal/oro. */
+  --bg: #04060a;
+  --surface-1: #0a0f15;
+  --surface-2: #0e141b;
+  --surface-3: #131b23;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(148, 197, 255, 0.06);
+  --title-bar: #0c1218;
+  --chrome-top: #0c1218;
+  --chrome-bottom: #070b10;
+  --chrome-line: rgba(255, 255, 255, 0.06);
+  --chrome-brush: rgba(255, 255, 255, 0.028);
+  --border: rgba(148, 197, 255, 0.14);
+  --border-soft: rgba(148, 197, 255, 0.08);
+  --text: #e9eff6;
+  --text-dim: #a9b6c4;
+  --text-faint: #74818f;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-2: #f5b544;
+  --accent-2-soft: rgba(245, 181, 68, 0.12);
+  --accent2-a: #ffd27a;
+  --accent2-b: #e6a22e;
+  --accent2-ink: #241703;
+  --primary-a: #46e8d2;
+  --primary-b: #16b8a5;
+  --primary-ink: #03231f;
+  --primary-edge: rgba(45, 212, 191, 0.6);
+  --primary-glow: rgba(45, 212, 191, 0.38);
+  --on-accent: #03231f;
+  --glow-teal: rgba(45, 212, 191, 0.3);
+  --glow-gold: rgba(245, 181, 68, 0.28);
+  --selection: rgba(45, 212, 191, 0.16);
+  --selection-border: rgba(45, 212, 191, 0.55);
+  --hover: rgba(148, 197, 255, 0.06);
+  --active: rgba(148, 197, 255, 0.1);
+  --menu-hover: rgba(45, 212, 191, 0.1);
+  --danger: #ff6b6b;
+  --warn: #f5b544;
+  --ok: #3ddc97;
+  --success: #3ddc97;
+  --info: #58b8ff;
+  --input-bg: #070b10;
+  --input-border: rgba(148, 197, 255, 0.16);
+  --status-bg: #070b10;
+  --status-text: #c6d3df;
+  --status-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar: rgba(148, 197, 255, 0.22);
+  --scrollbar-hover: rgba(45, 212, 191, 0.45);
+  --tree-guide: rgba(148, 197, 255, 0.1);
+  --designer-surface: #030509;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-strong: rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+  --font: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+  --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  --menu-h: 30px;
+  --toolbar-h: 36px;
+  --status-h: 22px;
+  --tab-h: 30px;
+  --title-h: 26px;
+}
+
+:root[data-theme="blue"] {
+  --bg: #ffffff;
+  --panel: #d6e8f4;
+  --panel-2: #c3dcef;
+  --panel-3: rgba(0, 0, 0, 0.06);
+  --title-bar: #b3d1e8;
+  --border: #8fb3cc;
+  --border-soft: #b9d4e8;
+  --text: #1e1e1e;
+  --text-dim: #476071;
+  --text-faint: #718a9c;
+  --accent: #007acc;
+  --accent-hover: #106ebe;
+  --accent-soft: #b6d5ec;
+  --accent-2: #9a4e00;
+  --on-accent: #ffffff;
+  --selection: #a8cde7;
+  --selection-border: #2f7bad;
+  --hover: #c6def0;
+  --active: #b0d0e8;
+  --menu-hover: #c2ddf1;
+  --danger: #c42b1c;
+  --warn: #8a5300;
+  --ok: #0f6a0f;
+  --info: #0f5a9e;
+  --input-bg: #ffffff;
+  --input-border: #8fb3cc;
+  --status-bg: #007acc;
+  --status-text: #ffffff;
+  --status-hover: rgba(255, 255, 255, 0.14);
+  --scrollbar: #9dbdd4;
+  --scrollbar-hover: #84a9c4;
+  --tree-guide: #a9c8de;
+  --designer-surface: #cfe0ee;
+  --shadow: rgba(30, 60, 90, 0.25);
+  --shadow-strong: rgba(30, 60, 90, 0.35);
+  color-scheme: light;
+}
+
+/* Obsidiana: vidrio volcánico casi negro, cromo espejo y cian/oro. */
+:root[data-theme="obsidian"] {
+  --bg: #05070b;
+  --surface-1: #0b1017;
+  --surface-2: #0f151d;
+  --surface-3: #141c26;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(103, 232, 249, 0.06);
+  --title-bar: #0d1319;
+  --chrome-top: #1b2733;
+  --chrome-bottom: #060a0f;
+  --chrome-line: rgba(255, 255, 255, 0.12);
+  --chrome-brush: rgba(255, 255, 255, 0.04);
+  --border: rgba(103, 232, 249, 0.18);
+  --border-soft: rgba(103, 232, 249, 0.09);
+  --text: #eef4f8;
+  --text-dim: #aebcc7;
+  --text-faint: #7b8a97;
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.13);
+  --accent-2: #f5c451;
+  --accent-2-soft: rgba(245, 196, 81, 0.13);
+  --accent2-a: #ffe08a;
+  --accent2-b: #e0a92e;
+  --accent2-ink: #2a1c03;
+  --primary-a: #67e8f9;
+  --primary-b: #0e9fc0;
+  --primary-ink: #052229;
+  --primary-edge: rgba(34, 211, 238, 0.6);
+  --primary-glow: rgba(34, 211, 238, 0.35);
+  --on-accent: #042127;
+  --glow-teal: rgba(34, 211, 238, 0.3);
+  --glow-gold: rgba(245, 196, 81, 0.28);
+  --selection: rgba(34, 211, 238, 0.2);
+  --selection-border: rgba(34, 211, 238, 0.65);
+  --hover: rgba(103, 232, 249, 0.06);
+  --active: rgba(103, 232, 249, 0.12);
+  --menu-hover: rgba(34, 211, 238, 0.12);
+  --danger: #ff7a7a;
+  --warn: #f5c451;
+  --ok: #4ade80;
+  --success: #4ade80;
+  --info: #7dd3fc;
+  --input-bg: #060b11;
+  --input-border: rgba(103, 232, 249, 0.2);
+  --status-bg: #060a0f;
+  --status-text: #c9d6e2;
+  --status-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar: rgba(103, 232, 249, 0.25);
+  --scrollbar-hover: rgba(34, 211, 238, 0.5);
+  --tree-guide: rgba(103, 232, 249, 0.12);
+  --designer-surface: #04070b;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Grafito cromado: acero pulido, plata especular y azul hielo. */
+:root[data-theme="graphite"] {
+  --bg: #0b0d10;
+  --surface-1: #12151a;
+  --surface-2: #171b21;
+  --surface-3: #1e232b;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(203, 213, 225, 0.06);
+  --title-bar: #151920;
+  --chrome-top: #39424e;
+  --chrome-bottom: #0d1116;
+  --chrome-line: rgba(255, 255, 255, 0.18);
+  --chrome-brush: rgba(255, 255, 255, 0.05);
+  --border: rgba(203, 213, 225, 0.2);
+  --border-soft: rgba(203, 213, 225, 0.1);
+  --text: #f1f5f9;
+  --text-dim: #b6c0cc;
+  --text-faint: #8592a2;
+  --accent: #cbd5e1;
+  --accent-hover: #f8fafc;
+  --accent-soft: rgba(203, 213, 225, 0.14);
+  --accent-2: #8ab4f8;
+  --accent-2-soft: rgba(138, 180, 248, 0.14);
+  --accent2-a: #bfdbff;
+  --accent2-b: #6f9fe0;
+  --accent2-ink: #0a1a2e;
+  --primary-a: #f8fafc;
+  --primary-b: #94a3b3;
+  --primary-ink: #10161e;
+  --primary-edge: rgba(255, 255, 255, 0.6);
+  --primary-glow: rgba(226, 232, 240, 0.35);
+  --on-accent: #0e1319;
+  --glow-teal: rgba(226, 232, 240, 0.3);
+  --glow-gold: rgba(138, 180, 248, 0.3);
+  --selection: rgba(203, 213, 225, 0.22);
+  --selection-border: rgba(226, 232, 240, 0.7);
+  --hover: rgba(203, 213, 225, 0.06);
+  --active: rgba(203, 213, 225, 0.12);
+  --menu-hover: rgba(203, 213, 225, 0.1);
+  --danger: #ff7a7a;
+  --warn: #f2c14e;
+  --ok: #4ade80;
+  --success: #4ade80;
+  --info: #8ab4f8;
+  --input-bg: #0c1015;
+  --input-border: rgba(203, 213, 225, 0.22);
+  --status-bg: #0b0f14;
+  --status-text: #d7dee7;
+  --status-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar: rgba(203, 213, 225, 0.3);
+  --scrollbar-hover: rgba(226, 232, 240, 0.55);
+  --tree-guide: rgba(203, 213, 225, 0.12);
+  --designer-surface: #090b0e;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-strong: rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+/* Neón caramelo: arándano profundo con rosa chicle y cian caramelo. */
+:root[data-theme="candy"] {
+  --bg: #0c0716;
+  --surface-1: #140d24;
+  --surface-2: #1a1230;
+  --surface-3: #22173d;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(255, 122, 198, 0.07);
+  --title-bar: #170f28;
+  --chrome-top: #2c1c4d;
+  --chrome-bottom: #0d0818;
+  --chrome-line: rgba(255, 255, 255, 0.14);
+  --chrome-brush: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 122, 198, 0.22);
+  --border-soft: rgba(255, 122, 198, 0.11);
+  --text: #f7ecff;
+  --text-dim: #cbb6e0;
+  --text-faint: #9d87b5;
+  --accent: #ff6ec7;
+  --accent-hover: #ff9ddb;
+  --accent-soft: rgba(255, 110, 199, 0.16);
+  --accent-2: #61e8ff;
+  --accent-2-soft: rgba(97, 232, 255, 0.15);
+  --accent2-a: #a9f6ff;
+  --accent2-b: #2fd0ea;
+  --accent2-ink: #032229;
+  --primary-a: #ff9ddb;
+  --primary-b: #e84aa8;
+  --primary-ink: #2b0620;
+  --primary-edge: rgba(255, 110, 199, 0.6);
+  --primary-glow: rgba(255, 110, 199, 0.38);
+  --on-accent: #2b0620;
+  --glow-teal: rgba(255, 110, 199, 0.32);
+  --glow-gold: rgba(97, 232, 255, 0.3);
+  --selection: rgba(255, 110, 199, 0.24);
+  --selection-border: rgba(255, 110, 199, 0.7);
+  --hover: rgba(255, 157, 219, 0.07);
+  --active: rgba(255, 157, 219, 0.13);
+  --menu-hover: rgba(255, 110, 199, 0.12);
+  --danger: #ff7b7b;
+  --warn: #ffd166;
+  --ok: #7dffc8;
+  --success: #7dffc8;
+  --info: #61e8ff;
+  --input-bg: #100a1e;
+  --input-border: rgba(255, 122, 198, 0.24);
+  --status-bg: #0e0818;
+  --status-text: #e7d8f5;
+  --status-hover: rgba(255, 255, 255, 0.07);
+  --scrollbar: rgba(255, 110, 199, 0.3);
+  --scrollbar-hover: rgba(97, 232, 255, 0.5);
+  --tree-guide: rgba(255, 122, 198, 0.12);
+  --designer-surface: #0a0614;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Amatista real: terciopelo violeta con filo de oro viejo. */
+:root[data-theme="amethyst"] {
+  --bg: #0a0612;
+  --surface-1: #120b20;
+  --surface-2: #17102a;
+  --surface-3: #1f1638;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(196, 167, 255, 0.06);
+  --title-bar: #140d24;
+  --chrome-top: #2a2044;
+  --chrome-bottom: #0b0715;
+  --chrome-line: rgba(255, 255, 255, 0.13);
+  --chrome-brush: rgba(255, 255, 255, 0.045);
+  --border: rgba(196, 167, 255, 0.2);
+  --border-soft: rgba(196, 167, 255, 0.1);
+  --text: #f6f0ff;
+  --text-dim: #c9bbdc;
+  --text-faint: #9887ad;
+  --accent: #f2c66d;
+  --accent-hover: #ffe0a1;
+  --accent-soft: rgba(242, 198, 109, 0.14);
+  --accent-2: #b18cff;
+  --accent-2-soft: rgba(177, 140, 255, 0.16);
+  --accent2-a: #cab0ff;
+  --accent2-b: #8f5fe8;
+  --accent2-ink: #160b2c;
+  --primary-a: #ffe2a6;
+  --primary-b: #d9a83f;
+  --primary-ink: #2b1c04;
+  --primary-edge: rgba(242, 198, 109, 0.6);
+  --primary-glow: rgba(242, 198, 109, 0.36);
+  --on-accent: #2b1c04;
+  --glow-teal: rgba(242, 198, 109, 0.32);
+  --glow-gold: rgba(177, 140, 255, 0.32);
+  --selection: rgba(242, 198, 109, 0.2);
+  --selection-border: rgba(242, 198, 109, 0.62);
+  --hover: rgba(196, 167, 255, 0.07);
+  --active: rgba(196, 167, 255, 0.13);
+  --menu-hover: rgba(242, 198, 109, 0.11);
+  --danger: #ff7a8a;
+  --warn: #f2c66d;
+  --ok: #6ee7b7;
+  --success: #6ee7b7;
+  --info: #b8a4ff;
+  --input-bg: #0c0717;
+  --input-border: rgba(196, 167, 255, 0.22);
+  --status-bg: #0a0612;
+  --status-text: #d8cbea;
+  --status-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar: rgba(196, 167, 255, 0.28);
+  --scrollbar-hover: rgba(242, 198, 109, 0.5);
+  --tree-guide: rgba(196, 167, 255, 0.12);
+  --designer-surface: #080510;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Esmeralda latón: selva nocturna, jade luminoso y latón cálido. */
+:root[data-theme="emerald"] {
+  --bg: #04100c;
+  --surface-1: #081711;
+  --surface-2: #0b1d16;
+  --surface-3: #10261c;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(94, 234, 166, 0.06);
+  --title-bar: #071711;
+  --chrome-top: #1e3a2b;
+  --chrome-bottom: #04100c;
+  --chrome-line: rgba(255, 255, 255, 0.12);
+  --chrome-brush: rgba(255, 255, 255, 0.04);
+  --border: rgba(94, 234, 166, 0.18);
+  --border-soft: rgba(94, 234, 166, 0.09);
+  --text: #eafaf1;
+  --text-dim: #a7c4b4;
+  --text-faint: #789686;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-2: #d4a94f;
+  --accent-2-soft: rgba(212, 169, 79, 0.14);
+  --accent2-a: #ebc978;
+  --accent2-b: #b8892f;
+  --accent2-ink: #2a1d03;
+  --primary-a: #6ee7b7;
+  --primary-b: #10a574;
+  --primary-ink: #03231a;
+  --primary-edge: rgba(52, 211, 153, 0.6);
+  --primary-glow: rgba(52, 211, 153, 0.36);
+  --on-accent: #03231a;
+  --glow-teal: rgba(52, 211, 153, 0.3);
+  --glow-gold: rgba(212, 169, 79, 0.28);
+  --selection: rgba(52, 211, 153, 0.2);
+  --selection-border: rgba(52, 211, 153, 0.6);
+  --hover: rgba(110, 231, 183, 0.06);
+  --active: rgba(110, 231, 183, 0.12);
+  --menu-hover: rgba(52, 211, 153, 0.1);
+  --danger: #ff7b7b;
+  --warn: #d4a94f;
+  --ok: #34d399;
+  --success: #34d399;
+  --info: #6ed3ff;
+  --input-bg: #05120d;
+  --input-border: rgba(94, 234, 166, 0.2);
+  --status-bg: #04100c;
+  --status-text: #cfe8db;
+  --status-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar: rgba(94, 234, 166, 0.25);
+  --scrollbar-hover: rgba(52, 211, 153, 0.5);
+  --tree-guide: rgba(94, 234, 166, 0.12);
+  --designer-surface: #030d09;
+  --shadow: rgba(0, 0, 0, 0.58);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Oficina oscura: papel, tinta, azul y rojo sobrios. */
+:root[data-theme="office-dark"] {
+  --bg: #14171c;
+  --surface-1: #1b1f26;
+  --surface-2: #222730;
+  --surface-3: #2a303a;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(235, 228, 214, 0.055);
+  --title-bar: #171a20;
+  --chrome-top: #262c35;
+  --chrome-bottom: #101318;
+  --chrome-line: rgba(255, 255, 255, 0.1);
+  --chrome-brush: rgba(255, 255, 255, 0.035);
+  --border: #3d4652;
+  --border-soft: rgba(230, 235, 240, 0.1);
+  --text: #ece7dc;
+  --text-dim: #b7b1a5;
+  --text-faint: #8c867b;
+  --accent: #7fb3ec;
+  --accent-hover: #a6cbf6;
+  --accent-soft: rgba(127, 179, 236, 0.16);
+  --accent-2: #e08b80;
+  --accent-2-soft: rgba(224, 139, 128, 0.14);
+  --accent2-a: #f0a59c;
+  --accent2-b: #c97066;
+  --accent2-ink: #22100d;
+  --primary-a: #a8ccf5;
+  --primary-b: #5d8fc9;
+  --primary-ink: #0b1622;
+  --primary-edge: rgba(168, 204, 245, 0.6);
+  --primary-glow: rgba(127, 179, 236, 0.24);
+  --on-accent: #0b1622;
+  --glow-teal: rgba(127, 179, 236, 0.24);
+  --glow-gold: rgba(224, 139, 128, 0.2);
+  --selection: rgba(127, 179, 236, 0.24);
+  --selection-border: rgba(127, 179, 236, 0.65);
+  --hover: rgba(236, 231, 220, 0.06);
+  --active: rgba(236, 231, 220, 0.11);
+  --menu-hover: rgba(127, 179, 236, 0.12);
+  --danger: #ff9a9a;
+  --warn: #e6c06a;
+  --ok: #7ed6a5;
+  --success: #7ed6a5;
+  --info: #8ec4f2;
+  --input-bg: #101318;
+  --input-border: #5a6675;
+  --status-bg: #0f1216;
+  --status-text: #d9d3c7;
+  --status-hover: rgba(255, 255, 255, 0.08);
+  --scrollbar: rgba(236, 231, 220, 0.26);
+  --scrollbar-hover: rgba(236, 231, 220, 0.45);
+  --tree-guide: rgba(236, 231, 220, 0.12);
+  --designer-surface: #0e1116;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-strong: rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+/* Cristal oscuro: superficies translúcidas y acentos fríos. */
+:root[data-theme="glass-dark"] {
+  --bg: #0d1117;
+  --surface-1: rgba(30, 41, 54, 0.62);
+  --surface-2: rgba(38, 52, 68, 0.8);
+  --surface-3: rgba(44, 58, 74, 0.72);
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(120, 190, 255, 0.06);
+  --title-bar: rgba(22, 30, 40, 0.72);
+  --chrome-top: rgba(38, 51, 66, 0.82);
+  --chrome-bottom: rgba(10, 15, 21, 0.82);
+  --chrome-line: rgba(255, 255, 255, 0.12);
+  --chrome-brush: rgba(255, 255, 255, 0.04);
+  --border: rgba(140, 180, 220, 0.22);
+  --border-soft: rgba(140, 180, 220, 0.12);
+  --text: #eaf2f9;
+  --text-dim: #b4c2d0;
+  --text-faint: #8496a8;
+  --accent: #56c8f0;
+  --accent-hover: #8adcf9;
+  --accent-soft: rgba(86, 200, 240, 0.16);
+  --accent-2: #b39cff;
+  --accent-2-soft: rgba(179, 156, 255, 0.14);
+  --accent2-a: #c7b6ff;
+  --accent2-b: #8f78e6;
+  --accent2-ink: #120a26;
+  --primary-a: #7bdcff;
+  --primary-b: #2a8fc0;
+  --primary-ink: #041218;
+  --primary-edge: rgba(86, 200, 240, 0.6);
+  --primary-glow: rgba(86, 200, 240, 0.28);
+  --on-accent: #04121a;
+  --glow-teal: rgba(86, 200, 240, 0.26);
+  --glow-gold: rgba(179, 156, 255, 0.24);
+  --selection: rgba(86, 200, 240, 0.22);
+  --selection-border: rgba(86, 200, 240, 0.65);
+  --hover: rgba(140, 190, 230, 0.07);
+  --active: rgba(140, 190, 230, 0.12);
+  --menu-hover: rgba(86, 200, 240, 0.11);
+  --danger: #ff8f9a;
+  --warn: #e8c56b;
+  --ok: #6ee7b7;
+  --success: #6ee7b7;
+  --info: #7dd3fc;
+  --input-bg: rgba(12, 18, 25, 0.8);
+  --input-border: #4f6a80;
+  --status-bg: #080c12;
+  --status-text: #dfe9f3;
+  --status-hover: rgba(255, 255, 255, 0.08);
+  --scrollbar: rgba(140, 190, 230, 0.3);
+  --scrollbar-hover: rgba(86, 200, 240, 0.5);
+  --tree-guide: rgba(140, 190, 230, 0.14);
+  --designer-surface: #080b10;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  --glass-bar: rgba(18, 26, 36, 0.52);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(140, 180, 220, 0.2);
+  color-scheme: dark;
+}
+
+/* Arcade oscuro: neón gamer cian/magenta/lima con rejilla y scanline. */
+:root[data-theme="arcade-dark"] {
+  --bg: #070a16;
+  --surface-1: #0c1222;
+  --surface-2: #10182c;
+  --surface-3: #16203a;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(65, 230, 255, 0.055);
+  --title-bar: #0a0f1c;
+  --chrome-top: #131d33;
+  --chrome-bottom: #060912;
+  --chrome-line: rgba(65, 230, 255, 0.2);
+  --chrome-brush: rgba(255, 255, 255, 0.035);
+  --border: #233a52;
+  --border-soft: rgba(90, 160, 220, 0.14);
+  --text: #eaf6ff;
+  --text-dim: #a9bdd6;
+  --text-faint: #7a90ac;
+  --accent: #41e6ff;
+  --accent-hover: #8af2ff;
+  --accent-soft: rgba(65, 230, 255, 0.14);
+  --accent-2: #ff5bd0;
+  --accent-2-soft: rgba(255, 91, 208, 0.13);
+  --accent2-a: #ff9ee0;
+  --accent2-b: #d63ba8;
+  --accent2-ink: #26051c;
+  --primary-a: #7af2ff;
+  --primary-b: #19b9d8;
+  --primary-ink: #03181e;
+  --primary-edge: rgba(65, 230, 255, 0.6);
+  --primary-glow: rgba(65, 230, 255, 0.32);
+  --on-accent: #03181e;
+  --glow-teal: rgba(65, 230, 255, 0.3);
+  --glow-gold: rgba(255, 91, 208, 0.28);
+  --selection: rgba(65, 230, 255, 0.2);
+  --selection-border: rgba(65, 230, 255, 0.68);
+  --hover: rgba(90, 180, 230, 0.07);
+  --active: rgba(90, 180, 230, 0.13);
+  --menu-hover: rgba(255, 91, 208, 0.1);
+  --danger: #ff7a9c;
+  --warn: #ffd166;
+  --ok: #b6ff5c;
+  --success: #b6ff5c;
+  --info: #7dd3fc;
+  --input-bg: #080d19;
+  --input-border: #3d6382;
+  --status-bg: #05070f;
+  --status-text: #cfe9f5;
+  --status-hover: rgba(255, 255, 255, 0.08);
+  --scrollbar: rgba(90, 160, 220, 0.32);
+  --scrollbar-hover: rgba(65, 230, 255, 0.5);
+  --tree-guide: rgba(90, 160, 220, 0.14);
+  --designer-surface: #040712;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --shadow-strong: rgba(0, 0, 0, 0.82);
+  color-scheme: dark;
+}
+
+/* Industrial oscura: acero grafito, plano técnico, ámbar y verde de seguridad. */
+:root[data-theme="industrial-dark"] {
+  --bg: #111417;
+  --surface-1: #171b1f;
+  --surface-2: #1d2227;
+  --surface-3: #242a2f;
+  --panel: var(--surface-1);
+  --panel-2: var(--surface-2);
+  --panel-3: rgba(127, 209, 139, 0.055);
+  --title-bar: #14181b;
+  --chrome-top: #242b30;
+  --chrome-bottom: #0d1013;
+  --chrome-line: rgba(255, 255, 255, 0.1);
+  --chrome-brush: rgba(255, 255, 255, 0.03);
+  --border: #39444a;
+  --border-soft: rgba(190, 205, 210, 0.1);
+  --text: #e7ecee;
+  --text-dim: #b2bcc0;
+  --text-faint: #849196;
+  --accent: #7fd18b;
+  --accent-hover: #a8e5b1;
+  --accent-soft: rgba(127, 209, 139, 0.14);
+  --accent-2: #e8b45a;
+  --accent-2-soft: rgba(232, 180, 90, 0.13);
+  --accent2-a: #f2cf8a;
+  --accent2-b: #c2903a;
+  --accent2-ink: #1f1403;
+  --primary-a: #a9e8b2;
+  --primary-b: #4f9a61;
+  --primary-ink: #07130a;
+  --primary-edge: rgba(127, 209, 139, 0.6);
+  --primary-glow: rgba(127, 209, 139, 0.26);
+  --on-accent: #07130a;
+  --glow-teal: rgba(127, 209, 139, 0.24);
+  --glow-gold: rgba(232, 180, 90, 0.24);
+  --selection: rgba(127, 209, 139, 0.2);
+  --selection-border: rgba(127, 209, 139, 0.65);
+  --hover: rgba(180, 200, 205, 0.06);
+  --active: rgba(180, 200, 205, 0.11);
+  --menu-hover: rgba(232, 180, 90, 0.1);
+  --danger: #ff8f8f;
+  --warn: #e8b45a;
+  --ok: #7fd18b;
+  --success: #7fd18b;
+  --info: #7dd3fc;
+  --input-bg: #0d1114;
+  --input-border: #55636a;
+  --status-bg: #0c0f11;
+  --status-text: #c8d2d5;
+  --status-hover: rgba(255, 255, 255, 0.08);
+  --scrollbar: rgba(190, 205, 210, 0.28);
+  --scrollbar-hover: rgba(127, 209, 139, 0.5);
+  --tree-guide: rgba(190, 205, 210, 0.12);
+  --designer-surface: #0b0e10;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   CROMO METALIZADO (data-chrome="metal") — portado de Tropikal Studio
+   Temas Dark, Obsidiana, Grafito cromado, Neón caramelo, Amatista real y
+   Esmeralda latón: cromo con luz superior, brillo sólo en lo activo/primario
+   y barrido de luz (`chrome-sweep`) en hover.
+   ========================================================================== */
+
+@keyframes chrome-sweep {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+/* ---- Barras: superior, pestañas y estado ---- */
+
+:root[data-chrome="metal"] .topbar,
+:root[data-chrome="metal"] .tabbar {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(90deg, var(--chrome-brush) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  border-bottom: 1px solid var(--border-soft);
+  box-shadow:
+    inset 0 1px 0 var(--chrome-line),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+:root[data-chrome="metal"] .subbar {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(90deg, var(--chrome-brush) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  color: var(--status-text);
+  border-top: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--chrome-line);
+}
+
+:root[data-chrome="metal"] .brand-eyebrow {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent-2) 24%, transparent);
+}
+
+:root[data-chrome="metal"] .brand-mark {
+  box-shadow:
+    0 0 10px -1px var(--glow-teal),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border-radius: 7.5px;
+}
+
+/* ---- Botones de barra y HUD: barrido de luz en hover/activo ---- */
+
+:root[data-chrome="metal"] .tb-btn:hover:not(:disabled),
+:root[data-chrome="metal"] .hud-btn:hover:not(:disabled) {
+  background-color: var(--active);
+  background-image: linear-gradient(
+    105deg,
+    transparent 20%,
+    color-mix(in srgb, var(--accent) 14%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  animation: chrome-sweep 0.55s ease-out;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:root[data-chrome="metal"] .tb-btn.is-on,
+:root[data-chrome="metal"] .hud-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--selection-border);
+  color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 14px -6px var(--glow-teal);
+}
+
+:root[data-chrome="metal"] .seg-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--selection-border);
+  color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1px var(--selection-border),
+    0 0 12px -6px var(--glow-teal);
+}
+
+/* ---- Menús, HUD, paneles y diálogos ---- */
+
+:root[data-chrome="metal"] .dd-menu,
+:root[data-chrome="metal"] .ctx-menu,
+:root[data-chrome="metal"] .nmenu-sub,
+:root[data-chrome="metal"] .hud {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 55%);
+  border-color: var(--border);
+  box-shadow:
+    0 22px 48px -22px rgba(0, 0, 0, 0.95),
+    0 0 0 1px color-mix(in srgb, var(--accent) 5%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root[data-chrome="metal"] .dd-item:hover:not(:disabled),
+:root[data-chrome="metal"] .dd-item:focus-visible {
+  background-color: var(--menu-hover);
+  background-image: linear-gradient(
+    105deg,
+    transparent 20%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  animation: chrome-sweep 0.55s ease-out;
+  color: var(--text);
+}
+
+:root[data-chrome="metal"] .dd-sep {
+  background: var(--border-soft);
+}
+
+:root[data-chrome="metal"] .panel {
+  background-color: var(--panel);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+:root[data-chrome="metal"] .panel-head,
+:root[data-chrome="metal"] .modal-title {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(90deg, var(--chrome-brush) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  border-bottom-color: var(--border-soft);
+  box-shadow: inset 0 1px 0 var(--chrome-line);
+}
+
+:root[data-chrome="metal"] .modal-overlay {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+:root[data-chrome="metal"] .modal {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 30%);
+  border-color: var(--border);
+  box-shadow:
+    0 34px 90px -34px rgba(0, 0, 0, 0.98),
+    0 0 0 1px color-mix(in srgb, var(--accent) 5%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---- Pestañas ---- */
+
+:root[data-chrome="metal"] .tab:not(.is-active):hover {
+  background-image: linear-gradient(
+    105deg,
+    transparent 25%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 50%,
+    transparent 75%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  animation: chrome-sweep 0.5s ease-out;
+}
+
+:root[data-chrome="metal"] .tab:not(.is-active):hover .tab-main {
+  color: var(--text);
+}
+
+:root[data-chrome="metal"] .tab.is-active {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 9%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 0%, transparent) 62%
+  );
+  box-shadow:
+    inset 0 -2px 0 var(--accent),
+    inset 0 -1px 0 color-mix(in srgb, var(--accent) 45%, transparent),
+    0 10px 22px -18px var(--glow-teal);
+}
+
+:root[data-chrome="metal"] .tab-close:hover:not(:disabled),
+:root[data-chrome="metal"] .tab-new:hover:not(:disabled),
+:root[data-chrome="metal"] .icon-btn:hover:not(:disabled) {
+  background-color: var(--active);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---- Botón primario (--primary-a/b/ink) ---- */
+
+:root[data-chrome="metal"] .tb-btn.primary,
+:root[data-chrome="metal"] .btn-primary,
+:root[data-chrome="metal"] .btn.btn-primary {
+  background: linear-gradient(180deg, var(--primary-a) 0%, var(--primary-b) 100%);
+  border: 1px solid var(--primary-edge);
+  border-radius: 4px;
+  color: var(--primary-ink);
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 0 18px -4px var(--primary-glow),
+    0 6px 16px -10px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-chrome="metal"] .tb-btn.primary:hover:not(:disabled),
+:root[data-chrome="metal"] .btn-primary:hover:not(:disabled),
+:root[data-chrome="metal"] .btn.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--primary-a) 0%, var(--primary-b) 100%);
+  filter: brightness(1.1);
+  border-color: var(--primary-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
+    0 0 26px -4px var(--primary-glow),
+    0 10px 22px -12px rgba(0, 0, 0, 0.95);
+}
+
+:root[data-chrome="metal"] .tb-btn.primary:disabled,
+:root[data-chrome="metal"] .btn-primary:disabled,
+:root[data-chrome="metal"] .btn.btn-primary:disabled {
+  background: var(--surface-3);
+  border-color: var(--border);
+  color: var(--text-faint);
+  opacity: 1;
+  filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Inputs, scrollbars y selección ---- */
+
+:root[data-chrome="metal"] .field-input,
+:root[data-chrome="metal"] .seed-val {
+  background-color: var(--input-bg);
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid var(--input-border);
+  border-radius: 3px;
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-chrome="metal"] .field-input:focus,
+:root[data-chrome="metal"] .doc-title:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent),
+    0 0 14px -3px var(--glow-teal),
+    inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-chrome="metal"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:root[data-chrome="metal"] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-clip: padding-box;
+}
+
+:root[data-chrome="metal"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+:root[data-chrome="metal"] ::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: color-mix(in srgb, var(--accent) 12%, #ffffff);
+}
+
+/* ==========================================================================
+   FAMILIAS DECORATIVAS (paper / glass / neon / steel) — de theme-families.css
+   Oficina · Cristal · Arcade · Industrial: el cromo se viste con su textura;
+   el contenido del mapa no se toca.
+   ========================================================================== */
+
+/* ---- Oficina: fibra de papel ---- */
+
+:root[data-chrome="paper"] {
+  --ui-fiber: color-mix(in srgb, var(--text) 3.4%, transparent);
+}
+
+:root[data-chrome="paper"] .topbar,
+:root[data-chrome="paper"] .tabbar {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(8deg, transparent 0 17px, var(--ui-fiber) 17px 18px, transparent 18px 41px),
+    repeating-linear-gradient(94deg, transparent 0 23px, var(--ui-fiber) 23px 24px, transparent 24px 53px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  border-bottom: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--chrome-line),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+:root[data-chrome="paper"] .subbar {
+  background-color: var(--status-bg);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, color-mix(in srgb, var(--chrome-top) 8%, var(--status-bg)) 0%, var(--status-bg) 100%);
+  color: var(--status-text);
+  border-top: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--chrome-line);
+}
+
+:root[data-chrome="paper"] .panel {
+  background-image:
+    repeating-linear-gradient(8deg, transparent 0 19px, var(--ui-fiber) 19px 20px, transparent 20px 47px);
+}
+
+:root[data-chrome="paper"] .dd-menu,
+:root[data-chrome="paper"] .ctx-menu,
+:root[data-chrome="paper"] .nmenu-sub {
+  background-color: var(--surface-1);
+  border-color: var(--border);
+}
+
+/* ---- Cristal: vidrio translúcido y desenfoque ---- */
+
+:root[data-chrome="glass"] .app {
+  background:
+    radial-gradient(1100px 680px at 8% -12%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 62%),
+    radial-gradient(1000px 620px at 102% 112%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 66%),
+    var(--bg);
+}
+
+:root[data-chrome="glass"] .topbar,
+:root[data-chrome="glass"] .tabbar {
+  background-color: var(--glass-bar, color-mix(in srgb, var(--chrome-top) 70%, transparent));
+  background-image: linear-gradient(180deg, var(--glass-highlight) 0%, transparent 58%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 10px 30px -26px var(--shadow-strong);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+:root[data-chrome="glass"] .subbar {
+  background-color: color-mix(in srgb, var(--status-bg) 88%, transparent);
+  color: var(--status-text);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+:root[data-chrome="glass"] .panel {
+  background-color: var(--panel);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+:root[data-chrome="glass"] .dd-menu,
+:root[data-chrome="glass"] .ctx-menu,
+:root[data-chrome="glass"] .hud {
+  background-color: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  border-color: var(--glass-border);
+  box-shadow:
+    0 18px 44px -24px var(--shadow-strong),
+    inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* ---- Arcade: rejilla neón y scanline ---- */
+
+:root[data-chrome="neon"] {
+  --ui-grid: color-mix(in srgb, var(--accent) 7%, transparent);
+  --ui-grid-strong: color-mix(in srgb, var(--accent) 12%, transparent);
+  --ui-scan: rgba(0, 0, 0, 0.22);
+  --ui-underline: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+:root[data-chrome="neon"] .topbar,
+:root[data-chrome="neon"] .tabbar {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(0deg, var(--ui-grid) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, var(--ui-grid) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(0deg, var(--ui-scan) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  border-bottom: 1px solid var(--ui-underline);
+  box-shadow:
+    inset 0 1px 0 var(--chrome-line),
+    inset 0 -1px 0 color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+:root[data-chrome="neon"] .subbar {
+  background-color: var(--status-bg);
+  background-image:
+    repeating-linear-gradient(90deg, var(--ui-grid) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--status-bg)) 0%, var(--status-bg) 100%);
+  color: var(--status-text);
+  border-top: 1px solid var(--ui-underline);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+:root[data-chrome="neon"] .panel {
+  background-image:
+    repeating-linear-gradient(0deg, var(--ui-grid) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, var(--ui-grid) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, var(--ui-scan) 0 1px, transparent 1px 3px);
+}
+
+:root[data-chrome="neon"] .dd-menu,
+:root[data-chrome="neon"] .ctx-menu,
+:root[data-chrome="neon"] .hud {
+  background-color: var(--surface-1);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 60%);
+  border-color: var(--selection-border);
+}
+
+:root[data-chrome="neon"] .tab.is-active {
+  box-shadow:
+    inset 0 -2px 0 var(--accent),
+    0 0 16px -6px var(--glow-teal);
+}
+
+/* ---- Industrial: acero cepillado y blueprint ---- */
+
+:root[data-chrome="steel"] {
+  --ui-grid: color-mix(in srgb, var(--accent) 6%, transparent);
+  --ui-grid-strong: color-mix(in srgb, var(--accent) 10.5%, transparent);
+  --ui-brush: color-mix(in srgb, var(--text) 3%, transparent);
+  --ui-safety: color-mix(in srgb, var(--accent-2) 42%, transparent);
+}
+
+:root[data-chrome="steel"] .topbar,
+:root[data-chrome="steel"] .tabbar {
+  background-color: var(--chrome-bottom);
+  background-image:
+    repeating-linear-gradient(90deg, var(--ui-brush) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, var(--ui-grid) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--ui-grid) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-bottom) 100%);
+  border-bottom: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--chrome-line),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+
+:root[data-chrome="steel"] .subbar {
+  background-color: var(--status-bg);
+  background-image:
+    repeating-linear-gradient(90deg, var(--ui-brush) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, color-mix(in srgb, var(--chrome-top) 10%, var(--status-bg)) 0%, var(--status-bg) 100%);
+  color: var(--status-text);
+  border-top: 1px solid var(--border);
+  box-shadow:
+    inset 0 2px 0 var(--ui-safety),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+:root[data-chrome="steel"] .panel {
+  background-image:
+    repeating-linear-gradient(0deg, var(--ui-grid) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--ui-grid) 0 1px, transparent 1px 24px);
+}
+
+:root[data-chrome="steel"] .dd-menu,
+:root[data-chrome="steel"] .ctx-menu,
+:root[data-chrome="steel"] .hud {
+  background-color: var(--surface-1);
+  border-color: var(--border);
+  box-shadow:
+    0 16px 38px -24px var(--shadow-strong),
+    inset 0 2px 0 color-mix(in srgb, var(--accent-2) 35%, transparent);
+}
+
+/* ---- Primario de las familias decorativas ---- */
+
+:is(:root[data-chrome="paper"], :root[data-chrome="glass"], :root[data-chrome="neon"], :root[data-chrome="steel"]) .tb-btn.primary,
+:is(:root[data-chrome="paper"], :root[data-chrome="glass"], :root[data-chrome="neon"], :root[data-chrome="steel"]) .btn-primary,
+:is(:root[data-chrome="paper"], :root[data-chrome="glass"], :root[data-chrome="neon"], :root[data-chrome="steel"]) .btn.btn-primary {
+  background: linear-gradient(180deg, var(--primary-a) 0%, var(--primary-b) 100%);
+  border: 1px solid var(--primary-edge);
+  color: var(--primary-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent),
+    0 6px 16px -12px var(--primary-glow);
+}
+
+:is(:root[data-chrome="paper"], :root[data-chrome="glass"], :root[data-chrome="neon"], :root[data-chrome="steel"]) .tb-btn.primary:hover:not(:disabled),
+:is(:root[data-chrome="paper"], :root[data-chrome="glass"], :root[data-chrome="neon"], :root[data-chrome="steel"]) .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--primary-a) 0%, var(--primary-b) 100%);
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   Movimiento reducido: sin barridos ni elevaciones
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-chrome="metal"] .tb-btn:hover:not(:disabled),
+  :root[data-chrome="metal"] .hud-btn:hover:not(:disabled),
+  :root[data-chrome="metal"] .dd-item:hover:not(:disabled),
+  :root[data-chrome="metal"] .tab:not(.is-active):hover {
+    animation: none;
+  }
+}

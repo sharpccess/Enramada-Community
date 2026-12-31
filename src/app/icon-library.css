@@ -1,0 +1,647 @@
+/*
+ * Tropikal Enramada — Biblioteca de iconos ilustrados (diálogo modal).
+ * Look oscuro cálido: panel #1e1915/#201b17, borde #3a3128, texto #f3ece2,
+ * atenuado #b8ab9a y acento ámbar #f59e0b. Se importa desde
+ * IconLibraryDialog.tsx (portal a document.body, overlay propio z-index 1200).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Overlay + panel                                                     */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 6, 4, 0.66);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #f3ece2;
+  animation: icon-lib-fade 140ms ease-out both;
+}
+
+.icon-lib-panel {
+  width: min(94vw, 900px);
+  max-width: 100%;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  color: #f3ece2;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(245, 158, 11, 0.07), transparent 55%),
+    linear-gradient(180deg, #201b17, #1e1915 70%);
+  border: 1px solid #3a3128;
+  border-radius: 18px;
+  box-shadow:
+    0 28px 80px -20px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  animation: icon-lib-pop 140ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes icon-lib-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes icon-lib-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes icon-lib-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cabecera fija                                                       */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #2c251e;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), transparent);
+}
+
+.icon-lib-head-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.icon-lib-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #f3ece2;
+}
+
+.icon-lib-subtitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #b8ab9a;
+}
+
+.icon-lib-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid #3a3128;
+  background: #26201a;
+  color: #f3ece2;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.icon-lib-close:hover {
+  background: #2e261e;
+  border-color: #f59e0b;
+  color: #ffd591;
+}
+
+.icon-lib-close:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Estados de carga / error                                            */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-state {
+  flex: 1 1 auto;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 18px;
+  text-align: center;
+  color: #b8ab9a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.icon-lib-state-loading::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #3a3128;
+  border-top-color: #f59e0b;
+  animation: icon-lib-spin 0.8s linear infinite;
+}
+
+.icon-lib-state-msg {
+  margin: 0;
+  max-width: 46ch;
+  color: #f3ece2;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.icon-lib-retry {
+  appearance: none;
+  border: 1px solid #f59e0b;
+  background: #f59e0b;
+  color: #1e1509;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.icon-lib-retry:hover {
+  background: #ffb02e;
+  border-color: #ffb02e;
+}
+
+.icon-lib-retry:active {
+  transform: translateY(1px);
+}
+
+.icon-lib-retry:focus-visible {
+  outline: 2px solid #ffd591;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buscador + chips                                                    */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-controls {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #2c251e;
+}
+
+.icon-lib-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon-lib-search-ico {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b8ab9a;
+  pointer-events: none;
+  display: block;
+}
+
+.icon-lib-search {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 12px;
+  border: 1px solid #3a3128;
+  background: #171310;
+  color: #f3ece2;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.icon-lib-search::placeholder {
+  color: #93866f;
+  opacity: 1;
+}
+
+.icon-lib-search:hover {
+  border-color: #4a3d2f;
+}
+
+.icon-lib-search:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+.icon-lib-chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-lib-chip {
+  appearance: none;
+  max-width: 100%;
+  border: 1px solid #3a3128;
+  background: #241e19;
+  color: #d8ccbb;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.icon-lib-chip:hover {
+  background: #2b241d;
+  border-color: #5a4a38;
+  color: #f3ece2;
+}
+
+.icon-lib-chip.is-on {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #f59e0b;
+  color: #ffd591;
+}
+
+.icon-lib-chip:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Zona scrollable de resultados                                       */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a3d2f transparent;
+}
+
+.icon-lib-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.icon-lib-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.icon-lib-scroll::-webkit-scrollbar-thumb {
+  background: #3a3128;
+  border-radius: 999px;
+  border: 3px solid #1e1915;
+}
+
+.icon-lib-scroll::-webkit-scrollbar-thumb:hover {
+  background: #55463a;
+}
+
+.icon-lib-more {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px dashed #4a3d2f;
+  background: rgba(245, 158, 11, 0.06);
+  color: #e5c99a;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.icon-lib-empty {
+  flex: 1 1 auto;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  text-align: center;
+  color: #b8ab9a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.icon-lib-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.icon-lib-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #efe4d4;
+}
+
+.icon-lib-group-title::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #3a3128, transparent);
+}
+
+.icon-lib-group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-lib-group-count {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid #3a3128;
+  background: #26201a;
+  color: #b8ab9a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+
+.icon-lib-item {
+  /* El panel del selector es siempre oscuro: Isocons con trazo claro aunque
+   * la piel de la app esté en un tema claro. */
+  --icon-art-iso-stroke: #f8fafc;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 6px 8px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: #241e19;
+  color: #f3ece2;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.icon-lib-item:hover {
+  background: #2b241d;
+  border-color: #4a3d2f;
+  transform: translateY(-1px);
+}
+
+.icon-lib-item:active {
+  transform: translateY(0);
+}
+
+.icon-lib-item:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.icon-lib-item.is-on {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.icon-lib-item.is-on::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px #1e1915;
+}
+
+.icon-lib-thumb {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+}
+
+/* Isocons: SVG de línea sin placa ni fondo (trazo claro vía --icon-art-iso-stroke) */
+.icon-lib-thumb .icon-art-iso {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-lib-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+}
+
+.icon-lib-name {
+  width: 100%;
+  min-height: 2.5em;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #d9cebf;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.icon-lib-item.is-on .icon-lib-name {
+  color: #ffe2b3;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pie fijo                                                            */
+/* ------------------------------------------------------------------ */
+
+.icon-lib-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-top: 1px solid #2c251e;
+  background: #1b1613;
+}
+
+.icon-lib-credit {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #9b8f7f;
+}
+
+.icon-lib-clear {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.12);
+  color: #ffd591;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.icon-lib-clear:hover {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+}
+
+.icon-lib-clear:active {
+  transform: translateY(1px);
+}
+
+.icon-lib-clear:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Móvil                                                               */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+  .icon-lib-overlay {
+    padding: 8px;
+  }
+
+  .icon-lib-head {
+    padding: 12px 12px 10px;
+  }
+
+  .icon-lib-title {
+    font-size: 16px;
+  }
+
+  .icon-lib-controls {
+    padding: 8px 12px;
+  }
+
+  .icon-lib-scroll {
+    padding: 10px 12px 12px;
+    gap: 12px;
+  }
+
+  .icon-lib-grid {
+    gap: 6px;
+  }
+
+  .icon-lib-item {
+    padding: 8px 4px 7px;
+    border-radius: 12px;
+  }
+
+  .icon-lib-thumb {
+    width: 54px;
+    height: 54px;
+  }
+
+  .icon-lib-foot {
+    padding: 8px 12px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Movimiento reducido                                                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-lib-overlay,
+  .icon-lib-panel,
+  .icon-lib-state-loading::before {
+    animation: none;
+  }
+
+  .icon-lib-item,
+  .icon-lib-chip,
+  .icon-lib-close,
+  .icon-lib-clear,
+  .icon-lib-retry,
+  .icon-lib-search {
+    transition: none;
+  }
+
+  .icon-lib-item:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  enramada-community:
+    build: .
+    image: enramada-community:local
+    ports:
+      - "8080:80"
+    environment:
+      ENRAMADA_DATA_DIR: /var/lib/enramada
+    volumes:
+      - enramada-data:/var/lib/enramada
+    restart: unless-stopped
+
+volumes:
+  enramada-data:

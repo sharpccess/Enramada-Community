@@ -1,0 +1,1036 @@
+/*
+ * Tropikal Enramada — Menú de opciones del ítem (.nmenu, estilo MindManager).
+ *
+ * Lo monta ContextMenu.tsx: panel principal corto (.ctx-menu.nmenu), submenús
+ * flotantes (.nmenu-sub, posicionados en línea por NodeMenuSubmenu) y la
+ * galería de iconos (.nmenu-icon, NodeIconPicker). Los tokens de color salen
+ * de themes.css (--panel-2, --border, --menu-hover, --selection, --accent…),
+ * así que respeta los 11 temas de la piel Studio. En pantallas ≤ 640 px los
+ * submenús se abren como páginas dentro del panel (.nmenu-compact).
+ */
+
+/* ------------------------------------------------------------ panel principal */
+
+.ctx-menu.nmenu {
+  z-index: 56;
+  min-width: 244px;
+  max-width: min(304px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 5px;
+  gap: 1px;
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.ctx-menu.nmenu.nmenu-compact {
+  width: min(344px, calc(100vw - 16px));
+  min-width: 0;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: 6px;
+}
+
+/* ---------------------------------------------------------------- cabecera */
+
+.nmenu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 8px 6px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 2px;
+}
+
+.nmenu-head-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.nmenu-head-style {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-head-style .format-glyph {
+  flex: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.nmenu-head-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.nmenu-head-icon.is-iso {
+  background: #fff8e6;
+  border-radius: 6px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.nmenu-head-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.nmenu-head-color {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+/* --------------------------------------------------------------- filas / ítems */
+
+.nmenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s var(--ease);
+}
+
+.nmenu-item:hover:not(:disabled),
+.nmenu-item:focus-visible {
+  background: var(--menu-hover);
+}
+
+.nmenu-item:focus-visible,
+.nmenu-opt:focus-visible,
+.nmenu-chip:focus-visible,
+.nmenu-swatch:focus-visible,
+.nmenu-linkbtn:focus-visible,
+.nmenu-back:focus-visible,
+.nmenu-icon-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.nmenu-item.is-open {
+  background: var(--selection);
+}
+
+.nmenu-item.is-current {
+  color: var(--accent);
+}
+
+.nmenu-item:disabled,
+.nmenu-opt:disabled,
+.nmenu-linkbtn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.nmenu-item.is-danger {
+  color: var(--danger);
+}
+
+.nmenu-item.is-danger .nmenu-item-ico {
+  color: var(--danger);
+}
+
+.nmenu-item-ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+}
+
+.nmenu-item.is-open .nmenu-item-ico,
+.nmenu-item.is-current .nmenu-item-ico {
+  color: var(--accent);
+}
+
+/* Miniatura del icono ilustrado actual en la fila «Elegir/Cambiar icono…» */
+.nmenu-item-ico-art {
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.nmenu-item-ico-art.is-iso {
+  background: #fff8e6;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.nmenu-icon-current {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.nmenu-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nmenu-item-text .nmenu-item-label {
+  flex: none;
+}
+
+.nmenu-item-hint {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-item-value {
+  flex: 0 1 auto;
+  max-width: 104px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-chev {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dim);
+}
+
+.nmenu-item:hover:not(:disabled) .nmenu-chev,
+.nmenu-item.is-open .nmenu-chev {
+  color: var(--accent);
+}
+
+/* Casilla de verificación dentro de un submenú (p. ej. «Incluir descendientes»). */
+.nmenu-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border, rgba(148, 197, 255, 0.28));
+  border-radius: 4px;
+  background: var(--input-bg, rgba(0, 0, 0, 0.25));
+  color: var(--accent);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nmenu-check-box.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(45, 212, 191, 0.16));
+}
+
+.nmenu-check.is-checked {
+  color: var(--text);
+}
+
+.nmenu-check.is-checked .nmenu-item-ico {
+  color: var(--accent);
+}
+
+.nmenu-sep {
+  flex: none;
+  height: 1px;
+  margin: 4px 4px;
+  background: var(--border-soft);
+}
+
+.nmenu-note {
+  margin: 1px 8px 5px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+/* ---------------------------------------------------------------- submenús flotantes */
+
+.nmenu-sub {
+  position: fixed;
+  z-index: 57;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: max-content;
+  min-width: 224px;
+  max-width: min(324px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 5px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  font-size: 12.5px;
+  animation: nmenu-in 0.12s var(--ease);
+}
+
+.nmenu-sub-aspect {
+  width: 296px;
+}
+
+.nmenu-sub-link {
+  width: 316px;
+}
+
+.nmenu-sub-effect {
+  width: 304px;
+}
+
+.nmenu-sub-content {
+  width: 264px;
+}
+
+.nmenu-sub-organize {
+  width: 244px;
+}
+
+.nmenu-sub-icon {
+  width: min(384px, calc(100vw - 16px));
+  overflow: hidden;
+  padding: 5px;
+}
+
+@keyframes nmenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+}
+
+/* ------------------------------------------------------------------ secciones */
+
+.nmenu-cap {
+  padding: 4px 8px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nmenu-cap-top {
+  padding: 2px 8px 4px;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------ opciones con muestra */
+
+.nmenu-grid {
+  display: grid;
+  gap: 3px;
+  padding: 1px 4px 4px;
+}
+
+.nmenu-grid-styles,
+.nmenu-grid-links,
+.nmenu-grid-routes,
+.nmenu-grid-effects {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nmenu-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 7px 4px 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s var(--ease);
+}
+
+.nmenu-opt > span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-opt:hover:not(:disabled) {
+  background: var(--menu-hover);
+}
+
+.nmenu-opt.is-on {
+  background: var(--selection);
+  border-color: var(--selection-border);
+  font-weight: 600;
+}
+
+.nmenu-opt .format-glyph {
+  flex: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.nmenu-effect-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 1px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: 0.7;
+}
+
+.nmenu-opt.is-on .nmenu-effect-dot {
+  background: var(--accent);
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------- chips / filas */
+
+.nmenu-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 4px;
+  min-width: 0;
+}
+
+.nmenu-row.nmenu-wrap {
+  flex-wrap: wrap;
+}
+
+.nmenu-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.1s var(--ease), border-color 0.1s var(--ease);
+}
+
+.nmenu-chip:hover:not(:disabled) {
+  background: var(--menu-hover);
+}
+
+.nmenu-chip.is-on {
+  background: var(--selection);
+  border-color: var(--selection-border);
+  color: var(--text);
+}
+
+.nmenu-chip:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.nmenu-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 5px 8px;
+  margin: 1px 4px 3px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--border-soft);
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nmenu-linkbtn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--menu-hover);
+  border-color: var(--border);
+}
+
+.nmenu-linkbtn-accent {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ------------------------------------------------------------------- campos */
+
+.nmenu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.nmenu-input {
+  width: calc(100% - 8px);
+  margin: 0 4px 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--input-border, var(--border));
+  background: var(--input-bg, rgba(0, 0, 0, 0.25));
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.nmenu-input::placeholder {
+  color: var(--text-faint, var(--text-dim));
+  opacity: 1;
+}
+
+.nmenu-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.nmenu-input:disabled {
+  opacity: 0.45;
+}
+
+.nmenu-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 8px 4px;
+  min-width: 0;
+}
+
+.nmenu-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.nmenu-slider-val {
+  flex: none;
+  min-width: 76px;
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.nmenu-field .nmenu-range {
+  margin: 0 4px 5px;
+}
+
+/* ------------------------------------------------------------------ colores */
+
+.nmenu-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 5px;
+}
+
+.nmenu-swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: transform 0.1s var(--ease);
+}
+
+.nmenu-swatch:hover {
+  transform: scale(1.1);
+}
+
+.nmenu-swatch.is-on {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nmenu-swatch-none {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.nmenu-swatch-none.is-on {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------- página (pantalla estrecha) */
+
+.nmenu-subhead {
+  display: flex;
+  align-items: center;
+  padding: 0 0 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nmenu-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nmenu-back:hover {
+  background: var(--menu-hover);
+}
+
+.nmenu-back .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.nmenu-compact .nmenu-item {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.nmenu-compact .nmenu-opt {
+  min-height: 38px;
+}
+
+.nmenu-compact .nmenu-opt-style,
+.nmenu-compact .nmenu-opt-link,
+.nmenu-compact .nmenu-opt-route {
+  min-height: 42px;
+}
+
+.nmenu-compact .nmenu-chip {
+  height: 32px;
+  padding: 0 11px;
+}
+
+.nmenu-compact .nmenu-swatch {
+  width: 30px;
+  height: 30px;
+}
+
+.nmenu-compact .nmenu-input {
+  height: 36px;
+  font-size: 13px;
+}
+
+.nmenu-compact .nmenu-back {
+  min-height: 42px;
+  font-size: 13.5px;
+}
+
+/* ------------------------------------------------------- galería de iconos */
+
+.nmenu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(528px, calc(100dvh - 36px));
+  padding: 2px 2px 3px;
+  box-sizing: border-box;
+}
+
+.nmenu-compact .nmenu-icon,
+.nmenu-iconpage .nmenu-icon {
+  max-height: calc(100dvh - 118px);
+}
+
+.nmenu-icon-searchwrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.nmenu-icon-searchico {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.nmenu-icon-search {
+  width: 100%;
+  height: 32px;
+  padding: 0 30px 0 30px;
+  border-radius: 999px;
+  border: 1px solid var(--input-border, var(--border));
+  background: var(--input-bg, rgba(0, 0, 0, 0.25));
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.nmenu-icon-search::placeholder {
+  color: var(--text-faint, var(--text-dim));
+  opacity: 1;
+}
+
+.nmenu-icon-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.nmenu-icon-searchclear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nmenu-icon-searchclear:hover {
+  background: var(--menu-hover);
+  color: var(--text);
+}
+
+.nmenu-icon-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: none;
+}
+
+.nmenu-icon-scroll {
+  flex: 1 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+
+.nmenu-icon-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nmenu-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 3px;
+  padding: 1px 2px 2px;
+}
+
+.nmenu-icon-grid-recent {
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+}
+
+.nmenu-icon-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 5px 3px 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.1s var(--ease);
+}
+
+.nmenu-icon-tile:hover {
+  background: var(--menu-hover);
+}
+
+.nmenu-icon-tile.is-on {
+  background: var(--selection);
+  border-color: var(--selection-border);
+}
+
+.nmenu-icon-tile.is-on::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--panel-2);
+}
+
+/* Miniaturas SIN fondo opaco: el PNG/WebP/SVG transparente se ve tal cual. */
+.nmenu-icon-thumb {
+  width: 100%;
+  max-width: 58px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border-radius: 9px;
+}
+
+.nmenu-icon-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+}
+
+/* Isocons son de línea (trazo oscuro): placa crema como en el mapa y la Ficha. */
+.nmenu-icon-tile.is-iso .nmenu-icon-thumb {
+  background: #fff8e6;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.nmenu-icon-tile.is-iso .nmenu-icon-thumb img {
+  filter: none;
+}
+
+.nmenu-icon-none .nmenu-icon-thumb {
+  font-size: 21px;
+  color: var(--text-dim);
+  border: 1px dashed var(--border);
+  box-sizing: border-box;
+}
+
+.nmenu-icon-name {
+  width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nmenu-icon-tile.is-on .nmenu-icon-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nmenu-icon-grid-recent .nmenu-icon-name {
+  display: none;
+}
+
+.nmenu-icon-grid-recent .nmenu-icon-thumb {
+  max-width: 42px;
+}
+
+.nmenu-icon-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.nmenu-icon-more {
+  margin: 1px 4px 4px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.nmenu-btn {
+  padding: 5px 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nmenu-btn:hover {
+  background: var(--menu-hover);
+}
+
+/* ------------------------------------------------------------ táctil / estrecho */
+
+@media (pointer: coarse) {
+  .nmenu-item {
+    min-height: 40px;
+  }
+
+  .nmenu-opt {
+    min-height: 40px;
+  }
+
+  .nmenu-chip {
+    height: 32px;
+    padding: 0 11px;
+  }
+
+  .nmenu-swatch {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nmenu-back {
+    min-height: 42px;
+  }
+
+  .nmenu-icon-search {
+    height: 38px;
+  }
+}
+
+/* ------------------------------------------------------------ movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .ctx-menu.nmenu,
+  .nmenu-sub {
+    animation: none;
+  }
+
+  .nmenu-item,
+  .nmenu-opt,
+  .nmenu-chip,
+  .nmenu-swatch,
+  .nmenu-linkbtn,
+  .nmenu-icon-tile {
+    transition: none;
+  }
+}
+
+
+/* Iconos del menú con IconArtGlyph: Isocons transparentes con trazo adaptativo
+ * (sin placa crema); Fluent 3D directo. */
+.nmenu-head-icon.is-iso,
+.nmenu-item-ico-art.is-iso { background: transparent; padding: 0; }
+.nmenu-icon-tile.is-iso .nmenu-icon-thumb { background: transparent; padding: 0; }
+.nmenu-icon-glyph { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+img.nmenu-icon-glyph { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28)); }
+.nmenu-head-icon .icon-art-iso { width: 100%; height: 100%; }
+.nmenu-item-ico-art .icon-art-iso { width: 18px; height: 18px; }
+
+.nmenu-sub-smartart,
+.nmenu-sub-tablero {
+  width: 296px;
+}

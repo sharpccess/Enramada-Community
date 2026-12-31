@@ -1,0 +1,48 @@
+{
+  "format": "tropikal.enramada.v1",
+  "version": 1,
+  "meta": {
+    "title": "Idea central",
+    "created": "2026-12-31T01:32:24.721Z",
+    "modified": "2026-12-31T01:32:25.776Z",
+    "app": "tropikal-enramada 0.64.1"
+  },
+  "theme": "neon",
+  "seed": 1676779845,
+  "numbering": true,
+  "backdrop": "grid",
+  "nodes": [
+    {
+      "id": "n-root",
+      "parentId": null,
+      "title": "Idea central",
+      "style": "medal",
+      "iconArt": "fluent3d/glowing-star",
+      "color": "#0090ff",
+      "sensation": "none",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "n-idea",
+      "parentId": "n-root",
+      "title": "Escribe aquí tu primera idea",
+      "style": "card",
+      "link": "trunk",
+      "iconArt": "fluent3d/glowing-star",
+      "color": "#12a594",
+      "sensation": "none",
+      "x": 303,
+      "y": 0
+    },
+    {
+      "id": "n3",
+      "parentId": "n-root",
+      "title": "Nuevo nodo",
+      "style": "card",
+      "sensation": "none",
+      "x": 256,
+      "y": 112
+    }
+  ]
+}

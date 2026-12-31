@@ -1,0 +1,1073 @@
+/* ==========================================================================
+   «Relacionar» — estilos aislados del editor (no tocan app.css).
+   - `.rel-overlay` / `.relate-*`: overlay SVG del stage (fantasma, selección,
+     previsualización del borrador) y halo del nodo candidato.
+   - `.rel-handle*`: tiradores DOM de curva y etiqueta (≥30 px, táctil OK).
+   - `.relate-hint*`: pista flotante del modo relacionar + Cancelar (Esc).
+   - `.rel-bar*`: barra flotante de la relación seleccionada (editar/eliminar).
+   - `.rel-form*` / `.rel-type-chip` / `.rel-seg*` / `.rel-stepper*`: mini-form
+     (popover junto a la relación en escritorio; hoja inferior en móvil).
+   - `.rel-row-*` / `.rel-add-type-row`: additions de la Ficha (Inspector).
+   - `.node-quickbar-relate`: botón «Relacionar» de la mini barra del ítem.
+   ========================================================================== */
+
+/* ---- píldora de la mini barra del ítem: botón «Relacionar» ---- */
+.stage .node-quickbar-btn.node-quickbar-relate {
+  color: var(--nqb-accent, var(--accent, #2dd4bf));
+}
+
+.stage .node-quickbar-btn.node-quickbar-relate:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nqb-accent, var(--accent, #2dd4bf)) 20%, transparent);
+}
+
+/* Táctil: área de toque ≥36 px aunque el botón visual siga compacto en móvil. */
+@media (pointer: coarse) {
+  .stage .node-quickbar-btn.node-quickbar-relate::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+  }
+}
+
+/* En pantallas estrechas la píldora lleva un botón más: se compacta sin desbordar. */
+@media (max-width: 559px) {
+  .stage .node-quickbar:has(.node-quickbar-relate) {
+    gap: 0;
+    padding: 4px 3px;
+  }
+
+  .stage .node-quickbar:has(.node-quickbar-relate) .node-quickbar-sep {
+    margin: 0;
+  }
+
+  .stage .node-quickbar .node-quickbar-btn.node-quickbar-relate {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 379px) {
+  .stage .node-quickbar:has(.node-quickbar-relate) {
+    padding: 3px 3px;
+  }
+
+  .stage .node-quickbar .node-quickbar-btn.node-quickbar-relate {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---- overlay SVG del stage (fantasma, selección, previsualización) ---- */
+.stage .rel-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Línea fantasma del modo relacionar (imperativa desde Stage). */
+.stage .relate-ghost {
+  pointer-events: none;
+}
+
+.stage .relate-ghost-line {
+  fill: none;
+  stroke: var(--rel-ghost, var(--accent, #2dd4bf));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 8 6.5;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent, #2dd4bf) 55%, transparent))
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+
+.stage .relate-ghost-head {
+  fill: var(--rel-ghost, var(--accent, #2dd4bf));
+  stroke: rgba(6, 10, 16, 0.72);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.stage .relate-ghost-tip {
+  fill: var(--rel-ghost, var(--accent, #2dd4bf));
+  stroke: rgba(6, 10, 16, 0.72);
+  stroke-width: 1.4;
+}
+
+/* Halo/outline del nodo destino candidato (mismo encuadre que la caja real). */
+.stage .relate-candidate {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  box-sizing: border-box;
+  border-radius: 18px;
+  border: 2px solid var(--accent, #2dd4bf);
+  background: color-mix(in srgb, var(--accent, #2dd4bf) 10%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent, #2dd4bf) 22%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent, #2dd4bf) 45%, transparent);
+  pointer-events: none;
+}
+
+.stage .relate-candidate.is-on {
+  display: block;
+}
+
+/* Relación seleccionada (halo + línea fina discontinua sobre la polilínea real). */
+.stage .rel-sel-glow {
+  fill: none;
+  stroke-width: 11;
+  stroke-opacity: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage .rel-sel-line {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+}
+
+/* Previsualización real del borrador de creación. */
+.stage .rel-preview-casing {
+  fill: none;
+  stroke: rgba(6, 10, 16, 0.55);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage .rel-preview-line {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.stage .rel-preview-head {
+  stroke: rgba(6, 10, 16, 0.6);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.stage .rel-preview-label {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: rgba(6, 10, 16, 0.85);
+  stroke-width: 3.6px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* ---- tiradores DOM (curva y etiqueta) ---- */
+.stage .rel-handle {
+  position: absolute;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage .rel-handle::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 2px rgba(6, 10, 16, 0.6),
+    0 3px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s var(--ease, ease), box-shadow 0.12s var(--ease, ease);
+}
+
+.stage .rel-handle-bend::before {
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #0284c7 70%);
+}
+
+.stage .rel-handle-label::before {
+  background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 72%);
+}
+
+.stage .rel-handle:hover::before,
+.stage .rel-handle:focus-visible::before {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 2px rgba(6, 10, 16, 0.65),
+    0 0 14px color-mix(in srgb, var(--accent, #2dd4bf) 70%, transparent);
+}
+
+.stage .rel-handle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent, #2dd4bf) 85%, transparent);
+  outline-offset: 2px;
+}
+
+.stage .rel-handle:active {
+  cursor: grabbing;
+}
+
+.stage .rel-handle-glyph {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.stage .rel-handle-glyph-bend {
+  width: 10px;
+  height: 6px;
+  border-top: 2px solid rgba(6, 10, 16, 0.9);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.stage .rel-handle-glyph-label {
+  font-size: 10px;
+  font-weight: 900;
+  color: #3b1d02;
+  transform: translateY(-0.5px);
+}
+
+/* ---- pista flotante del modo relacionar ---- */
+.stage .relate-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 22;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 6px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent, #2dd4bf) 55%, var(--border, rgba(148, 197, 255, 0.14)));
+  background: color-mix(in srgb, var(--panel-2, #0e141b) 92%, transparent);
+  color: var(--text, #e9eff6);
+  box-shadow:
+    0 16px 36px -16px rgba(0, 0, 0, 0.72),
+    0 5px 14px -6px rgba(0, 0, 0, 0.48),
+    0 0 0 1px color-mix(in srgb, var(--accent, #2dd4bf) 24%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+  font-size: 12.5px;
+  font-weight: 600;
+  pointer-events: auto;
+  animation: rel-hint-in 0.14s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+
+@keyframes rel-hint-in {
+  from {
+    opacity: 0;
+    translate: 0 -5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.stage .relate-hint-ic {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(45, 212, 191, 0.14));
+  color: var(--accent, #2dd4bf);
+}
+
+.stage .relate-hint-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage .relate-cancel {
+  flex: none;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent, #2dd4bf) 55%, transparent);
+  background: var(--accent-soft, rgba(45, 212, 191, 0.14));
+  color: var(--accent, #2dd4bf);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stage .relate-cancel:hover {
+  background: color-mix(in srgb, var(--accent, #2dd4bf) 26%, transparent);
+}
+
+.stage .relate-cancel:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: 2px;
+}
+
+/* ---- barra flotante de la relación seleccionada ---- */
+.stage .rel-bar {
+  position: absolute;
+  z-index: 18;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.14));
+  background: color-mix(in srgb, var(--panel-2, #0e141b) 90%, transparent);
+  color: var(--text, #e9eff6);
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.72),
+    0 4px 12px -6px rgba(0, 0, 0, 0.48);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+  animation: rel-bar-in 0.12s var(--ease, ease) both;
+}
+
+@keyframes rel-bar-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.stage .rel-bar-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 3px 0 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(6, 10, 16, 0.65);
+}
+
+.stage .rel-bar-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text, #e9eff6);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.stage .rel-bar-btn:hover {
+  background: color-mix(in srgb, var(--accent, #2dd4bf) 18%, transparent);
+  color: var(--accent, #2dd4bf);
+}
+
+.stage .rel-bar-btn.is-del {
+  color: #ff8a8a;
+}
+
+.stage .rel-bar-btn.is-del:hover {
+  background: rgba(229, 72, 77, 0.24);
+  color: #ffb3b3;
+}
+
+.stage .rel-bar-btn:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: 1px;
+}
+
+/* ---- mini-form (crear / editar) ---- */
+.stage .rel-form {
+  /* Por encima del CTA flotante «Presentar» (z-index 29); por debajo de
+     menús contextuales (55) y diálogos modales. */
+  z-index: 34;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.14));
+  background: color-mix(in srgb, var(--panel-2, #0e141b) 97%, transparent);
+  color: var(--text, #e9eff6);
+  box-shadow:
+    0 26px 54px -20px rgba(0, 0, 0, 0.82),
+    0 8px 20px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  font-size: 12px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  animation: rel-form-in 0.14s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+
+/* En la hoja móvil (max-height + scroll) los hijos directos no deben encogerse:
+ * inputs/segmentos conservan su alto táctil y el exceso se desplaza dentro. */
+.stage .rel-form > * {
+  flex-shrink: 0;
+}
+
+@keyframes rel-form-in {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.stage .rel-form.is-sheet {
+  left: 8px !important;
+  right: 8px;
+  top: auto !important;
+  bottom: 8px;
+  width: auto !important;
+  max-height: min(68%, 560px);
+  border-radius: 18px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  animation-name: rel-sheet-in;
+}
+
+@keyframes rel-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.stage .rel-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage .rel-form-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.stage .rel-form-title {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text, #e9eff6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.stage .rel-form-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim, #a9b6c4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage .rel-form-x {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -2px -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim, #a9b6c4);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stage .rel-form-x:hover {
+  background: var(--hover, rgba(255, 255, 255, 0.08));
+  color: var(--text, #e9eff6);
+}
+
+.stage .rel-form-x:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: 1px;
+}
+
+/* Chips de tipo semántico (9) con punto de color. */
+.rel-type-dot {
+  flex: none;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.stage .rel-form-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stage .rel-type-chip {
+  --rel-type-color: #a78bfa;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.08));
+  background: transparent;
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.stage .rel-type-chip:hover {
+  color: var(--text, #e9eff6);
+  border-color: color-mix(in srgb, var(--rel-type-color) 60%, transparent);
+}
+
+.stage .rel-type-chip.is-on {
+  color: var(--text, #e9eff6);
+  border-color: var(--rel-type-color);
+  background: color-mix(in srgb, var(--rel-type-color) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rel-type-color) 45%, transparent);
+}
+
+.stage .rel-type-chip:focus-visible {
+  outline: 2px solid var(--rel-type-color);
+  outline-offset: 1px;
+}
+
+/* Campo de texto. */
+.stage .rel-form-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid var(--input-border, var(--border, rgba(148, 197, 255, 0.14)));
+  background: var(--input-bg, var(--panel, #140d24));
+  color: var(--text, #e9eff6);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.stage .rel-form-input::placeholder {
+  color: var(--text-faint, #74818f);
+  font-weight: 500;
+}
+
+.stage .rel-form-input:focus {
+  border-color: var(--accent, #2dd4bf);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent, #2dd4bf) 34%, transparent);
+}
+
+/* Filas etiqueta + control. */
+.stage .rel-form-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Fila apilada (etiqueta encima): trazo con 3 opciones y slider de posición. */
+.stage .rel-form-row.is-stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+.stage .rel-form-row.is-stack > .rel-field-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.rel-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim, #a9b6c4);
+  line-height: 1.2;
+}
+
+.stage .rel-form-auto-tag {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-faint, #74818f);
+}
+
+.stage .rel-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.08));
+  background: var(--panel, #140d24);
+}
+
+.stage .rel-seg-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 27px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.stage .rel-seg-btn:hover {
+  color: var(--text, #e9eff6);
+}
+
+.stage .rel-seg-btn.is-on {
+  background: var(--accent-soft, rgba(45, 212, 191, 0.14));
+  color: var(--accent, #2dd4bf);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #2dd4bf) 45%, transparent);
+}
+
+.stage .rel-seg-btn:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: 1px;
+}
+
+.stage .rel-stroke-glyph {
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid currentColor;
+}
+
+.stage .rel-stroke-glyph.is-dash {
+  border-top-style: dashed;
+}
+
+.stage .rel-stroke-glyph.is-dotted {
+  border-top-style: dotted;
+  border-top-width: 3px;
+}
+
+/* Grosor + repeticiones. */
+.stage .rel-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage .rel-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stage .rel-form-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border, var(--border, rgba(148, 197, 255, 0.14)));
+  background: var(--input-bg, var(--panel, #140d24));
+  color: var(--text, #e9eff6);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.stage .rel-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.08));
+  background: var(--panel, #140d24);
+  overflow: hidden;
+}
+
+.stage .rel-stepper-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim, #a9b6c4);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stage .rel-stepper-btn:hover:not(:disabled) {
+  background: var(--hover, rgba(255, 255, 255, 0.08));
+  color: var(--accent, #2dd4bf);
+}
+
+.stage .rel-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stage .rel-stepper-btn:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: -2px;
+}
+
+.stage .rel-stepper-val {
+  flex: 1 1 auto;
+  min-width: 18px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text, #e9eff6);
+}
+
+/* Posición del texto (slider) y botones de reset. */
+.stage .rel-form-pos.is-off {
+  opacity: 0.55;
+}
+
+.stage .rel-form-range {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent, #2dd4bf);
+  cursor: pointer;
+}
+
+.stage .rel-form-range:disabled {
+  cursor: not-allowed;
+}
+
+.stage .rel-form-resets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stage .rel-form-reset {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--border, rgba(148, 197, 255, 0.14));
+  background: transparent;
+  color: var(--text-dim, #a9b6c4);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stage .rel-form-reset:hover:not(:disabled) {
+  color: var(--accent, #2dd4bf);
+  border-color: var(--accent, #2dd4bf);
+  background: var(--accent-soft, rgba(45, 212, 191, 0.1));
+}
+
+.stage .rel-form-reset:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.stage .rel-form-reset:focus-visible {
+  outline: 2px solid var(--accent, #2dd4bf);
+  outline-offset: 1px;
+}
+
+.stage .rel-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft, rgba(148, 197, 255, 0.08));
+}
+
+.stage .rel-form-spacer {
+  flex: 1 1 auto;
+}
+
+.stage .rel-form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--input-border, var(--border, rgba(148, 197, 255, 0.14)));
+  background: var(--panel, #140d24);
+  color: var(--text, #e9eff6);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.stage .rel-form-btn:hover {
+  border-color: var(--accent, #2dd4bf);
+  background: var(--hover, rgba(255, 255, 255, 0.08));
+}
+
+.stage .rel-form-btn.is-primary {
+  background: var(--accent, #2dd4bf);
+  border-color: var(--accent, #2dd4bf);
+  color: var(--on-accent, #fff);
+}
+
+.stage .rel-form-btn.is-primary:hover {
+  background: var(--accent-hover, var(--accent, #2dd4bf));
+  border-color: var(--accent-hover, var(--accent, #2dd4bf));
+}
+
+.stage .rel-form-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent, #2dd4bf) 85%, transparent);
+  outline-offset: 1px;
+}
+
+.stage .rel-form-btn.rel-form-del {
+  color: var(--danger, #ff6b6b);
+  border-color: color-mix(in srgb, var(--danger, #ff6b6b) 42%, var(--border, transparent));
+  background: transparent;
+}
+
+.stage .rel-form-btn.rel-form-del:hover {
+  background: color-mix(in srgb, var(--danger, #ff6b6b) 16%, transparent);
+  border-color: var(--danger, #ff6b6b);
+}
+
+/* Táctil / móvil: objetivos cómodos (≥36–40 px) y hoja inferior ya cubierta. */
+@media (pointer: coarse) {
+  .stage .rel-handle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stage .rel-handle::before {
+    inset: 9px;
+  }
+
+  .stage .rel-bar-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stage .relate-cancel {
+    height: 36px;
+    padding: 0 14px;
+  }
+
+  .stage .rel-form-x {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stage .rel-type-chip {
+    height: 36px;
+    padding: 0 11px 0 9px;
+    font-size: 12px;
+  }
+
+  .stage .rel-form-input {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .stage .rel-seg-btn {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .stage .rel-form-select,
+  .stage .rel-stepper {
+    height: 38px;
+  }
+
+  .stage .rel-stepper-btn {
+    width: 38px;
+  }
+
+  .stage .rel-form-reset {
+    height: 34px;
+    padding: 0 11px;
+  }
+
+  .stage .rel-form-btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage .relate-hint {
+    top: 8px;
+    width: calc(100% - 16px);
+    max-width: none;
+    font-size: 12px;
+  }
+
+  .stage .rel-form-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .relate-hint,
+  .stage .rel-bar,
+  .stage .rel-form {
+    animation: none !important;
+  }
+
+  .stage .rel-handle::before {
+    transition: none !important;
+  }
+}
+
+/* ---- Ficha (Inspector): campos nuevos de la relación ---- */
+.rel-row-type-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.rel-row-type-wrap .rel-type-dot {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.rel-row-type-wrap .field-input {
+  padding-left: 23px;
+}
+
+.rel-add-type-row {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.rel-add-type-row .rel-type-dot {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.rel-add-type-row .field-input {
+  padding-left: 25px;
+}
+
+.rel-row-resets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rel-row-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s var(--ease), color 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+
+.rel-row-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rel-row-reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (pointer: coarse), (max-width: 899px) {
+  .rel-row-reset {
+    height: 36px;
+    padding: 0 12px;
+  }
+}

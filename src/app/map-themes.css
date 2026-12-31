@@ -1,0 +1,356 @@
+/*
+ * Tropikal Enramada — temas de CONTENIDO del mapa (F0.6).
+ *
+ * Neón (default) + familia «neón alien» (aurora, plasma, abisal, nebulosa,
+ * solaris, espectro, tormenta, prisma) + clásicos (bosque, cobre, tinta,
+ * pizarra): paleta del arte del mapa (fondo del lienzo, pods/tarjetas, raíz,
+ * nexos y acentos de selección del nodo). NO son la piel de la app: la piel es
+ * el tema Studio (`themes.css` en <html data-theme>). Se aplican con
+ * `data-map-theme` en el Stage/Present y viven en `doc.theme` (cada pestaña
+ * tiene el suyo).
+ *
+ * Los tokens parten de las paletas reales de Enramada en Tropikal Studio
+ * (`enramadaRender.ts`, 0.1.378) para que el salto al núcleo de F1 sea directo.
+ */
+
+[data-map-theme="bosque"] {
+  --canvas-top: #241a12;
+  --canvas-mid: #17110c;
+  --canvas-bottom: #0b0806;
+  --canvas-glow-a: rgba(96, 70, 44, 0.42);
+  --canvas-glow-b: rgba(52, 38, 26, 0.22);
+  --canvas-dot: rgba(255, 220, 170, 0.07);
+  --node-bg: #1b130d;
+  --node-bg-2: #231810;
+  --node-border: #7a5230;
+  --node-border-hi: #c99757;
+  --node-ink: #fff7ea;
+  --node-shadow: rgba(0, 0, 0, 0.5);
+  --root-bg: #34200f;
+  --root-bg-2: #24160a;
+  --root-border: #ffd27a;
+  --root-ink: #fff7ea;
+  --edge-trunk: #b07a3e;
+  --edge-cable: #e2c283;
+  --edge-energy: #4fe3d0;
+  --edge-vine: #8fce62;
+  --map-accent: #ffd27a;
+  --map-accent-ink: #211606;
+  --map-accent-2: #9bd46a;
+}
+
+[data-map-theme="cobre"] {
+  --canvas-top: #2c1a12;
+  --canvas-mid: #1a0f0a;
+  --canvas-bottom: #0a0504;
+  --canvas-glow-a: rgba(150, 84, 40, 0.4);
+  --canvas-glow-b: rgba(80, 44, 22, 0.22);
+  --canvas-dot: rgba(255, 196, 140, 0.07);
+  --node-bg: #1a0f0a;
+  --node-bg-2: #24140d;
+  --node-border: #8a4b24;
+  --node-border-hi: #e0a05a;
+  --node-ink: #fff6ea;
+  --node-shadow: rgba(0, 0, 0, 0.5);
+  --root-bg: #3d2110;
+  --root-bg-2: #2a150a;
+  --root-border: #ffb066;
+  --root-ink: #fff6ea;
+  --edge-trunk: #b86a34;
+  --edge-cable: #ffc98a;
+  --edge-energy: #ff9a4a;
+  --edge-vine: #3fae9e;
+  --map-accent: #ffb066;
+  --map-accent-ink: #1f1004;
+  --map-accent-2: #7fe0d0;
+}
+
+[data-map-theme="neon"] {
+  --canvas-top: #150c30;
+  --canvas-mid: #0b0720;
+  --canvas-bottom: #050312;
+  --canvas-glow-a: rgba(78, 42, 170, 0.42);
+  --canvas-glow-b: rgba(30, 90, 160, 0.24);
+  --canvas-dot: rgba(160, 230, 255, 0.08);
+  --node-bg: #0c0724;
+  --node-bg-2: #140c36;
+  --node-border: #4a36b8;
+  --node-border-hi: #8f7bff;
+  --node-ink: #f4f6ff;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #1c1148;
+  --root-bg-2: #120b30;
+  --root-border: #2ef2ff;
+  --root-ink: #f4f6ff;
+  --edge-trunk: #7a63e0;
+  --edge-cable: #b8f4ff;
+  --edge-energy: #2ef2ff;
+  --edge-vine: #35c8e8;
+  --map-accent: #2ef2ff;
+  --map-accent-ink: #04141c;
+  --map-accent-2: #ff5ce1;
+}
+
+[data-map-theme="tinta"] {
+  --canvas-top: #18222e;
+  --canvas-mid: #0f161f;
+  --canvas-bottom: #070b11;
+  --canvas-glow-a: rgba(70, 86, 110, 0.36);
+  --canvas-glow-b: rgba(120, 98, 62, 0.2);
+  --canvas-dot: rgba(232, 214, 170, 0.06);
+  --node-bg: #0d131c;
+  --node-bg-2: #131c28;
+  --node-border: #3a4a60;
+  --node-border-hi: #b89a66;
+  --node-ink: #f7f2e6;
+  --node-shadow: rgba(0, 0, 0, 0.5);
+  --root-bg: #1d2c47;
+  --root-bg-2: #142038;
+  --root-border: #e8c27a;
+  --root-ink: #f7f2e6;
+  --edge-trunk: #5b7aa8;
+  --edge-cable: #d9c9a3;
+  --edge-energy: #e8c27a;
+  --edge-vine: #b89a66;
+  --map-accent: #e8c27a;
+  --map-accent-ink: #201607;
+  --map-accent-2: #a9c3da;
+}
+
+[data-map-theme="pizarra"] {
+  --canvas-top: #26333f;
+  --canvas-mid: #17212a;
+  --canvas-bottom: #0b1117;
+  --canvas-glow-a: rgba(86, 104, 122, 0.4);
+  --canvas-glow-b: rgba(48, 62, 74, 0.22);
+  --canvas-dot: rgba(230, 240, 250, 0.07);
+  --node-bg: #101820;
+  --node-bg-2: #17222c;
+  --node-border: #5a6b7a;
+  --node-border-hi: #c8d4de;
+  --node-ink: #f8fafc;
+  --node-shadow: rgba(0, 0, 0, 0.5);
+  --root-bg: #1d2a35;
+  --root-bg-2: #131d26;
+  --root-border: #ffd27a;
+  --root-ink: #f8fafc;
+  --edge-trunk: #73879a;
+  --edge-cable: #f2f6fa;
+  --edge-energy: #ffd27a;
+  --edge-vine: #8fb8d0;
+  --map-accent: #ffd27a;
+  --map-accent-ink: #221703;
+  --map-accent-2: #cfe6f2;
+}
+
+/* --- Familia «neón alien» (lo que hace especial a Neón: base espacial
+ * oscura y saturada, dos luces de alta croma con núcleo blanco y acento
+ * propio). --- */
+
+[data-map-theme="aurora"] {
+  --canvas-top: #051a1c;
+  --canvas-mid: #031014;
+  --canvas-bottom: #010709;
+  --canvas-glow-a: rgba(30, 190, 140, 0.42);
+  --canvas-glow-b: rgba(110, 70, 220, 0.26);
+  --canvas-dot: rgba(160, 255, 220, 0.08);
+  --node-bg: #04161a;
+  --node-bg-2: #082226;
+  --node-border: #2a7a70;
+  --node-border-hi: #6fd6b8;
+  --node-ink: #f2fff9;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #0d3430;
+  --root-bg-2: #082220;
+  --root-border: #3dffb0;
+  --root-ink: #f2fff9;
+  --edge-trunk: #2f9a86;
+  --edge-cable: #c8fff0;
+  --edge-energy: #4dffb8;
+  --edge-vine: #3fd6a4;
+  --map-accent: #3dffb0;
+  --map-accent-ink: #041a14;
+  --map-accent-2: #a78bff;
+}
+
+[data-map-theme="plasma"] {
+  --canvas-top: #220a24;
+  --canvas-mid: #14061a;
+  --canvas-bottom: #08020c;
+  --canvas-glow-a: rgba(230, 40, 150, 0.42);
+  --canvas-glow-b: rgba(255, 130, 40, 0.26);
+  --canvas-dot: rgba(255, 200, 220, 0.08);
+  --node-bg: #140618;
+  --node-bg-2: #1e0a22;
+  --node-border: #8a2a6a;
+  --node-border-hi: #ff7ab0;
+  --node-ink: #fff4fa;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #2a0e2c;
+  --root-bg-2: #1c081e;
+  --root-border: #ff7a4a;
+  --root-ink: #fff4fa;
+  --edge-trunk: #c43a8a;
+  --edge-cable: #ffd0e8;
+  --edge-energy: #ff9a3c;
+  --edge-vine: #f05a9a;
+  --map-accent: #ff7a4a;
+  --map-accent-ink: #240a12;
+  --map-accent-2: #ff5ac8;
+}
+
+[data-map-theme="abisal"] {
+  --canvas-top: #03202e;
+  --canvas-mid: #02141f;
+  --canvas-bottom: #01080e;
+  --canvas-glow-a: rgba(10, 140, 150, 0.42);
+  --canvas-glow-b: rgba(70, 200, 90, 0.18);
+  --canvas-dot: rgba(140, 255, 230, 0.08);
+  --node-bg: #02141c;
+  --node-bg-2: #04202a;
+  --node-border: #146a70;
+  --node-border-hi: #4fd6c8;
+  --node-ink: #f0fffb;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #06303a;
+  --root-bg-2: #04222a;
+  --root-border: #2ff0c8;
+  --root-ink: #f0fffb;
+  --edge-trunk: #1e8a8a;
+  --edge-cable: #c4fff6;
+  --edge-energy: #35f0d0;
+  --edge-vine: #2fd6a0;
+  --map-accent: #2ff0c8;
+  --map-accent-ink: #021a18;
+  --map-accent-2: #b4ff5a;
+}
+
+[data-map-theme="nebulosa"] {
+  --canvas-top: #1a0c34;
+  --canvas-mid: #0e0722;
+  --canvas-bottom: #05020f;
+  --canvas-glow-a: rgba(160, 60, 220, 0.42);
+  --canvas-glow-b: rgba(50, 110, 220, 0.28);
+  --canvas-dot: rgba(200, 200, 255, 0.08);
+  --node-bg: #0c0624;
+  --node-bg-2: #160c38;
+  --node-border: #4f3ab8;
+  --node-border-hi: #9a8aff;
+  --node-ink: #f6f4ff;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #1c1148;
+  --root-bg-2: #120b30;
+  --root-border: #ff7ad8;
+  --root-ink: #f6f4ff;
+  --edge-trunk: #7a4fd0;
+  --edge-cable: #cfe4ff;
+  --edge-energy: #ff6ac8;
+  --edge-vine: #8aa8ff;
+  --map-accent: #ff7ad8;
+  --map-accent-ink: #200a1c;
+  --map-accent-2: #8ad8ff;
+}
+
+[data-map-theme="solaris"] {
+  --canvas-top: #0c1230;
+  --canvas-mid: #070b1c;
+  --canvas-bottom: #02040c;
+  --canvas-glow-a: rgba(240, 170, 40, 0.34);
+  --canvas-glow-b: rgba(30, 150, 220, 0.28);
+  --canvas-dot: rgba(255, 230, 180, 0.08);
+  --node-bg: #0a0e2a;
+  --node-bg-2: #121638;
+  --node-border: #6a66c8;
+  --node-border-hi: #ffe0a0;
+  --node-ink: #fffaf0;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #1a1c44;
+  --root-bg-2: #121432;
+  --root-border: #ffc65a;
+  --root-ink: #fffaf0;
+  --edge-trunk: #5a5ab8;
+  --edge-cable: #cfeaff;
+  --edge-energy: #ffc65a;
+  --edge-vine: #7aa8f0;
+  --map-accent: #ffc65a;
+  --map-accent-ink: #221606;
+  --map-accent-2: #8ad0ff;
+}
+
+[data-map-theme="espectro"] {
+  --canvas-top: #0a1c18;
+  --canvas-mid: #06120f;
+  --canvas-bottom: #010605;
+  --canvas-glow-a: rgba(40, 200, 140, 0.36);
+  --canvas-glow-b: rgba(120, 70, 220, 0.24);
+  --canvas-dot: rgba(160, 255, 220, 0.08);
+  --node-bg: #041612;
+  --node-bg-2: #08221c;
+  --node-border: #2a7a62;
+  --node-border-hi: #6fd6b0;
+  --node-ink: #f0fff8;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #0c3028;
+  --root-bg-2: #07211c;
+  --root-border: #5cffc0;
+  --root-ink: #f0fff8;
+  --edge-trunk: #2f9a7a;
+  --edge-cable: #d6fff0;
+  --edge-energy: #6dffc8;
+  --edge-vine: #45d6a8;
+  --map-accent: #5cffc0;
+  --map-accent-ink: #041a14;
+  --map-accent-2: #b388ff;
+}
+
+[data-map-theme="tormenta"] {
+  --canvas-top: #0c1a30;
+  --canvas-mid: #081222;
+  --canvas-bottom: #03070f;
+  --canvas-glow-a: rgba(60, 130, 230, 0.42);
+  --canvas-glow-b: rgba(240, 220, 60, 0.18);
+  --canvas-dot: rgba(190, 230, 255, 0.08);
+  --node-bg: #061224;
+  --node-bg-2: #0a1a30;
+  --node-border: #2a5aa8;
+  --node-border-hi: #8ac0ff;
+  --node-ink: #f4f9ff;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #0e2444;
+  --root-bg-2: #081a34;
+  --root-border: #ffe83a;
+  --root-ink: #f4f9ff;
+  --edge-trunk: #3a6ab8;
+  --edge-cable: #d6ecff;
+  --edge-energy: #6ab8ff;
+  --edge-vine: #5aa8f0;
+  --map-accent: #ffe83a;
+  --map-accent-ink: #1c1604;
+  --map-accent-2: #6ab8ff;
+}
+
+[data-map-theme="prisma"] {
+  --canvas-top: #14122a;
+  --canvas-mid: #0c0a1c;
+  --canvas-bottom: #050410;
+  --canvas-glow-a: rgba(120, 220, 255, 0.3);
+  --canvas-glow-b: rgba(255, 120, 200, 0.24);
+  --canvas-dot: rgba(220, 240, 255, 0.08);
+  --node-bg: #0c0a22;
+  --node-bg-2: #141230;
+  --node-border: #6a6ac0;
+  --node-border-hi: #b0e8ff;
+  --node-ink: #f8f8ff;
+  --node-shadow: rgba(0, 0, 0, 0.55);
+  --root-bg: #1a1840;
+  --root-bg-2: #12102e;
+  --root-border: #ff9ad8;
+  --root-ink: #f8f8ff;
+  --edge-trunk: #6a6ab8;
+  --edge-cable: #e0f6ff;
+  --edge-energy: #6ae8ff;
+  --edge-vine: #7ad8f0;
+  --map-accent: #ff9ad8;
+  --map-accent-ink: #240a1c;
+  --map-accent-2: #6ae8ff;
+}

@@ -1,0 +1,7 @@
+{
+  "generator": "tool/export_community.mjs",
+  "edition": "community",
+  "version": "0.84.4",
+  "license": "AGPL-3.0-only",
+  "notes": "Generado desde el repo principal; no editar a mano."
+}

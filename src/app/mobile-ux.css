@@ -1,0 +1,673 @@
+/* ==========================================================================
+   mobile-ux.css — Capa móvil (≤899px) de la cinta, hoja «Más», panel de
+   herramientas como hoja inferior y ocultación de rieles duplicados.
+   Se importa al final en main.tsx para ganar a las reglas de escritorio.
+   Escritorio (>899px) no se toca: todo vive dentro de @media (max-width:899px)
+   salvo los interruptores base ocultos (.tb-more-btn / .tool-dock-veil).
+   ========================================================================== */
+
+/* La hoja «Más» solo existe en móvil; en escritorio el botón no se pinta. */
+.tb-more-btn { display: none; }
+/* Velo del panel de herramientas: solo móvil (en escritorio el dock va acoplado). */
+.tool-dock-veil { display: none; }
+
+/* --------------------------------------------------------------------------
+   Cabecera móvil compacta: marca + título + Proyecto + Nuevo + Deshacer +
+   Presentar + «Más». Nada de scroller horizontal de 1000px ni solapes.
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .topbar.tb .tb-head {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    gap: 4px;
+    min-height: 54px;
+    padding: 5px max(8px, env(safe-area-inset-right)) 5px max(8px, env(safe-area-inset-left));
+  }
+
+  .topbar.tb .tb-head .brand {
+    flex: 0 0 auto;
+    gap: 0;
+    padding-right: 0;
+  }
+
+  .topbar.tb .tb-head .brand-text {
+    display: none !important;
+  }
+
+  .topbar.tb .tb-head button.brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px;
+    margin: 0;
+  }
+
+  .topbar.tb .tb-head .brand .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* El grupo documento crece y nunca colapsa: título legible + Proyecto. */
+  .topbar.tb .tb-head .tb-doc-cluster {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .topbar.tb .tb-head .tb-doc-cluster .tb-doc-title {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 48px;
+    max-width: none;
+    field-sizing: fixed;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .topbar.tb .tb-head .tb-doc-cluster .tb-project-btn,
+  .topbar.tb .tb-head .tb-doc-cluster .tb-project-btn.is-icon {
+    flex: none;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .topbar.tb .tb-head .tb-draft-pill {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Archivo: solo Nuevo y Deshacer (Rehacer queda fuera del móvil para dar
+     ancho al título; Abrir/Guardar viven en el flujo web local-first). */
+  .topbar.tb .tb-head .tb-file-group {
+    flex: 0 0 auto;
+    height: auto;
+    padding: 0;
+    gap: 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .topbar.tb .tb-head .tb-file-group .tb-chip,
+  .topbar.tb .tb-head .tb-file-group .tb-chip.is-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .topbar.tb .tb-head .tb-file-group [data-testid="tb-open"],
+  .topbar.tb .tb-head .tb-file-group [data-testid="ribbon-quick-save"],
+  .topbar.tb .tb-head .tb-file-group [data-testid="ribbon-save-as"],
+  .topbar.tb .tb-head .tb-file-group [data-testid="ribbon-recents"],
+  .topbar.tb .tb-head .tb-file-group [data-testid="ribbon-redo"],
+  .topbar.tb .tb-head .tb-file-group .tb-mini-sep {
+    display: none !important;
+  }
+
+  /* Acciones que pasan a la hoja «Más» (y a Aspecto/Exportar). */
+  .topbar.tb .tb-head .tb-text-btn,
+  .topbar.tb .tb-head .tb-inspector-btn,
+  .topbar.tb .tb-head .tb-view-wrap,
+  .topbar.tb .tb-head .tb-web-tools,
+  .topbar.tb .tb-head .tb-panels,
+  .topbar.tb .tb-head .tb-level-chip,
+  .topbar.tb .tb-head .tb-lang,
+  .topbar.tb .tb-head .tb-lang-switch,
+  .topbar.tb .tb-head .tb-info-wrap,
+  .topbar.tb .tb-head .tb-user-wrap,
+  .topbar.tb .tb-head > .tb-spacer {
+    display: none !important;
+  }
+
+  /* Presentar: CTA en icono de 40×40 px. */
+  .topbar.tb .tb-head .tb-present-btn.present-cta {
+    flex: 0 0 auto;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    gap: 0;
+    border-radius: 12px;
+  }
+
+  .topbar.tb .tb-head .tb-present-btn.present-cta .tb-chip-lbl {
+    display: none !important;
+  }
+
+  .topbar.tb .tb-head .tb-present-btn.present-cta .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* «Más»: 44×44 px, acción primaria de la esquina derecha. */
+  .topbar.tb .tb-head .tb-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--border-soft) 90%, transparent);
+    background: color-mix(in srgb, var(--panel-2) 62%, transparent);
+    color: var(--text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topbar.tb .tb-head .tb-more-btn:hover {
+    border-color: var(--border);
+    background: var(--hover);
+  }
+
+  .topbar.tb .tb-head .tb-more-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .topbar.tb .tb-head .tb-more-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* El buscador (hoja Más → Buscar) cabe bajo la cabecera sin recortarse. */
+  .topbar.tb .ribbon-search-pop,
+  .topbar.tb .ribbon-filter-pop {
+    position: fixed;
+    top: calc(54px + max(6px, env(safe-area-inset-top)));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    width: auto;
+    max-height: calc(100dvh - 72px);
+  }
+
+  /* QuickRail desaparece en móvil: sus funciones están en la hoja «Más» y en
+     el panel Aspecto. CanvasTopBar se reduce a una fila compacta con «Mis
+     proyectos» + el combo de tipo de nexo (desplegable con todas las opciones);
+     el resto de palancas siguen en la hoja «Más» / panel Aspecto. El editor
+     del Hub conserva su barra propia (.canvas-topbar-hub). */
+  .workspace > .quickrail,
+  .quickrail {
+    display: none !important;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 4px max(8px, env(safe-area-inset-left)) !important;
+    margin: 0 !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    overflow: hidden !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    gap: 6px;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) > * {
+    display: none !important;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) > .canvasbar-projects,
+  .canvas-topbar:not(.canvas-topbar-hub) > .canvasbar-linkcombo-btn {
+    display: inline-flex !important;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) > .canvasbar-projects {
+    flex: none;
+    height: 32px;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) > .canvasbar-linkcombo-btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 196px;
+    height: 32px;
+  }
+
+  .canvas-topbar:not(.canvas-topbar-hub) > .canvasbar-linkcombo-btn .canvasbar-linkcombo-label {
+    font-size: 12px;
+  }
+
+  /* Panel de herramientas (tool-dock) como hoja inferior fija: fuera del flujo
+     del workspace (el stage NO colapsa), con velo, scroll propio y cierre. */
+  .tool-dock-slot {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: block;
+    flex: none;
+    min-width: 0;
+    pointer-events: none;
+  }
+
+  .tool-dock-slot:empty {
+    display: none;
+  }
+
+  .tool-dock-veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 3, 8, 0.55);
+    pointer-events: auto;
+    animation: more-veil-in 0.16s ease both;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tool-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    z-index: 131;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: 82vh;
+    max-height: 82dvh;
+    display: flex;
+    flex-direction: column;
+    border-left: 0;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+    border-radius: 18px 18px 0 0;
+    background: var(--panel, #141018);
+    color: var(--ink, #fff);
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    pointer-events: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: more-sheet-up 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .tool-dock-head {
+    flex: none;
+    padding: 10px 10px 10px 16px;
+    font-size: 14px;
+  }
+
+  .tool-dock-head .tb-chip {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tool-dock-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(82dvh - 64px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 18px;
+  }
+
+  .tool-dock .tb-chip,
+  .tool-dock .tb-fchip {
+    min-height: 40px;
+  }
+
+  .tool-dock .tb-chip.is-icon,
+  .tool-dock .tb-fchip.is-icon {
+    min-width: 40px;
+  }
+
+  .tool-dock .tb-strip {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hoja «Más» (portal a body). Velo + hoja inferior con asa, scroll propio y
+   altura máxima 86dvh; animación sobria de entrada.
+   -------------------------------------------------------------------------- */
+.more-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: inherit;
+}
+
+.more-sheet-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 3, 8, 0.58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: more-veil-in 0.18s ease both;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.more-sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: 86vh;
+  max-height: 86dvh;
+  background: var(--panel, #141018);
+  color: var(--ink, #fff);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: more-sheet-up 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  will-change: transform;
+  outline: none;
+}
+
+@keyframes more-sheet-up {
+  from { transform: translateY(26px); opacity: 0.55; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes more-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.more-sheet-grip {
+  flex: none;
+  width: 42px;
+  height: 4px;
+  margin: 8px auto 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.more-sheet-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px 10px 16px;
+  border-bottom: 1px solid var(--border-soft, rgba(255, 255, 255, 0.1));
+  touch-action: none;
+  cursor: grab;
+}
+
+.more-sheet-titles {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.more-sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink, #fff);
+}
+
+.more-sheet-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text-dim, #a59db4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.more-sheet-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink, #fff);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.more-sheet-close:hover { background: rgba(255, 255, 255, 0.12); }
+.more-sheet-close:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 1px; }
+
+.more-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.more-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.more-section-title {
+  margin: 0 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim, #a59db4);
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.more-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--border-soft, rgba(255, 255, 255, 0.12)) 92%, transparent);
+  background: color-mix(in srgb, var(--panel-2, #1b1420) 74%, transparent);
+  color: var(--ink, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.more-item:hover:not(:disabled) { background: color-mix(in srgb, var(--panel-2, #1b1420) 55%, rgba(255, 255, 255, 0.12)); }
+.more-item:active:not(:disabled) { transform: translateY(1px); }
+.more-item:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+.more-item:disabled { opacity: 0.42; cursor: not-allowed; }
+.more-item.is-wide { grid-column: 1 / -1; }
+.more-item.is-on {
+  border-color: color-mix(in srgb, var(--accent, #ffb347) 64%, transparent);
+  background: color-mix(in srgb, var(--accent, #ffb347) 14%, var(--panel-2, #1b1420));
+}
+.more-item.is-primary {
+  border-color: color-mix(in srgb, var(--accent, #ffb347) 66%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ffb347) 30%, var(--panel-2, #1b1420)),
+    color-mix(in srgb, var(--accent-2, #61e8ff) 20%, var(--panel-2, #1b1420))
+  );
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--accent, #ffb347) 80%, transparent);
+}
+
+.more-item .icon { flex: none; }
+.more-aa {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--accent, #ffb347);
+}
+
+.more-item-lbl {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.more-item-lbl small {
+  display: block;
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-dim, #a59db4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.more-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.more-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d9d4e4;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.more-item.is-on .more-switch {
+  background: color-mix(in srgb, var(--accent, #ffb347) 72%, #1a1424);
+  border-color: var(--accent, #ffb347);
+}
+
+.more-item.is-on .more-switch::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.more-note {
+  margin: -2px 2px 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-dim, #a59db4);
+}
+
+.more-lang-item {
+  cursor: default;
+  background: color-mix(in srgb, var(--panel-2, #1b1420) 74%, transparent);
+}
+
+/* Selector de idioma dentro de la hoja «Más»: botón táctil de 44 px y menú
+   hacia arriba alineado a la derecha para que no se salga del viewport. */
+.more-lang-item .lang-switch-btn {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.more-lang-item .lang-switch-menu,
+.more-lang-item .lang-switch-menu.is-left {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: auto;
+  right: 0;
+  min-width: 190px;
+  max-width: calc(100vw - 32px);
+}
+
+.more-lang-btns {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.more-lang-btn {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--border-soft, rgba(255, 255, 255, 0.12)) 92%, transparent);
+  background: transparent;
+  color: var(--text-dim, #a59db4);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.more-lang-btn:hover { background: var(--hover, rgba(255, 255, 255, 0.08)); color: var(--ink, #fff); }
+.more-lang-btn.is-on {
+  background: var(--accent-soft, color-mix(in srgb, var(--accent, #ffb347) 16%, transparent));
+  color: var(--accent, #ffb347);
+  border-color: var(--selection-border, var(--accent, #ffb347));
+}
+.more-lang-btn:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 1px; }
+
+@media (max-width: 359px) {
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
+  .more-item.is-wide { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-sheet,
+  .more-sheet-veil,
+  .tool-dock,
+  .tool-dock-veil {
+    animation: none !important;
+  }
+  .more-switch,
+  .more-switch::after,
+  .more-lang-btn {
+    transition: none !important;
+  }
+}

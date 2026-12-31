@@ -1,0 +1,227 @@
+/*
+ * Tropikal Enramada — banner discreto de borradores autoguardados
+ * (`DraftRecoveryBanner`).
+ *
+ * Fijo abajo al centro, por debajo de presentación (100) y diálogos (120):
+ * no bloquea el trabajo. Tokens Studio con fallback, acento lateral fino,
+ * una fila por borrador con título + antigüedad y acciones Restaurar /
+ * Descartar. En pantallas estrechas se vuelve hoja inferior y los botones
+ * ocupan todo el ancho; respeta `prefers-reduced-motion` y safe-areas.
+ */
+
+.draft-recovery {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 85;
+  width: min(620px, calc(100vw - 24px));
+  max-height: min(46vh, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--panel, #0e141b);
+  color: var(--text, #e9eff6);
+  border: 1px solid var(--border, rgba(148, 197, 255, 0.16));
+  border-left: 3px solid var(--accent, #2dd4bf);
+  border-radius: var(--r-lg, 10px);
+  box-shadow: var(--shadow-2, 0 18px 46px -16px rgba(0, 0, 0, 0.72));
+  font-family: var(--font, "Segoe UI", system-ui, sans-serif);
+  animation: draft-recovery-in 0.2s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+
+.draft-recovery-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.draft-recovery-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--accent, #2dd4bf);
+  background: var(--accent-soft, rgba(45, 212, 191, 0.12));
+}
+
+.draft-recovery-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.draft-recovery-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text, #e9eff6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.draft-recovery-hint {
+  font-size: 11px;
+  color: var(--text-dim, #a9b6c4);
+  line-height: 1.35;
+}
+
+.draft-recovery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar, rgba(148, 197, 255, 0.22)) transparent;
+}
+
+.draft-recovery-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 8px 7px 10px;
+  background: var(--panel-2, #121a22);
+  border: 1px solid var(--border-soft, rgba(148, 197, 255, 0.08));
+  border-radius: var(--r-md, 6px);
+}
+
+.draft-recovery-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.draft-recovery-name {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #e9eff6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.draft-recovery-age {
+  flex: none;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint, #74818f);
+  white-space: nowrap;
+}
+
+.draft-recovery-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.draft-recovery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap, 30px);
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text, #e9eff6);
+  background: var(--panel, #0e141b);
+  border: 1px solid var(--input-border, rgba(148, 197, 255, 0.16));
+  border-radius: var(--r-sm, 4px);
+}
+
+.draft-recovery-btn:hover:not(:disabled) {
+  background: var(--active, rgba(148, 197, 255, 0.1));
+  border-color: var(--accent, #2dd4bf);
+}
+
+.draft-recovery-btn.draft-restore {
+  color: var(--on-accent, #03232f);
+  background: var(--accent, #2dd4bf);
+  border-color: var(--accent, #2dd4bf);
+}
+
+.draft-recovery-btn.draft-restore:hover:not(:disabled) {
+  background: var(--accent-hover, #5eead4);
+  border-color: var(--accent-hover, #5eead4);
+}
+
+.draft-recovery-btn.draft-discard {
+  color: var(--text-dim, #a9b6c4);
+}
+
+.draft-recovery-btn.draft-discard:hover:not(:disabled) {
+  color: var(--danger, #ff6b6b);
+  background: rgba(255, 107, 107, 0.1);
+  border-color: var(--danger, #ff6b6b);
+}
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 600px) {
+  .draft-recovery {
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    transform: none;
+    width: auto;
+    max-height: 50vh;
+    max-height: 50dvh;
+    padding: 8px 10px;
+  }
+
+  .draft-recovery-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .draft-recovery-info {
+    justify-content: space-between;
+  }
+
+  .draft-recovery-actions {
+    justify-content: flex-end;
+  }
+
+  .draft-recovery-btn {
+    flex: 1;
+    min-height: 38px;
+  }
+}
+
+@media (pointer: coarse) {
+  .draft-recovery-btn {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draft-recovery {
+    animation: none;
+  }
+}
+
+@keyframes draft-recovery-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

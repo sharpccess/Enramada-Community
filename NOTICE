@@ -1,0 +1,37 @@
+Enramada Community
+==================
+
+Copyright (c) 2026 Fernando Castro / Tropikal Studio.
+Licensed under the GNU Affero General Public License v3.0 only
+(SPDX-License-Identifier: AGPL-3.0-only). See LICENSE for the full text.
+
+Trademark notice
+----------------
+The source code is free software under the AGPL-3.0-only. The names
+"Enramada", "Tropikal Enramada", "Tropikal Studio" and the Enramada logo are
+trademarks of Tropikal Studio. Forks and derivative distributions must use a
+different name and must not imply endorsement by Tropikal Studio. The
+"Made with Enramada" footer and the link to https://enramada.tropikalstudio.com
+must remain visible in the read-only views of the Community Edition.
+
+Network source disclosure (AGPL-3.0 section 13)
+-----------------------------------------------
+If you run a modified version of Enramada Community as a network service, you
+must offer its users the corresponding source code of your modified version.
+The upstream source is published at:
+https://github.com/sharpccess/enramada-community
+
+Bundled third-party assets
+--------------------------
+- Fluent Emoji 3D icons: Microsoft Fluent Emoji, MIT License.
+  See public/iconos/LICENSE-fluentui-emoji.txt and public/iconos/CREDITOS.md.
+- Isocons icons: see public/iconos/CREDITOS.md and the license files in
+  public/iconos/.
+- Caveat font (Enramada Trazo): SIL Open Font License 1.1.
+  See public/fonts/OFL-Caveat.txt.
+
+No warranty
+-----------
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
