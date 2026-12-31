@@ -82,7 +82,7 @@ Descarga los instaladores desde [GitHub Releases](https://github.com/sharpccess/
 | Sistema | Archivo | Notas |
 | --- | --- | --- |
 | **Windows 10/11 x64** | `Enramada-Community-0.84.4-windows-x64.exe` | Instalador estándar (recomendado). Sin firma: ver aviso de SmartScreen abajo. |
-| **Linux x64** | `Enramada-Community-0.84.4-linux-x64.AppImage` o `Enramada-Community-0.84.4-linux-x64.deb` | AppImage ejecutable o paquete Debian/Ubuntu. |
+| **Linux x64** | `Enramada-Community-0.84.4-linux-x86_64.AppImage` o `Enramada-Community-0.84.4-linux-amd64.deb` | AppImage ejecutable o paquete Debian/Ubuntu. |
 | **macOS (experimental)** | `Enramada-Community-0.84.4-macos-<arch>-experimental.dmg` | **No es descarga recomendada todavía:** sin firma ni notarización de Apple (aún no hay certificado de desarrollador Apple), así que Gatekeeper lo bloquea. |
 
 Cada instalador tiene su archivo `.sha256` con el mismo nombre. Verifícalo antes de instalar: en Windows `certutil -hashfile <archivo> SHA256` (o `Get-FileHash <archivo> -Algorithm SHA256`), en Linux/macOS `sha256sum -c <archivo>.sha256`.
@@ -91,7 +91,7 @@ Cada instalador tiene su archivo `.sha256` con el mismo nombre. Verifícalo ante
 
 - **Windows:** doble clic en el `.exe`, elige la carpeta de instalación y termina; crea accesos directos en Inicio y en el escritorio e instala por usuario (no necesita permisos de administrador).
   - **SmartScreen (compilación sin firma):** Windows puede mostrar *«Windows protegió su PC»*. Solo si descargaste el archivo desde la página oficial de Releases y su SHA-256 coincide con el `.sha256`, pulsa **Más información → Ejecutar de todas formas**. Todavía no hay certificado de firma de código; el aviso es esperado.
-- **Linux:** ejecuta el AppImage (`chmod +x Enramada-Community-0.84.4-linux-x64.AppImage` y luego ejecútalo) o instala el `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-x64.deb`). Ambos solo x64.
+- **Linux:** ejecuta el AppImage (`chmod +x Enramada-Community-0.84.4-linux-x86_64.AppImage` y luego ejecútalo) o instala el `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-amd64.deb`). Ambos solo x64.
 - **macOS:** el `.dmg` se publica únicamente como artefacto experimental. No se recomienda hasta poder firmarlo y notarizarlo con un certificado de desarrollador de Apple.
 
 ### Dónde viven tus mapas

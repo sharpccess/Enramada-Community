@@ -82,7 +82,7 @@ Download the installers from [GitHub Releases](https://github.com/sharpccess/enr
 | System | Asset | Notes |
 | --- | --- | --- |
 | **Windows 10/11 x64** | `Enramada-Community-0.84.4-windows-x64.exe` | Standard installer (recommended). Unsigned — see SmartScreen note below. |
-| **Linux x64** | `Enramada-Community-0.84.4-linux-x64.AppImage` or `Enramada-Community-0.84.4-linux-x64.deb` | Executable AppImage or Debian/Ubuntu package. |
+| **Linux x64** | `Enramada-Community-0.84.4-linux-x86_64.AppImage` or `Enramada-Community-0.84.4-linux-amd64.deb` | Executable AppImage or Debian/Ubuntu package. |
 | **macOS (experimental)** | `Enramada-Community-0.84.4-macos-<arch>-experimental.dmg` | **Not a recommended download yet:** unsigned and not notarized by Apple (no Apple Developer certificate yet), so Gatekeeper blocks it. |
 
 Every installer has a `.sha256` file with the same name. Verify it before installing: on Windows `certutil -hashfile <file> SHA256` (or `Get-FileHash <file> -Algorithm SHA256`), on Linux/macOS `sha256sum -c <file>.sha256`.
@@ -91,7 +91,7 @@ Every installer has a `.sha256` file with the same name. Verify it before instal
 
 - **Windows:** double-click the `.exe`, choose the installation folder and finish; it creates a Start menu shortcut and desktop shortcut and installs per user (no administrator rights required).
   - **SmartScreen (unsigned build):** Windows may show *«Windows protected your PC»*. Only if you downloaded the file from the official Releases page and its SHA-256 matches the `.sha256` file, click **More info → Run anyway**. There is no code-signing certificate yet; this warning is expected.
-- **Linux:** run the AppImage (`chmod +x Enramada-Community-0.84.4-linux-x64.AppImage` then execute it) or install the `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-x64.deb`). Both x64 only.
+- **Linux:** run the AppImage (`chmod +x Enramada-Community-0.84.4-linux-x86_64.AppImage` then execute it) or install the `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-amd64.deb`). Both x64 only.
 - **macOS:** the `.dmg` is published only as an experimental artifact. It is not recommended until it can be signed and notarized with an Apple Developer certificate.
 
 ### Where your maps live
