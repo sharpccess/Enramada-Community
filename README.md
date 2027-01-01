@@ -10,7 +10,7 @@
 
 ![Read-only view](docs/screenshots/03-view.png)
 
-> Version `0.84.7` · GNU AGPLv3 license (`AGPL-3.0-only`) · [Enramada online version](https://enramada.tropikalstudio.com/)
+> Version `0.84.8` · GNU AGPLv3 license (`AGPL-3.0-only`) · [Enramada online version](https://enramada.tropikalstudio.com/)
 
 ---
 
@@ -25,7 +25,6 @@ Enramada Community is the local, open-source edition of **Enramada**. It include
 - Download and load `.enramada` files to move them between installations.
 - **Publish / Share** any saved map: the visible action in the map list and in the editor saves the map on your server and opens a dialog with its public read-only link (`view.php?id=…`) and the **Copy link** button. No accounts and no Tropikal cloud.
 - **Read-only view** of each map on your own server (`view.php?id=…`), with the permanent **«Hecho con Enramada»** footer, the **Open in Enramada** button and the visible line **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**.
-- **Local showcase mode**: every saved map has a `/escaparate/<id>` link (also listed in the share dialog). One tap enters fullscreen and loops the presentation of the local map with no bars, buttons, cursor, end screen or signature; Esc returns to the minimal start screen. There is no remote refresh (the source is the local file).
 - **Local QR codes**: when inserting a node image you can create a QR code from a URL (WhatsApp, menu, Instagram…) with no external service; it is saved locally as the node image.
 - **PNG export** with the Enramada brand band and mark (the only export included in Community).
 - 11 languages (es, en, pt, fr, de, ko, zh, ja, it, id, vi).
@@ -37,7 +36,7 @@ The Community edition contains no code or interfaces for:
 - registration, sign-in or user accounts;
 - Tropikal cloud storage (there is no cloud option or call; your maps are never uploaded to Tropikal servers on their own);
 - live collaboration / rooms;
-- the full online Present mode (acts, activities, voice recording, narration, music, video backgrounds, public showcase remote refresh); Community only includes the local showcase kiosk described above;
+- the full online Present mode (acts, activities, voice recording, narration, music, video backgrounds);
 - video or MP4 export;
 - document, PDF, HTML/site, Markdown, OPML or KillerPoint generation;
 - PowerPoint export or PowerPoint import;
@@ -54,18 +53,14 @@ Community brings **the full visual editor**. The [online version](https://enrama
 
 ### Option A — Upload the zip to your PHP hosting
 
-1. Download [`release/enramada-community-0.84.7.zip`](release/enramada-community-0.84.7.zip) (also available as a GitHub Release).
+1. Download [`release/enramada-community-0.84.8.zip`](release/enramada-community-0.84.8.zip) (also available as a GitHub Release).
 2. Extract the contents into the public folder of your PHP hosting (for example `public_html/`). **No build step or dependency installation is required.**
 3. Open your URL. Done: create a map, save, close and come back; it is still there.
 
 Requirements: PHP 7.4 or newer (tested on PHP 8.x), standard JSON extension and a writable `data/` folder (`chmod -R 775 data` or `777` depending on your hosting). No database needed.
-In the zip, `data/.htaccess` blocks direct web access to maps on Apache; on Nginx add `location ^~ /data/ { deny all; return 404; }` and the showcase route:
+In the zip, `data/.htaccess` blocks direct web access to maps on Apache; on Nginx add `location ^~ /data/ { deny all; return 404; }`.
 
-```nginx
-location ~ ^/escaparate/([a-z0-9]{8,32})/?$ { rewrite ^ /escaparate.php?id=$1 last; }
-```
-
-The Docker image enables Apache `mod_rewrite` and `.htaccess`, so `/escaparate/<id>` works out of the box.
+The Docker image enables Apache `mod_rewrite` and `.htaccess`.
 
 ### Option B — Docker (one command)
 
@@ -80,41 +75,6 @@ Alternative without Compose:
 ```bash
 docker build -t enramada-community . && docker run -d --name enramada-community -p 8080:80 -v enramada-data:/var/lib/enramada enramada-community
 ```
-
-## Desktop version
-
-The desktop app is **the same Community code, unmodified**: it serves the exact `release/enramada-community-0.84.4.zip` application locally with a bundled PHP runtime in a native window. No accounts, no telemetry and no calls to Tropikal servers; it works 100% offline (create, edit, save, reopen and export PNG with the Enramada band).
-
-Download the installers from [GitHub Releases](https://github.com/sharpccess/enramada-community/releases) (version `0.84.4`), next to the web zip and its `.sha256`:
-
-| System | Asset | Notes |
-| --- | --- | --- |
-| **Windows 10/11 x64** | `Enramada-Community-0.84.4-windows-x64.exe` | Standard installer (recommended). Unsigned — see SmartScreen note below. |
-| **Linux x64** | `Enramada-Community-0.84.4-linux-x86_64.AppImage` or `Enramada-Community-0.84.4-linux-amd64.deb` | Executable AppImage or Debian/Ubuntu package. |
-| **macOS (experimental)** | `Enramada-Community-0.84.4-macos-<arch>-experimental.dmg` | **Not a recommended download yet:** unsigned and not notarized by Apple (no Apple Developer certificate yet), so Gatekeeper blocks it. |
-
-Every installer has a `.sha256` file with the same name. Verify it before installing: on Windows `certutil -hashfile <file> SHA256` (or `Get-FileHash <file> -Algorithm SHA256`), on Linux/macOS `sha256sum -c <file>.sha256`.
-
-### Install per system
-
-- **Windows:** double-click the `.exe`, choose the installation folder and finish; it creates a Start menu shortcut and desktop shortcut and installs per user (no administrator rights required).
-  - **SmartScreen (unsigned build):** Windows may show *«Windows protected your PC»*. Only if you downloaded the file from the official Releases page and its SHA-256 matches the `.sha256` file, click **More info → Run anyway**. There is no code-signing certificate yet; this warning is expected.
-- **Linux:** run the AppImage (`chmod +x Enramada-Community-0.84.4-linux-x86_64.AppImage` then execute it) or install the `.deb` (`sudo apt install ./Enramada-Community-0.84.4-linux-amd64.deb`). Both x64 only.
-- **macOS:** the `.dmg` is published only as an experimental artifact. It is not recommended until it can be signed and notarized with an Apple Developer certificate.
-
-### Where your maps live
-
-Maps are stored **in the user data folder**, separate from the executable, as `.enramada` files in `data/maps/`:
-
-- **Windows:** `%APPDATA%\Enramada Community\data\maps\` (usually `C:\Users\<you>\AppData\Roaming\Enramada Community\data\maps\`)
-- **Linux:** `~/.config/Enramada Community/data/maps/`
-- **macOS:** `~/Library/Application Support/Enramada Community/data/maps/`
-
-Logs (if you need to report a problem) are in `logs/` inside the same folder. Uninstalling the app **does not delete** this folder or your maps; installing a new version or reinstalling reuses it, so your maps are still there. You can also move maps with **Download .enramada** / **Load .enramada file** and the `.enramada` format stays compatible with the web and online versions.
-
-### Updates
-
-There is no auto-updater and no background network traffic. To update, download the new version's installer from [Releases](https://github.com/sharpccess/enramada-community/releases) and install it over the current one; your maps in the user data folder are preserved. External links (full online version, source code, About) open in your default browser only when you click them.
 
 ## Bridge to the online version
 
@@ -131,7 +91,7 @@ npm run dev      # Vite development server
 npm run build    # builds into dist/ and copies PHP + assets (ready-to-upload folder)
 ```
 
-The build uses Vite + React + TypeScript. The app is served as static files plus the PHP files (`api/community.php`, `view.php` and `escaparate.php`).
+The build uses Vite + React + TypeScript. The app is served as static files plus the PHP files (`api/community.php` and `view.php`).
 
 To test the build without Apache:
 
@@ -144,7 +104,7 @@ php -S 127.0.0.1:8080 -t dist
 
 - `src/` — Community app code (editor, visual core, components and sanitized i18n).
 - `public/` — fonts, icons and static catalogs (with their licenses).
-- `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view), `escaparate.php` (local showcase shell), `.htaccess` (pretty `/escaparate/<id>` route) and protective `.htaccess` under `data/`.
+- `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view), `.htaccess` (legacy link redirects) and protective `.htaccess` under `data/`.
 - `dist/` — compiled copy ready to upload to hosting (includes PHP and static assets).
 - `release/` — installation zip for this version.
 - `Dockerfile`, `docker-compose.yml` — one-command Docker route.

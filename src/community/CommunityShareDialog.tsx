@@ -8,23 +8,19 @@ export interface CommunityShareDialogProps {
   open: boolean;
   title: string;
   viewUrl: string;
-  showcaseUrl?: string;
   onClose: () => void;
 }
 
-export function CommunityShareDialog({ open, title, viewUrl, showcaseUrl = "", onClose }: CommunityShareDialogProps): JSX.Element | null {
+export function CommunityShareDialog({ open, title, viewUrl, onClose }: CommunityShareDialogProps): JSX.Element | null {
   const lang = useApp((s) => s.lang);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const showcaseInputRef = useRef<HTMLInputElement | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "ok" | "manual">("idle");
-  const [showcaseCopyState, setShowcaseCopyState] = useState<"idle" | "ok" | "manual">("idle");
 
   useEffect(() => {
     if (open) {
       setCopyState("idle");
-      setShowcaseCopyState("idle");
     }
-  }, [open, viewUrl, showcaseUrl]);
+  }, [open, viewUrl]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -82,10 +78,6 @@ export function CommunityShareDialog({ open, title, viewUrl, showcaseUrl = "", o
     setCopyState(ok ? "ok" : "manual");
   };
 
-  const copyShowcaseLink = async (): Promise<void> => {
-    const ok = await copyValue(showcaseUrl, showcaseInputRef.current);
-    setShowcaseCopyState(ok ? "ok" : "manual");
-  };
 
   return createPortal(
     <div className="modal-overlay" data-testid="community-share-overlay" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -129,43 +121,6 @@ export function CommunityShareDialog({ open, title, viewUrl, showcaseUrl = "", o
               </span>
             ) : null}
           </div>
-          {showcaseUrl ? (
-            <div className="cm-pub-showcase" data-testid="share-showcase-block">
-              <p className="cm-pub-showcase-title">
-                {cxT(lang, "Enlace escaparate (bucle a pantalla completa)", "Showcase link (fullscreen loop)", "Link vitrine (repetição em tela cheia)", "Lien vitrine (boucle en plein écran)", "Schaufenster-Link (Endlosschleife im Vollbild)")}
-              </p>
-              <div className="cm-pub-url-row">
-                <input
-                  ref={showcaseInputRef}
-                  className="cm-pub-url"
-                  data-testid="share-showcase-url"
-                  type="text"
-                  readOnly
-                  value={showcaseUrl}
-                  aria-label={cxT(lang, "Liga del modo escaparate", "Showcase mode link", "Liga do modo vitrine", "Lien du mode vitrine", "Link für den Schaufenster-Modus")}
-                  onFocus={(e) => e.currentTarget.select()}
-                />
-                <button type="button" className="btn btn-primary cm-pub-copy" data-testid="share-showcase-copy" onClick={() => void copyShowcaseLink()}>
-                  {cxT(lang, "Copiar liga", "Copy link", "Copiar liga", "Copier le lien", "Link kopieren")}
-                </button>
-              </div>
-              <div className="cm-pub-actions">
-                <a className="btn" data-testid="share-open-showcase" href={showcaseUrl} target="_blank" rel="noopener noreferrer">
-                  {cxT(lang, "Abrir escaparate ↗", "Open showcase ↗", "Abrir vitrine ↗", "Ouvrir la vitrine ↗", "Schaufenster öffnen ↗")}
-                </a>
-                {showcaseCopyState === "ok" ? (
-                  <span className="cm-pub-status" data-testid="share-showcase-copied" role="status" aria-live="polite">
-                    {cxT(lang, "Liga copiada al portapapeles.", "Link copied to clipboard.", "Liga copiada para a área de transferência.", "Lien copié dans le presse-papiers.", "Link in die Zwischenablage kopiert.")}
-                  </span>
-                ) : null}
-                {showcaseCopyState === "manual" ? (
-                  <span className="cm-pub-status" data-testid="share-showcase-copy-manual" role="status" aria-live="polite">
-                    {cxT(lang, "Selecciona la liga y cópiala con Ctrl+C.", "Select the link and copy it with Ctrl+C.", "Selecione a liga e copie com Ctrl+C.", "Sélectionnez le lien et copiez-le avec Ctrl+C.", "Wähle den Link aus und kopiere ihn mit Strg+C.")}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
           <div className="cm-pub-learn">
             <CommunityFullVersionLink testId="share-full-online" />
           </div>

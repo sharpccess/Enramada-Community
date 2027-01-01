@@ -1,5 +1,5 @@
-# Enramada Community — rutas limpias del modo escaparate local.
+# Enramada Community — enlaces antiguos: /escaparate/<id> → vista de solo lectura.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^escaparate/([a-z0-9]{8,32})/?$ escaparate.php?id=$1 [L,QSA]
+  RewriteRule ^escaparate/([a-z0-9]{8,32})/?$ view.php?id=$1 [R=302,L,QSA]
 </IfModule>

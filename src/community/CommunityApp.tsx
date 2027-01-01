@@ -15,14 +15,14 @@ import { APP_VERSION } from "../app/appVersion";
 import { htmlToPlain, plainToRichHtml, richHasContent, sanitizeRichHtml } from "../core/richtext";
 import { MAX_TEXT_CONTENT, contentBlocksOf, newContentBlockId, type NodeContentBlock } from "../core/content";
 import { safeFileName, exportTextFile } from "../platform";
-import { loadCommunityMap, saveCommunityMap, communityViewHref, communityShowcaseHref, resolveCommunityUrl } from "./communityApi";
+import { loadCommunityMap, saveCommunityMap, communityViewHref, resolveCommunityUrl } from "./communityApi";
 import { onlineImportUrlFor, openOnlineImport } from "./onlineBridge";
 import { CommunityHome } from "./CommunityHome";
 import { CommunityMapsDialog } from "./CommunityMapsDialog";
 import { CommunityPngDialog } from "./CommunityPngDialog";
 import { CommunityAboutDialog } from "./CommunityAboutDialog";
 import { CommunityShareDialog } from "./CommunityShareDialog";
-import { CommunityView } from "./CommunityView";import { CommunityEscaparate } from "./CommunityEscaparate";
+import { CommunityView } from "./CommunityView";
 import { CommunityFooter } from "./CommunityFooter";
 import { CommunityTopBar } from "./CommunityTopBar";
 import { CommunityFullVersionDialog } from "./CommunityFullVersionDialog";
@@ -30,18 +30,23 @@ import { CommunityFullVersionDialog } from "./CommunityFullVersionDialog";
 type Route =
   | { kind: "home" }
   | { kind: "viewer"; id: string }
-  | { kind: "showcase"; id: string }
   | { kind: "editor"; key: number; mapId?: string; initialDoc?: EnramadaDoc; initialName?: string };
 
 function initialRoute(): Route {
   try {
     const sp = new URLSearchParams(window.location.search);
-    const showcasePath = window.location.pathname.match(/\/escaparate\/([a-z0-9]{8,32})\/?$/i);
-    if (showcasePath) return { kind: "showcase", id: showcasePath[1].toLowerCase() };
-    if (/\/escaparate\.php$/i.test(window.location.pathname)) {
-      const id = (sp.get("id") || sp.get("escaparate") || sp.get("showcase") || "").trim().toLowerCase();
-      if (/^[a-z0-9]{8,32}$/.test(id)) return { kind: "showcase", id };
-      return { kind: "showcase", id: "" };
+    /* Enlaces antiguos del modo escaparate retirado: /escaparate/<id> y
+     * escaparate.php?id=<id> redirigen a la vista de solo lectura normal. */
+    const legacyShowcase = window.location.pathname.match(/\/escaparate\/([a-z0-9]{8,32})\/?$/i);
+    const legacyPhp = /\/escaparate\.php$/i.test(window.location.pathname);
+    if (legacyShowcase || legacyPhp) {
+      const id = (legacyShowcase ? legacyShowcase[1] : (sp.get("id") || sp.get("escaparate") || sp.get("showcase") || "")).trim().toLowerCase();
+      if (/^[a-z0-9]{8,32}$/.test(id)) {
+        try { window.location.replace(communityViewHref(id)); } catch { /* sin navegación */ }
+        return { kind: "viewer", id };
+      }
+      try { window.location.replace("./"); } catch { /* sin navegación */ }
+      return { kind: "home" };
     }
     if (/\/view\.php$/i.test(window.location.pathname)) {
       const id = (sp.get("id") || sp.get("view") || "").trim().toLowerCase();
@@ -180,7 +185,7 @@ function CommunityEditor({
   const [savedIds, setSavedIds] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [sharing, setSharing] = useState(false);
-  const [shareTarget, setShareTarget] = useState<{ title: string; viewUrl: string; showcaseUrl: string } | null>(null);
+  const [shareTarget, setShareTarget] = useState<{ title: string; viewUrl: string } | null>(null);
   const [fullVersionOpen, setFullVersionOpen] = useState(false);
   const [openMapsOpen, setOpenMapsOpen] = useState(false);
   const [pngOpen, setPngOpen] = useState(false);
@@ -318,8 +323,7 @@ function CommunityEditor({
       const t = activeTabOf(after);
       const title = saved.title || (t ? mapTitleOf(t.doc) : "Mapa");
       const viewUrl = resolveCommunityUrl(saved.viewUrl || `view.php?id=${encodeURIComponent(saved.id)}`);
-      const showcaseUrl = communityShowcaseHref(saved.id);
-      setShareTarget({ title, viewUrl, showcaseUrl });
+      setShareTarget({ title, viewUrl });
     } finally {
       sharingRef.current = false;
       setSharing(false);
@@ -515,7 +519,6 @@ function CommunityEditor({
         open={!!shareTarget}
         title={shareTarget?.title ?? ""}
         viewUrl={shareTarget?.viewUrl ?? ""}
-        showcaseUrl={shareTarget?.showcaseUrl ?? ""}
         onClose={() => setShareTarget(null)}
       />
       <CommunityFullVersionDialog open={fullVersionOpen} onClose={() => setFullVersionOpen(false)} />
@@ -555,9 +558,6 @@ export function CommunityApp(): JSX.Element {
     }
   }, [lang, route.kind]);
 
-  if (route.kind === "showcase") {
-    return <CommunityEscaparate id={route.id} />;
-  }
   if (route.kind === "viewer") {
     return (
       <>

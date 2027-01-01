@@ -17,7 +17,7 @@ export class CommunityApiError extends Error {
   }
 }
 
-/** Raíz de la instalación Community (resuelve rutas profundas como /escaparate/<id>). */
+/** Raíz de la instalación Community (resuelve rutas profundas y enlaces antiguos). */
 function communityBaseUrl(): string {
   try {
     const u = new URL(document.baseURI);
@@ -59,14 +59,6 @@ export function communityViewHref(id: string): string {
     return new URL(`view.php?id=${encodeURIComponent(id)}`, communityBaseUrl()).toString();
   } catch {
     return `view.php?id=${encodeURIComponent(id)}`;
-  }
-}
-
-export function communityShowcaseHref(id: string): string {
-  try {
-    return new URL(`escaparate/${encodeURIComponent(id)}`, communityBaseUrl()).toString();
-  } catch {
-    return `escaparate/${encodeURIComponent(id)}`;
   }
 }
 
