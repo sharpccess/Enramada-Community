@@ -4,7 +4,7 @@ import { CommunityLangSelect } from "./CommunityLangSelect";
 import { CommunityFullVersionDialog } from "./CommunityFullVersionDialog";
 import { useApp } from "../app/store";
 import { APP_VERSION } from "../app/appVersion";
-import { deleteCommunityMap, listCommunityMaps, loadCommunityMap, type CommunityMapMeta, resolveCommunityUrl } from "./communityApi";
+import { communityShowcaseHref, deleteCommunityMap, listCommunityMaps, loadCommunityMap, type CommunityMapMeta, resolveCommunityUrl } from "./communityApi";
 import { ONLINE_IMPORT_PAGE_URL, openOnlineImport, SOURCE_CODE_URL } from "./onlineBridge";
 import { CommunityShareDialog } from "./CommunityShareDialog";
 import { CommunityFooter } from "./CommunityFooter";
@@ -197,6 +197,9 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
                     <a className="btn" data-testid="home-map-view" href={resolveCommunityUrl(m.viewUrl)} target="_blank" rel="noopener noreferrer">
                       {cxT(lang, "Ver", "View", "Ver", "Voir", "Ansehen")}
                     </a>
+                    <a className="btn" data-testid="home-map-showcase" href={communityShowcaseHref(m.id)} target="_blank" rel="noopener noreferrer">
+                      {cxT(lang, "Escaparate", "Showcase", "Vitrine", "Vitrine", "Schaufenster")}
+                    </a>
                     <button type="button" className="btn cm-map-pub" data-testid="home-map-share" disabled={busyId === m.id} onClick={() => setShareMap(m)}>
                       {cxT(lang, "Publicar / Compartir", "Publish / Share", "Publicar / Compartilhar", "Publier / Partager", "Veröffentlichen / Teilen")}
                     </button>
@@ -217,6 +220,7 @@ export function CommunityHome({ onNew, onOpenServerMap, onOpenContent, onAbout, 
         open={!!shareMap}
         title={shareMap?.title ?? ""}
         viewUrl={shareMap ? resolveCommunityUrl(shareMap.viewUrl) : ""}
+        showcaseUrl={shareMap ? communityShowcaseHref(shareMap.id) : ""}
         onClose={() => setShareMap(null)}
       />
       <CommunityFullVersionDialog open={fullOpen} onClose={() => setFullOpen(false)} />

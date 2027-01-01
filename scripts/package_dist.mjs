@@ -23,6 +23,8 @@ function copyServerFile(from, to) {
 
 copyServerFile("api/community.php", "api/community.php");
 copyServerFile("view.php", "view.php");
+copyServerFile("escaparate.php", "escaparate.php");
+copyServerFile(".htaccess", ".htaccess");
 copyServerFile("data/.htaccess", "data/.htaccess");
 
 const mapsDir = join(dist, "data", "maps");
@@ -35,4 +37,4 @@ writeFileSync(
 );
 
 console.log("dist listo para subir a hosting PHP o servir con Docker:");
-console.log("  index.html, assets/, fonts/, app-icons/, iconos/, view.php, api/community.php, data/");
+console.log("  index.html, assets/, fonts/, app-icons/, iconos/, .htaccess, view.php, escaparate.php, api/community.php, data/");

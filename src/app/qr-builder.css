@@ -1,0 +1,59 @@
+.qr-builder {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+.qr-builder-toggle {
+  white-space: nowrap;
+}
+.qr-builder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(420px, 100%);
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 122, 198, 0.35);
+  background: rgba(16, 10, 28, 0.78);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+.qr-builder-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.86;
+}
+.qr-builder-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.qr-builder-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.qr-builder-error {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #ffb4b4;
+}
+.qr-builder-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+  width: fit-content;
+}
+.qr-builder-preview img {
+  display: block;
+  width: 132px;
+  height: 132px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}

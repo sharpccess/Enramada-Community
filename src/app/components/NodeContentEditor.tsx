@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";import { MAX_CONTENT_CAPTION, MAX_CONTENT_LINK_DESC, MAX_CONTENT_NOTE, MAX_NODE_CONTENT_BLOCKS, contentBlocksOf, newContentBlockId, type FileBlock, type ImageBlock, type LinkBlock, type NodeContentBlock, type NodeContentType, type PersonBlock } from "../../core/content";import { nodeById, type EnramadaNode } from "../../core/model";import { defaultEnramadaTextArt, textArtDataUrl } from "../../core/textArt";import { resizeImageFile } from "../../platform";import { tf, type Strings } from "../../strings";import { docToMap } from "../doc";import { useActiveTab, useApp, useStrings } from "../store";import { Icon } from "./Icon";import { TextArtDialog } from "./TextArtDialog";import { ADD_GROUPS, COMPOSER_TYPES, TYPE_ICON, blockSummary, isValidEmbedUrl, isValidFileData, isValidImageData, isValidLinkUrl, TitleField, normalizedOne, readFileAsDataUrl, todayYmd, withTitle } from "./content/primitives";import { ChecklistEditor, FileEditor, ImageEditor, LinkEditor, TableEditor, TextEditor } from "./content/editorsA";import { BudgetEditor, CodeEditor, DecisionEditor, EmbedEditor, EventEditor, KpiEditor, PersonEditor, QuizEditor } from "./content/editorsB";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";import { MAX_CONTENT_CAPTION, MAX_CONTENT_LINK_DESC, MAX_CONTENT_NOTE, MAX_NODE_CONTENT_BLOCKS, contentBlocksOf, newContentBlockId, type FileBlock, type ImageBlock, type LinkBlock, type NodeContentBlock, type NodeContentType, type PersonBlock } from "../../core/content";import { nodeById, type EnramadaNode } from "../../core/model";import { defaultEnramadaTextArt, textArtDataUrl } from "../../core/textArt";import { resizeImageFile } from "../../platform";import { tf, type Strings } from "../../strings";import { docToMap } from "../doc";import { useActiveTab, useApp, useStrings } from "../store";import { Icon } from "./Icon";import { TextArtDialog } from "./TextArtDialog";import { QrBuilder } from "./QrBuilder";import { ADD_GROUPS, COMPOSER_TYPES, TYPE_ICON, blockSummary, isValidEmbedUrl, isValidFileData, isValidImageData, isValidLinkUrl, TitleField, normalizedOne, readFileAsDataUrl, todayYmd, withTitle } from "./content/primitives";import { ChecklistEditor, FileEditor, ImageEditor, LinkEditor, TableEditor, TextEditor } from "./content/editorsA";import { BudgetEditor, CodeEditor, DecisionEditor, EmbedEditor, EventEditor, KpiEditor, PersonEditor, QuizEditor } from "./content/editorsB";
 import { cxT , normLang} from "../../i18n/cx";
 
 
@@ -399,6 +399,19 @@ function AddComposer({
                     : C.composerFilePick}
               </span>
             </button>
+            {type === "image" ? (
+              <QrBuilder
+                testId="content-composer-qr"
+                disabled={busy}
+                closeOnGenerate
+                onGenerated={(g) => {
+                  setDataUrl(g.dataUrl);
+                  setFileName("Código QR");
+                  setFileSize(undefined);
+                  setErr("");
+                }}
+              />
+            ) : null}
           </div>
           {type === "image" && dataUrl ? (
             <div className="cnt-media-box">

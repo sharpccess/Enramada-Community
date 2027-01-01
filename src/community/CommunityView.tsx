@@ -3,7 +3,7 @@ import { parseDoc, serializeDoc, type EnramadaDoc } from "../app/doc";
 import { activeTabOf, useApp } from "../app/store";
 import { Stage } from "../app/components/Stage";
 import { safeFileName, exportTextFile } from "../platform";
-import { loadCommunityMap } from "./communityApi";
+import { loadCommunityMap, communityShowcaseHref } from "./communityApi";
 import { onlineImportUrlFor, SOURCE_CODE_URL } from "./onlineBridge";
 import { CommunityFooter, CommunityFullVersionLink } from "./CommunityFooter";
 import { cmT as cxT } from "./communityI18n";
@@ -91,6 +91,9 @@ export function CommunityView({ id }: { id: string }): JSX.Element {
         </a>
         <span className="cv-title" data-testid="cv-title">{state.title}</span>
         <div className="cv-actions">
+          <a className="btn cv-btn" data-testid="cv-showcase" href={communityShowcaseHref(id)} target="_blank" rel="noopener noreferrer">
+            {cxT(lang, "Escaparate", "Showcase", "Vitrine", "Vitrine", "Schaufenster")}
+          </a>
           <button type="button" className="btn cv-btn" data-testid="cv-download" onClick={() => void downloadMap()}>
             {cxT(lang, "Descargar .enramada", "Download .enramada", "Baixar .enramada", "Télécharger .enramada", ".enramada herunterladen")}
           </button>

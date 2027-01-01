@@ -17,9 +17,26 @@ export class CommunityApiError extends Error {
   }
 }
 
+/** Raíz de la instalación Community (resuelve rutas profundas como /escaparate/<id>). */
+function communityBaseUrl(): string {
+  try {
+    const u = new URL(document.baseURI);
+    let path = u.pathname;
+    if (/\/escaparate\/[a-z0-9]{8,32}\/?$/i.test(path)) path = path.replace(/escaparate\/[a-z0-9]{8,32}\/?$/i, "");
+    else if (/\/(?:escaparate|view|index)\.php$/i.test(path)) path = path.replace(/[^/]*$/, "");
+    else if (!path.endsWith("/")) path = path.replace(/[^/]*$/, "");
+    u.pathname = path.endsWith("/") ? path : `${path}/`;
+    u.search = "";
+    u.hash = "";
+    return u.toString();
+  } catch {
+    return document.baseURI;
+  }
+}
+
 function apiUrl(action: string, params: Record<string, string> = {}): string {
   try {
-    const u = new URL("api/community.php", document.baseURI);
+    const u = new URL("api/community.php", communityBaseUrl());
     u.searchParams.set("action", action);
     for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     return u.toString();
@@ -31,7 +48,7 @@ function apiUrl(action: string, params: Record<string, string> = {}): string {
 
 export function resolveCommunityUrl(rel: string): string {
   try {
-    return new URL(rel.replace(/^\/+/, ""), document.baseURI).toString();
+    return new URL(rel.replace(/^\/+/, ""), communityBaseUrl()).toString();
   } catch {
     return rel;
   }
@@ -39,15 +56,23 @@ export function resolveCommunityUrl(rel: string): string {
 
 export function communityViewHref(id: string): string {
   try {
-    return new URL(`view.php?id=${encodeURIComponent(id)}`, document.baseURI).toString();
+    return new URL(`view.php?id=${encodeURIComponent(id)}`, communityBaseUrl()).toString();
   } catch {
     return `view.php?id=${encodeURIComponent(id)}`;
   }
 }
 
+export function communityShowcaseHref(id: string): string {
+  try {
+    return new URL(`escaparate/${encodeURIComponent(id)}`, communityBaseUrl()).toString();
+  } catch {
+    return `escaparate/${encodeURIComponent(id)}`;
+  }
+}
+
 export function communityEditHref(id: string): string {
   try {
-    return new URL(`?map=${encodeURIComponent(id)}`, document.baseURI.replace(/[^/]*$/, "")).toString();
+    return new URL(`?map=${encodeURIComponent(id)}`, communityBaseUrl()).toString();
   } catch {
     return `?map=${encodeURIComponent(id)}`;
   }

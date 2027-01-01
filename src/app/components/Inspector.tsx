@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";import { ENRAMADA_DEFAULT_LAYOUT, ENRAMADA_ICONS, ENRAMADA_ICON_LABELS, ENRAMADA_LAYOUTS, ENRAMADA_MAX_EDGE_WIDTH, ENRAMADA_MAX_KNOTS, ENRAMADA_MIN_EDGE_WIDTH, ENRAMADA_NODE_COLORS, ENRAMADA_TASK_PRIORITIES, ENRAMADA_TASK_STATUSES, ENRAMADA_TASK_STATUS_COLORS, clampNote, clampTitle, countPinned, docToMap, isEnramadaLayout, taskFilterActive, taskFilterSummary, taskRollupOf, type EnramadaIcon, type EnramadaLayout } from "../doc";import { ENRAMADA_LINKS, ENRAMADA_MAX_BOX_HEIGHT, ENRAMADA_MAX_BOX_WIDTH, ENRAMADA_MAX_MAPLABEL, ENRAMADA_MAX_NOTE, ENRAMADA_MIN_BOX_WIDTH, ENRAMADA_ROUTES, cleanCommerce, cleanEnramadaMapFile, cleanEnramadaMapLabel, descendantCount, edgeRouteOf, enramadaAutoBoxHeight, enramadaAutoBoxWidth, enramadaDueStatus, enramadaMinBoxHeight, enramadaNumberSample, enramadaNumbering, enramadaNumberingConfigOf, groupById, inheritedLink, migrateCommerceFromNote, nodeById, nodeContextOf, rootOf, type EnramadaAttachment, type EnramadaCommerce, type EnramadaNodeRole, ENRAMADA_LINK_TEXT_ART_IDS, ENRAMADA_LINK_TEXT_ART_LABELS, ENRAMADA_MAX_LINK_TEXT, ENRAMADA_RELATIONSHIP_STYLES, ENRAMADA_RELATIONSHIP_STYLE_LABELS, ENRAMADA_RELATIONSHIP_TYPES, cleanEnramadaLinkText, cleanEnramadaLinkTextT, isEnramadaRelationshipType, relationshipTypeDef, relationshipTypeLabel, resolveLinkTextArt, type EnramadaLink, type EnramadaLinkTextArt, type EnramadaMap, type EnramadaNode, type EnramadaRelationship, type EnramadaRelationshipArrow, type EnramadaRelationshipStyle, type EnramadaRelationshipType, type EnramadaThemeName } from "../../core/model";
-import { ENRAMADA_MOTIONS, resolveRules } from "../../core/rules";import { ENRAMADA_BACKDROP_LABELS } from "../../core/backdrops";import { effectiveNodeColor, isBranchColorCascade } from "../../core/branchColor";import { KEYWORD_MAX_CHARS, cleanEnramadaKeyword, effectiveKeyword, keywordStats, suggestKeyword } from "../../core/keyword";import { ENRAMADA_PICTURE_DEFAULT_ROOT_SIZE, cleanEnramadaPicture, type EnramadaPictureSize } from "../../core/picture";import { picturesFromImageFiles } from "../pictureActions";import { ENRAMADA_CRITTERS, type EnramadaCritters } from "../../core/critters";import { LIFE_WEATHER_SETTINGS, LIFE_VIVACITY_IDS } from "../../core/life";import { contentSummary } from "../../core/content";import { tf, type Lang } from "../../strings";import { placementModeOf, selectedNodeIds, type PlacementMode } from "../tabs";import { useActiveTab, useApp, useStrings } from "../store";import { CommerceBlock, commerceSummary } from "./CommerceBlock";import { Icon, type IconName } from "./Icon";import { FormatGlyph, type FormatKind } from "./FormatPreview";import { SmartArtBlock } from "./SmartArtBlock";import { TableroBlock } from "./TableroBlock";import { EffectBlock } from "./EffectBlock";import { worldOfTheme } from "../../core/worlds";import { EFFECT_LABELS } from "../../core/effects";import { GroupBlock } from "./GroupBlock";import { NodeContentEditor } from "./NodeContentEditor";import { ContextBlock } from "./ContextBlock";import { SMART_ART_LABELS } from "../../core/smartArt";import { TABLERO_LABELS, tableroLabel } from "../../core/tablero";import { iconArtCollectionOf, iconArtFallbackLabel, iconArtLabelOf, iconCatalogSnapshot, isIconArtId, loadIconCatalog } from "../../core/iconLibrary";import { IconArtGlyph } from "./IconArtGlyph";import { LinkTextStyleGallery } from "./LinkTextStyleGallery";
+import { ENRAMADA_MOTIONS, resolveRules } from "../../core/rules";import { ENRAMADA_BACKDROP_LABELS } from "../../core/backdrops";import { effectiveNodeColor, isBranchColorCascade } from "../../core/branchColor";import { KEYWORD_MAX_CHARS, cleanEnramadaKeyword, effectiveKeyword, keywordStats, suggestKeyword } from "../../core/keyword";import { ENRAMADA_PICTURE_DEFAULT_ROOT_SIZE, cleanEnramadaPicture, type EnramadaPictureSize } from "../../core/picture";import { picturesFromImageFiles } from "../pictureActions";import { ENRAMADA_CRITTERS, type EnramadaCritters } from "../../core/critters";import { LIFE_WEATHER_SETTINGS, LIFE_VIVACITY_IDS } from "../../core/life";import { contentSummary } from "../../core/content";import { tf, type Lang } from "../../strings";import { placementModeOf, selectedNodeIds, type PlacementMode } from "../tabs";import { useActiveTab, useApp, useStrings } from "../store";import { CommerceBlock, commerceSummary } from "./CommerceBlock";import { Icon, type IconName } from "./Icon";import { FormatGlyph, type FormatKind } from "./FormatPreview";import { SmartArtBlock } from "./SmartArtBlock";import { TableroBlock } from "./TableroBlock";import { EffectBlock } from "./EffectBlock";import { worldOfTheme } from "../../core/worlds";import { EFFECT_LABELS } from "../../core/effects";import { GroupBlock } from "./GroupBlock";import { NodeContentEditor } from "./NodeContentEditor";import { ContextBlock } from "./ContextBlock";import { SMART_ART_LABELS } from "../../core/smartArt";import { TABLERO_LABELS, tableroLabel } from "../../core/tablero";import { iconArtCollectionOf, iconArtFallbackLabel, iconArtLabelOf, iconCatalogSnapshot, isIconArtId, loadIconCatalog } from "../../core/iconLibrary";import { IconArtGlyph } from "./IconArtGlyph";import { LinkTextStyleGallery } from "./LinkTextStyleGallery";import { QrBuilder } from "./QrBuilder";
 import { cleanEnramadaLinkTextMode, organicLinkLabelEligible, ENRAMADA_ORGANIC_MAX_CHARS, ENRAMADA_ORGANIC_MAX_WORDS, type EnramadaLinkTextMode } from "../../core/linkText";import { LinkTextSizeControl } from "./LinkTextSizeControl";import { linkTextSizeLabels } from "../linkTextSizeLabels";import { cleanEnramadaLinkTextSize, ENRAMADA_LINK_TEXT_SIZE_DEFAULT, linkTextStyleMetrics } from "../../core/linkText";import { cleanLinkTextGraphic } from "../../core/linkTextGraphic";import { TextArtDialog } from "./TextArtDialog";import { defaultEnramadaTextArt, textArtDataUrl } from "../../core/textArt";import { cxT , normLang} from "../../i18n/cx";import { cxFlat, cxFmt, cxFlatOpt } from "../i18nText";
 const ICON_GLYPH: Record<EnramadaIcon, string> = {
   idea: "✦",
@@ -1258,13 +1258,14 @@ function KeywordAssistant({ nodeId, title, keyword, showOnly }: { nodeId: string
  * `applyNodeSettings` (un changeset por gesto); el tamaño S/M/L se guarda en
  * `picture.size` (ausente = M).
  */
-function RootPictureField({ picture, pendingSize, busy, onPickFile, onClear, onSize }: {
+function RootPictureField({ picture, pendingSize, busy, onPickFile, onClear, onSize, onQr }: {
   picture: ReturnType<typeof cleanEnramadaPicture>;
   pendingSize: EnramadaPictureSize;
   busy: boolean;
   onPickFile: () => void;
   onClear: () => void;
   onSize: (size: EnramadaPictureSize) => void;
+  onQr: (generated: { dataUrl: string; width: number; height: number }) => void;
 }): JSX.Element {
   const S = useStrings();
   const current: EnramadaPictureSize = picture
@@ -1313,6 +1314,7 @@ function RootPictureField({ picture, pendingSize, busy, onPickFile, onClear, onS
                 <span>{S.inspector.rootPictureRemove}</span>
               </button>
             ) : null}
+            <QrBuilder testId="insp-root-picture-qr" disabled={busy} onGenerated={onQr} />
           </div>
         </div>
       </div>
@@ -2957,6 +2959,14 @@ export function Inspector({ onAddAttachment, onOpenAttachment, onOpenRichNotes }
     if (!node) return;
     applyNodeSettings(node.id, { picture: null });
   };
+  const onRootPictureQr = (generated: { dataUrl: string; width: number; height: number }): void => {
+    if (!node) return;
+    const cur = cleanEnramadaPicture(node.picture);
+    const size: EnramadaPictureSize = cur?.size ?? (cur ? ENRAMADA_PICTURE_DEFAULT_ROOT_SIZE : rootPicPendingSize);
+    applyNodeSettings(node.id, {
+      picture: { src: generated.dataUrl, w: generated.width, h: generated.height, name: "Código QR", size },
+    });
+  };
   const onRootPictureSize = (size: EnramadaPictureSize): void => {
     if (!node) return;
     const cur = cleanEnramadaPicture(node.picture);
@@ -3414,6 +3424,7 @@ export function Inspector({ onAddAttachment, onOpenAttachment, onOpenRichNotes }
                     onPickFile={() => rootPicInputRef.current?.click()}
                     onClear={onRootPictureClear}
                     onSize={onRootPictureSize}
+                    onQr={onRootPictureQr}
                   />
                 </InspSection>
               ) : null}

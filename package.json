@@ -1,6 +1,6 @@
 {
   "name": "enramada-community",
-  "version": "0.84.4",
+  "version": "0.84.7",
   "private": true,
   "type": "module",
   "description": "Enramada Community — editor de mapas mentales orgánicos vivos, open source (AGPL-3.0-only), para tu propio servidor.",

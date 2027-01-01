@@ -16,6 +16,8 @@ RUN npm run build
 
 FROM php:8.2-apache
 ENV ENRAMADA_DATA_DIR=/var/lib/enramada
+RUN a2enmod rewrite \
+    && sed -ri '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
 RUN mkdir -p /var/lib/enramada \
     && chown -R www-data:www-data /var/lib/enramada
 COPY server/php-community.ini /usr/local/etc/php/conf.d/community.ini

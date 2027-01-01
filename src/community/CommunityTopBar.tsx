@@ -24,7 +24,7 @@ import {
   type EnramadaRoute,
 } from "../core/model";
 import { backdropLabelOf } from "../app/components/FormatGallery";
-import { addPicturesFromFiles } from "../app/pictureActions";
+import { addPicturesFromFiles } from "../app/pictureActions";import { QrBuilder } from "../app/components/QrBuilder";
 import { openPhotoCatalogSource } from "../app/photoCatalogActions";
 import { EFFECT_PROBE_EVENT } from "../app/components/EffectBlock";
 import { TextArtDialog } from "../app/components/TextArtDialog";
@@ -229,6 +229,18 @@ export function CommunityTopBar({ onHome, onOpenMaps, onSave, onDownload, onOpen
         <div className="cm-tb-group" role="group" aria-label={cxT(lang, "Insertar", "Insert", "Inserir", "Insérer", "Einfügen")}>
           <button type="button" className="cm-tb-btn" data-testid="cm-insert-image" onClick={() => picInputRef.current?.click()}>🖼 {cxT(lang, "Imagen", "Image", "Imagem", "Image", "Bild")}</button>
           <input ref={picInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden data-testid="cm-image-input" onChange={(e) => void onPickPictures(e.target.files)} />
+          <QrBuilder
+            testId="cm-insert-qr"
+            buttonLabel={cxT(lang, "Crear código QR", "Create QR code", "Criar código QR", "Créer un code QR", "QR-Code erstellen")}
+            buttonClassName="cm-tb-btn"
+            closeOnGenerate
+            onGenerated={(g) => {
+              const n = useApp.getState().addPictureChildren(node?.id ?? null, [
+                { src: g.dataUrl, w: g.width, h: g.height, name: "Código QR" },
+              ]);
+              if (n > 0) notify(cxT(lang, "Código QR añadido como imagen del nodo.", "QR code added as node image.", "Código QR adicionado como imagem do nó.", "Code QR ajouté comme image du nœud.", "QR-Code als Knotenbild hinzugefügt."));
+            }}
+          />
           <button type="button" className="cm-tb-btn" data-testid="cm-insert-icon" disabled={!node} onClick={() => node && openDialog({ kind: "iconLib", nodeId: node.id, current: node.icon ?? null })}>{cxT(lang, "Icono", "Icon", "Ícone", "Icône", "Symbol")}</button>
           <button type="button" className="cm-tb-btn" data-testid="cm-insert-textart" onClick={() => setTextArtOpen(true)}>TextArt</button>
           <button type="button" className="cm-tb-btn" data-testid="cm-insert-smartart" onClick={() => setSmartOpen(true)}>SmartArt</button>

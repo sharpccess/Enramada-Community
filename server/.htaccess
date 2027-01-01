@@ -1,0 +1,5 @@
+# Enramada Community — rutas limpias del modo escaparate local.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^escaparate/([a-z0-9]{8,32})/?$ escaparate.php?id=$1 [L,QSA]
+</IfModule>

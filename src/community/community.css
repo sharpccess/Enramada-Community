@@ -481,3 +481,48 @@
   .cm-lang-native { max-width: 118px; font-size: 11.5px; }
   .cm-lang-tb .cm-lang-native { max-width: 104px; }
 }
+
+/* P18 — Escaparate local y QR en Community */
+.cv-actions { flex-wrap: wrap; }
+.cm-pub-showcase { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.cm-pub-showcase-title { margin: 0 0 7px; font-size: 12.5px; font-weight: 700; color: inherit; opacity: 0.9; }
+.cm-topbar .qr-builder { position: relative; display: inline-flex; }
+.cm-topbar .qr-builder-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: min(360px, 86vw);
+}
+
+/* Reproductor kiosko local del escaparate Community */
+.cm-esc-player { position: fixed; inset: 0; background: #05030a; overflow: hidden; }
+.cm-esc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cm-esc-caption {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: min(560px, 72vw);
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(6, 5, 14, 0.74);
+  color: #fff;
+  pointer-events: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.cm-esc-caption-img { width: 118px; height: 118px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16); flex: 0 0 auto; background: #fff; }
+.cm-esc-caption-text { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.cm-esc-caption-title { margin: 0; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-size: clamp(19px, 2.2vw, 30px); font-weight: 700; line-height: 1.14; overflow-wrap: anywhere; }
+.cm-esc-caption-price { margin: 0; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--cm-esc-accent, #f0b35e); color: #1b1006; font-size: clamp(15px, 1.6vw, 20px); font-weight: 900; letter-spacing: 0.01em; }
+.cm-esc-caption-note { margin: 0; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.45; color: rgba(255, 255, 255, 0.88); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .cm-esc-caption { max-width: calc(100vw - 28px); left: 14px; bottom: 14px; padding: 10px; }
+  .cm-esc-caption-img { width: 86px; height: 86px; }
+}

@@ -10,7 +10,7 @@
 
 ![Read-only view](docs/screenshots/03-view.png)
 
-> Version `0.84.4` · GNU AGPLv3 license (`AGPL-3.0-only`) · [Enramada online version](https://enramada.tropikalstudio.com/)
+> Version `0.84.7` · GNU AGPLv3 license (`AGPL-3.0-only`) · [Enramada online version](https://enramada.tropikalstudio.com/)
 
 ---
 
@@ -25,6 +25,8 @@ Enramada Community is the local, open-source edition of **Enramada**. It include
 - Download and load `.enramada` files to move them between installations.
 - **Publish / Share** any saved map: the visible action in the map list and in the editor saves the map on your server and opens a dialog with its public read-only link (`view.php?id=…`) and the **Copy link** button. No accounts and no Tropikal cloud.
 - **Read-only view** of each map on your own server (`view.php?id=…`), with the permanent **«Hecho con Enramada»** footer, the **Open in Enramada** button and the visible line **«Versión completa en línea: video, documentos, PowerPoint, narración y colaboración → enramada.tropikalstudio.com»**.
+- **Local showcase mode**: every saved map has a `/escaparate/<id>` link (also listed in the share dialog). One tap enters fullscreen and loops the presentation of the local map with no bars, buttons, cursor, end screen or signature; Esc returns to the minimal start screen. There is no remote refresh (the source is the local file).
+- **Local QR codes**: when inserting a node image you can create a QR code from a URL (WhatsApp, menu, Instagram…) with no external service; it is saved locally as the node image.
 - **PNG export** with the Enramada brand band and mark (the only export included in Community).
 - 11 languages (es, en, pt, fr, de, ko, zh, ja, it, id, vi).
 
@@ -35,7 +37,7 @@ The Community edition contains no code or interfaces for:
 - registration, sign-in or user accounts;
 - Tropikal cloud storage (there is no cloud option or call; your maps are never uploaded to Tropikal servers on their own);
 - live collaboration / rooms;
-- Present mode (full-screen presentation is exclusive to the online version);
+- the full online Present mode (acts, activities, voice recording, narration, music, video backgrounds, public showcase remote refresh); Community only includes the local showcase kiosk described above;
 - video or MP4 export;
 - document, PDF, HTML/site, Markdown, OPML or KillerPoint generation;
 - PowerPoint export or PowerPoint import;
@@ -52,12 +54,18 @@ Community brings **the full visual editor**. The [online version](https://enrama
 
 ### Option A — Upload the zip to your PHP hosting
 
-1. Download [`release/enramada-community-0.84.4.zip`](release/enramada-community-0.84.4.zip) (also available as a GitHub Release).
+1. Download [`release/enramada-community-0.84.7.zip`](release/enramada-community-0.84.7.zip) (also available as a GitHub Release).
 2. Extract the contents into the public folder of your PHP hosting (for example `public_html/`). **No build step or dependency installation is required.**
 3. Open your URL. Done: create a map, save, close and come back; it is still there.
 
 Requirements: PHP 7.4 or newer (tested on PHP 8.x), standard JSON extension and a writable `data/` folder (`chmod -R 775 data` or `777` depending on your hosting). No database needed.
-In the zip, `data/.htaccess` blocks direct web access to maps on Apache; on Nginx add `location ^~ /data/ { deny all; return 404; }`.
+In the zip, `data/.htaccess` blocks direct web access to maps on Apache; on Nginx add `location ^~ /data/ { deny all; return 404; }` and the showcase route:
+
+```nginx
+location ~ ^/escaparate/([a-z0-9]{8,32})/?$ { rewrite ^ /escaparate.php?id=$1 last; }
+```
+
+The Docker image enables Apache `mod_rewrite` and `.htaccess`, so `/escaparate/<id>` works out of the box.
 
 ### Option B — Docker (one command)
 
@@ -123,7 +131,7 @@ npm run dev      # Vite development server
 npm run build    # builds into dist/ and copies PHP + assets (ready-to-upload folder)
 ```
 
-The build uses Vite + React + TypeScript. The app is served as static files plus two PHP files (`api/community.php` and `view.php`).
+The build uses Vite + React + TypeScript. The app is served as static files plus the PHP files (`api/community.php`, `view.php` and `escaparate.php`).
 
 To test the build without Apache:
 
@@ -132,28 +140,13 @@ npm run build
 php -S 127.0.0.1:8080 -t dist
 ```
 
-Desktop shell (Electron + bundled PHP) lives in `desktop/` and does not modify Community web code. It packages the exact release zip (verified against its `.sha256`) and a pinned PHP runtime:
-
-```bash
-cd desktop
-npm ci
-npm start            # runs the desktop shell locally
-npm run build:win    # Windows x64 NSIS installer -> desktop/release/
-npm run build:linux  # Linux x64 AppImage + .deb (on Linux)
-npm run build:mac    # experimental macOS .dmg (on macOS)
-```
-
-The GitHub Actions workflow `.github/workflows/desktop-release.yml` builds Windows, Linux and macOS installers on release tags and attaches them with their `.sha256` files to the same GitHub Release, alongside the web zip and its `.sha256`.
-
 ## Repository structure
 
 - `src/` — Community app code (editor, visual core, components and sanitized i18n).
 - `public/` — fonts, icons and static catalogs (with their licenses).
-- `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view) and protective `.htaccess`.
+- `server/` — `api/community.php` (save/read/delete `.enramada` on disk), `view.php` (read-only view), `escaparate.php` (local showcase shell), `.htaccess` (pretty `/escaparate/<id>` route) and protective `.htaccess` under `data/`.
 - `dist/` — compiled copy ready to upload to hosting (includes PHP and static assets).
 - `release/` — installation zip for this version.
-- `desktop/` — desktop shell (Electron + bundled PHP runtime) and packaging scripts; it consumes `release/` without changing web code.
-- `.github/workflows/desktop-release.yml` — CI that builds desktop installers on release tags and attaches them to the same Release.
 - `Dockerfile`, `docker-compose.yml` — one-command Docker route.
 - `LICENSE`, `NOTICE` — AGPLv3 license and trademark/third-party notices.
 
@@ -164,4 +157,3 @@ The GitHub Actions workflow `.github/workflows/desktop-release.yml` builds Windo
 - **Support:** provided as-is, without warranty. Support and bugs are handled only through the repository issues: https://github.com/sharpccess/enramada-community/issues
 - **Contact (business, press & education):** [enramada.tropikalstudio.com/contacto](https://enramada.tropikalstudio.com/contacto/)
 - **Updates:** no auto-update or telemetry calls; check [Releases](https://github.com/sharpccess/enramada-community/releases) manually.
-- **Desktop third-party runtime:** the desktop installers bundle the unmodified Community web zip plus a PHP runtime (PHP License 3.01, see [desktop/licenses/PHP-LICENSE.txt](desktop/licenses/PHP-LICENSE.txt)); Electron/Chromium licenses are included with the installed app.
